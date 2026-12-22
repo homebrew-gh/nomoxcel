@@ -1,0 +1,116 @@
+# Start9 (StartOS) package manifest for NoMoXcel web.
+#
+# Built into a `.s9pk` via `make pack` (see Makefile in this dir), which:
+#   1. Builds the OCI image from apps/web/Dockerfile.
+#   2. Exports it to image.tar.
+#   3. Calls `start-sdk pack` to bundle this manifest + instructions.md +
+#      LICENSE + icon.png + image.tar into nomoxcel-utxo.s9pk.
+#
+# Validate after editing with:  start-sdk verify s9pk nomoxcel-utxo.s9pk
+#
+# Field reference: https://docs.start9.com/developer-docs/specification/package.html
+id: nomoxcel-utxo
+title: "NoMoXcel"
+version: 0.2.0
+release-notes: |
+  First sideload-ready web release.
+  - Encrypted nsec storage, unlock, Lock now, and Log out (remove key from server).
+  - Purchases, spends, UTXOs, summary chart, wallets/funds, and relay sync over wss://.
+  - Edit and delete for purchases, spends, and UTXOs with confirmation dialogs.
+  - BTC spot price and historical chart data (optional NMX_BITBO_API_KEY for long history).
+license: MIT
+wrapper-repo: "https://github.com/homebrew-gh/nomoxcel"
+upstream-repo: "https://github.com/homebrew-gh/nomoxcel"
+support-site: "https://github.com/homebrew-gh/nomoxcel/issues"
+marketing-site: "https://github.com/homebrew-gh/nomoxcel"
+build:
+  - "make"
+  - "pack"
+description:
+  short: "Bitcoin UTXO and cost-basis tracker over your own Nostr relay."
+  long: |
+    NoMoXcel is a self-custodial Bitcoin UTXO and cost-basis tracker. It
+    syncs metadata (never keys) through your own NIP-42 authenticated Nostr
+    relay, with NIP-44 end-to-end encryption. Use the same Nostr keypair on
+    Linux, Android, and this web service to keep one encrypted UTXO list in
+    sync across devices.
+
+assets:
+  license: LICENSE
+  icon: icon.png
+  instructions: instructions.md
+  docker-images: image.tar
+
+main:
+  type: docker
+  image: main
+  entrypoint: "/usr/local/bin/nomoxcel-utxo-web"
+  args: []
+
+volumes:
+  main:
+    type: data
+
+interfaces:
+  ui:
+    name: "Web UI"
+    description: "NoMoXcel web interface."
+    tor-config:
+      port-mapping:
+        80: "3000"
+    lan-config:
+      443:
+        ssl: true
+        internal: 3000
+    ui: true
+    protocols:
+      - tcp
+      - http
+
+health-checks:
+  ui:
+    name: "Web UI reachable"
+    success-message: "The NoMoXcel web UI is reachable."
+    type: docker
+    image: main
+    system: false
+    entrypoint: "curl"
+    args:
+      - "-fsS"
+      - "http://127.0.0.1:3000/api/health"
+    inject: true
+    io-format: json
+
+dependencies: {}
+
+config: ~
+properties: ~
+backup:
+  create:
+    type: docker
+    image: compat
+    system: true
+    entrypoint: compat
+    args:
+      - duplicity
+      - create
+      - /mnt/backup
+      - /data
+    mounts:
+      BACKUP: /mnt/backup
+      main: /data
+    io-format: yaml
+  restore:
+    type: docker
+    image: compat
+    system: true
+    entrypoint: compat
+    args:
+      - duplicity
+      - restore
+      - /mnt/backup
+      - /data
+    mounts:
+      BACKUP: /mnt/backup
+      main: /data
+    io-format: yaml

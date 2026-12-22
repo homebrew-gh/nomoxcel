@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nomoxcel-utxo/spec/schemas/wallet-list.json",
+  "title": "Wallet list payload",
+  "description": "Encrypted payload for d-tag io.nomoxcel.utxo.wallets (kind 30078)",
+  "type": "object",
+  "required": ["v", "updated_at", "wallets"],
+  "properties": {
+    "v": { "type": "integer", "enum": [1, 2], "description": "Schema version; v2 adds archival state" },
+    "updated_at": { "type": "string", "format": "date-time", "description": "ISO 8601 UTC" },
+    "wallets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/wallet" }
+    }
+  },
+  "$defs": {
+    "wallet": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "Unique id (e.g. UUID)" },
+        "name": { "type": "string", "description": "Display name" },
+        "created_at": { "type": ["string", "null"], "format": "date-time" },
+        "archived_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Archive timestamp; omitted or null means active"
+        }
+      }
+    }
+  }
+}

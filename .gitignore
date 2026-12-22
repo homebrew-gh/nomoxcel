@@ -1,0 +1,43 @@
+# Env files (never commit keys or relay URLs)
+.env
+.env.*
+!.env.example
+
+# Rust
+apps/linux/target/
+apps/linux/scripts/node_modules/
+apps/web/server/target/
+
+# Web (frontend)
+apps/web/web/node_modules/
+apps/web/web/dist/
+
+# Start9 packaging artefacts
+packages/start9/image.tar
+packages/start9/icon.png
+packages/start9/*.s9pk
+packages/start9/nomoxcel-utxo_*.s9pk
+packages/start9/javascript/
+packages/start9/node_modules/
+apps/web/.pack/
+
+# Android
+apps/android/.gradle/
+apps/android/build/
+apps/android/build.log
+apps/android/.build-home/
+apps/android/.kotlin/
+apps/android/app/build/
+*.apk
+*.aab
+*.iml
+local.properties
+# Optional project debug keystore (create with apps/android/create-debug-keystore.sh for install-as-update)
+apps/android/app/debug.keystore
+# Heap dumps (from OOM/crashes; never commit)
+*.hprof
+
+# IDE / OS
+.idea/
+*.swp
+.DS_Store

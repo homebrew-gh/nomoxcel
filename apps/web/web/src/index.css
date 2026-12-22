@@ -1,0 +1,58 @@
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-outline rounded-card shadow-card;
+  }
+  .card-quiet {
+    @apply bg-surfaceVariant border border-outline rounded-card;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-4 py-2
+           text-onPrimary font-semibold transition-colors hover:bg-primary/90
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-outline
+           px-4 py-2 text-onSurface hover:bg-surfaceVariant transition-colors
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input {
+    @apply w-full rounded-card bg-bg border border-outline px-3 py-2
+           text-onSurface placeholder:text-onSurfaceVariant
+           focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary;
+  }
+  .label {
+    @apply block text-sm text-onSurfaceVariant mb-1;
+  }
+  .filter-chip {
+    @apply inline-flex items-center rounded-pill border border-outline bg-surface px-3 py-1.5
+           text-sm text-onSurface transition-colors hover:bg-surfaceVariant;
+  }
+  .filter-chip-selected {
+    @apply border-primary bg-primaryContainer text-onPrimaryContainer hover:bg-primaryContainer;
+  }
+}

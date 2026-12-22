@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nomoxcel-utxo/spec/schemas/purchase-groups.json",
+  "title": "Purchase groups payload",
+  "description": "Encrypted payload for d-tag io.nomoxcel.utxo.purchase_groups (kind 30078)",
+  "type": "object",
+  "required": ["v", "updated_at", "groups"],
+  "properties": {
+    "v": { "type": "integer", "const": 2, "description": "Schema version" },
+    "updated_at": { "type": "string", "format": "date-time", "description": "ISO 8601 UTC" },
+    "groups": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/group" }
+    }
+  },
+  "$defs": {
+    "allocation": {
+      "type": "object",
+      "required": ["purchase_id", "sats"],
+      "properties": {
+        "purchase_id": { "type": ["string", "null"], "description": "Purchase id, or null for a manual/fallback lot" },
+        "sats": { "type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Sats received in the linked UTXO from this purchase" },
+        "fees_sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Network fees consumed from this lot" },
+        "acquired_at": { "type": ["string", "null"], "format": "date-time", "description": "Original acquisition date for a fallback lot" },
+        "basis_usd_total": { "type": ["number", "null"], "minimum": 0, "description": "Total USD basis represented by a fallback allocation" },
+        "is_fallback": { "type": "boolean", "description": "True when purchase_id is null" }
+      },
+      "allOf": [{
+        "if": { "properties": { "purchase_id": { "type": "null" } }, "required": ["purchase_id"] },
+        "then": {
+          "required": ["acquired_at", "basis_usd_total", "is_fallback"],
+          "properties": { "is_fallback": { "const": true } }
+        }
+      }]
+    },
+    "group": {
+      "type": "object",
+      "required": ["id", "name", "purchase_ids"],
+      "properties": {
+        "id": { "type": "string", "description": "Unique id (e.g. UUID)" },
+        "name": { "type": "string", "description": "User-defined name" },
+        "purchase_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Ids of purchases in this group"
+        },
+        "allocations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/allocation" },
+          "description": "Per-purchase received sats and optional fees for the linked UTXO"
+        },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

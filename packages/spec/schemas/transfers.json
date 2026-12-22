@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nomoxcel-utxo/spec/schemas/transfers.json",
+  "title": "UTXO transfer list payload",
+  "description": "Encrypted payload for d-tag io.nomoxcel.utxo.transfers (kind 30078). Non-sale moves/consolidations that preserve cost basis lots.",
+  "type": "object",
+  "required": ["v", "updated_at", "transfers"],
+  "properties": {
+    "v": { "type": "integer", "const": 2, "description": "Schema version" },
+    "updated_at": { "type": "string", "format": "date-time", "description": "ISO 8601 UTC" },
+    "transfers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/transfer" }
+    }
+  },
+  "$defs": {
+    "allocation": {
+      "type": "object",
+      "required": ["purchase_id", "sats"],
+      "additionalProperties": false,
+      "properties": {
+        "purchase_id": {
+          "type": ["string", "null"],
+          "description": "Purchase id, or null for unsubstantiated/fallback lots"
+        },
+        "sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "fees_sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "acquired_at": {
+          "type": ["string", "null"],
+          "description": "ISO 8601 acquisition date for fallback lots"
+        },
+        "basis_usd_total": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Total USD basis for fallback lots (0 when unsubstantiated)"
+        },
+        "is_fallback": {
+          "type": "boolean",
+          "description": "True when lot is not linked to a purchase"
+        }
+      },
+      "allOf": [{
+        "if": { "properties": { "purchase_id": { "type": "null" } }, "required": ["purchase_id"] },
+        "then": {
+          "required": ["acquired_at", "basis_usd_total", "is_fallback"],
+          "properties": { "is_fallback": { "const": true } }
+        }
+      }]
+    },
+    "groupSnapshot": {
+      "type": "object",
+      "required": ["id", "name", "purchase_ids", "allocations", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "purchase_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "allocations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/allocation" }
+        },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "description": "Exact source purchase group removed from active ownership and restored on reversal. Non-null allocation purchase ids are unique and correspond exactly to purchase_ids; allocation sats equal the source amount."
+    },
+    "transferSource": {
+      "type": "object",
+      "description": "Immutable source snapshot. allocation sats sum exactly to amount_sats; when group_snapshot is present its allocation sats also sum to amount_sats and its id equals group_id.",
+      "required": ["utxo_id", "txid", "vout", "amount_sats", "allocations"],
+      "additionalProperties": false,
+      "properties": {
+        "utxo_id": { "type": "string" },
+        "txid": { "type": "string" },
+        "vout": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "address": { "type": ["string", "null"] },
+        "wallet_id": { "type": ["string", "null"] },
+        "wallet_name": {
+          "type": ["string", "null"],
+          "description": "Wallet display name snapshotted when the transfer was recorded"
+        },
+        "amount_sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "group_id": { "type": ["string", "null"] },
+        "cost_basis_usd": { "type": ["number", "null"], "minimum": 0 },
+        "received_at": { "type": ["string", "null"], "format": "date-time" },
+        "fund_id": { "type": ["string", "null"] },
+        "label": { "type": ["string", "null"] },
+        "group_snapshot": {
+          "oneOf": [
+            { "$ref": "#/$defs/groupSnapshot" },
+            { "type": "null" }
+          ],
+          "description": "Exact source purchase group removed from active ownership and restored on reversal"
+        },
+        "allocations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/allocation" }
+        }
+      }
+    },
+    "transferDestination": {
+      "type": "object",
+      "description": "Destination allocation sats sum exactly to amount_sats. Across a transfer, destination plus optional change allocation fees_sats sum exactly to network_fees_sats.",
+      "required": ["utxo_id", "txid", "vout", "amount_sats", "group_id", "allocations"],
+      "additionalProperties": false,
+      "properties": {
+        "utxo_id": { "type": "string" },
+        "txid": { "type": "string" },
+        "vout": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "address": { "type": ["string", "null"] },
+        "wallet_id": { "type": ["string", "null"] },
+        "wallet_name": {
+          "type": ["string", "null"],
+          "description": "Wallet display name snapshotted when the transfer was recorded"
+        },
+        "fund_id": { "type": ["string", "null"] },
+        "amount_sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "group_id": { "type": "string" },
+        "label": { "type": ["string", "null"] },
+        "allocations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/allocation" }
+        }
+      }
+    },
+    "transfer": {
+      "type": "object",
+      "required": ["id", "operation_id", "status", "revision", "transfer_date", "network_fees_sats", "sources", "destination"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "operation_id": { "type": "string", "description": "Stable idempotency key derived from transfer intent" },
+        "status": { "type": "string", "enum": ["intent", "committed", "reversing"], "description": "Intent is published before apply projections; reversing before reverse projections; committed means apply publishes completed" },
+        "revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "transfer_date": { "type": "string", "format": "date-time" },
+        "label": { "type": ["string", "null"] },
+        "network_fees_sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/transferSource" }
+        },
+        "destination": { "$ref": "#/$defs/transferDestination" },
+        "change": {
+          "description": "Optional leftover output when only part of the source sats are sent (test send / partial move).",
+          "oneOf": [
+            { "$ref": "#/$defs/transferDestination" },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  }
+}

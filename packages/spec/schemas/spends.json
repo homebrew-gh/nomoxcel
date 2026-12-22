@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nomoxcel-utxo/spec/schemas/spends.json",
+  "title": "Spend list payload",
+  "type": "object",
+  "required": ["v", "updated_at", "spends"],
+  "properties": {
+    "v": { "type": "integer", "const": 2 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "spends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "utxo_ids", "total_sats", "sell_price_usd", "exchange_vendor"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "operation_id": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["intent", "committed"] },
+          "revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+          "utxo_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "total_sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+          "sell_price_usd": { "type": "number", "minimum": 0 },
+          "exchange_vendor": { "type": "string" },
+          "reference_number": { "type": ["string", "null"] },
+          "spend_date": { "type": ["string", "null"], "format": "date-time" },
+          "sale_fees_usd": { "type": ["number", "null"], "minimum": 0 },
+          "memo": { "type": ["string", "null"] },
+          "utxo_disposals": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "required": ["utxo_id", "sats_disposed"],
+              "additionalProperties": false,
+              "properties": {
+                "utxo_id": { "type": "string" },
+                "sats_disposed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                "cost_basis_usd": { "type": ["number", "null"], "minimum": 0, "description": "Authoritative total USD basis for this disposal" },
+                "lots": {
+                  "type": ["array", "null"],
+                  "items": {
+                    "type": "object",
+                    "required": ["purchase_id", "acquired_at", "sats_disposed", "basis_usd", "is_fallback"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "purchase_id": { "type": ["string", "null"] },
+                      "acquired_at": { "type": ["string", "null"], "format": "date-time" },
+                      "sats_disposed": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+                      "basis_usd": { "type": "number", "minimum": 0, "description": "Total USD basis for this disposed lot slice" },
+                      "is_fallback": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "source_snapshots": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/$defs/sourceSnapshot" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "allocation": {
+      "type": "object",
+      "required": ["purchase_id", "sats"],
+      "additionalProperties": false,
+      "properties": {
+        "purchase_id": { "type": ["string", "null"] },
+        "sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "fees_sats": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
+        "acquired_at": { "type": ["string", "null"], "format": "date-time" },
+        "basis_usd_total": { "type": ["number", "null"], "minimum": 0 },
+        "is_fallback": { "type": ["boolean", "null"] }
+      }
+    },
+    "groupSnapshot": {
+      "type": "object",
+      "required": ["id", "name", "purchase_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "purchase_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "allocations": { "type": ["array", "null"], "items": { "$ref": "#/$defs/allocation" } },
+        "created_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "utxoSnapshot": {
+      "type": "object",
+      "required": ["id", "txid", "vout", "amount_sats"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "txid": { "type": "string" },
+        "vout": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "amount_sats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "label": { "type": ["string", "null"] },
+        "block_height": { "type": ["integer", "null"] },
+        "derivation_hint": { "type": ["string", "null"] },
+        "wallet_id": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "cost_basis_usd": { "type": ["number", "null"], "minimum": 0 },
+        "fees_sats": { "type": ["integer", "null"], "minimum": 0 },
+        "group_id": { "type": ["string", "null"] },
+        "received_at": { "type": ["string", "null"], "format": "date-time" },
+        "fund_id": { "type": ["string", "null"] }
+      }
+    },
+    "sourceSnapshot": {
+      "type": "object",
+      "required": ["utxo", "group_snapshot"],
+      "additionalProperties": false,
+      "properties": {
+        "utxo": { "$ref": "#/$defs/utxoSnapshot" },
+        "group_snapshot": {
+          "oneOf": [
+            { "$ref": "#/$defs/groupSnapshot" },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

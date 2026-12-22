@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nomoxcel-utxo/spec/schemas/purchase-list.json",
+  "title": "Purchase list payload",
+  "description": "Encrypted payload for d-tag io.nomoxcel.utxo.purchases (kind 30078)",
+  "type": "object",
+  "required": ["v", "updated_at", "purchases"],
+  "properties": {
+    "v": { "type": "integer", "const": 1, "description": "Schema version" },
+    "updated_at": { "type": "string", "format": "date-time", "description": "ISO 8601 UTC" },
+    "purchases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/purchase" }
+    }
+  },
+  "$defs": {
+    "purchase": {
+      "type": "object",
+      "required": ["id", "exchange", "purchase_date", "btc_amount_sats", "btc_price_usd"],
+      "properties": {
+        "id": { "type": "string", "description": "Unique id (e.g. UUID)" },
+        "exchange": { "type": "string", "description": "Exchange name" },
+        "purchase_date": { "type": "string", "format": "date-time", "description": "ISO 8601" },
+        "btc_amount_sats": { "type": "integer", "minimum": 0 },
+        "btc_price_usd": { "type": "number", "minimum": 0 },
+        "reference_number": { "type": "string", "description": "Order/receipt id" },
+        "group_id": { "type": "string", "description": "Purchase group id when grouped" }
+      }
+    }
+  }
+}

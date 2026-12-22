@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nomoxcel-utxo/spec/schemas/settings.json",
+  "title": "Settings payload",
+  "description": "Encrypted payload for d-tag io.nomoxcel.utxo.settings (kind 30078)",
+  "type": "object",
+  "required": [ "v", "updated_at" ],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "relay_url": { "type": "string", "format": "uri" }
+  }
+}

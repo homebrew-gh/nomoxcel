@@ -1,0 +1,1 @@
+export { useRelayData } from "./relayData";

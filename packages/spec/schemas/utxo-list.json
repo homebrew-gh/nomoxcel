@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nomoxcel-utxo/spec/schemas/utxo-list.json",
+  "title": "UTXO list payload",
+  "description": "Encrypted payload for d-tag io.nomoxcel.utxo.utxos (kind 30078)",
+  "type": "object",
+  "required": ["v", "updated_at", "utxos"],
+  "properties": {
+    "v": { "type": "integer", "description": "Schema version (1 or 2)" },
+    "updated_at": { "type": "string", "format": "date-time", "description": "ISO 8601 UTC" },
+    "utxos": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/utxo" }
+    }
+  },
+  "$defs": {
+    "utxo": {
+      "type": "object",
+      "required": ["id", "txid", "vout", "amount_sats"],
+      "properties": {
+        "id": { "type": "string", "description": "Unique id e.g. txid#vout" },
+        "txid": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "vout": { "type": "integer", "minimum": 0 },
+        "amount_sats": { "type": "integer", "minimum": 0 },
+        "label": { "type": "string" },
+        "block_height": { "type": "integer", "minimum": 0 },
+        "derivation_hint": { "type": "string" },
+        "wallet_id": { "type": "string", "description": "Reference to wallet" },
+        "address": { "type": "string", "description": "On-chain address" },
+        "cost_basis_usd": { "type": "number", "minimum": 0 },
+        "fees_sats": { "type": "integer", "minimum": 0 },
+        "group_id": { "type": "string", "description": "Purchase group when funded by batch" },
+        "received_at": { "type": "string", "format": "date-time", "description": "When UTXO received (for by-year)" },
+        "fund_id": { "type": "string", "description": "Reference to fund" }
+      }
+    }
+  }
+}
