@@ -29,7 +29,7 @@ The **Change** tab uses the same semantics and aligns with future spend/change m
 ## Where in the app
 
 - **Android:** [SettingsScreen.kt](../../apps/android/app/src/main/kotlin/io/nomoxcel/utxo/ui/screens/SettingsScreen.kt)
-- **Linux:** [nomoxcel-utxo-gui.rs](../../apps/linux/src/bin/nomoxcel-utxo-gui.rs) (Wallet config window + derived-address window)
+- **Linux:** the wallet windows of the Linux app, since removed
 
 ## Data model
 

@@ -1,0 +1,25 @@
+# Context is packages/start9/.pack after scripts/build-artifacts.sh
+# (the built site in dist/, the server's source in server/).
+# The version server/rust-toolchain.toml pins.
+FROM rust:1.93.1-bookworm AS server
+WORKDIR /src/server
+COPY server/Cargo.toml server/Cargo.lock ./
+COPY server/assets ./assets
+COPY server/src ./src
+RUN cargo build --release --locked
+
+FROM debian:bookworm-slim
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates tzdata \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=server /src/server/target/release/nomoxcel /usr/local/bin/nomoxcel
+COPY entrypoint.sh /usr/local/bin/nomoxcel-run
+RUN chmod 755 /usr/local/bin/nomoxcel /usr/local/bin/nomoxcel-run
+COPY dist /srv/dist
+RUN chmod -R a+rX /srv/dist
+ENV NOMOXCEL_DATA=/data/server \
+    NOMOXCEL_LISTEN=0.0.0.0:3000 \
+    NOMOXCEL_WEB_ROOT=/srv/dist
+EXPOSE 3000
+ENTRYPOINT ["/usr/local/bin/nomoxcel-run"]
+CMD ["serve"]

@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import io.nomoxcel.utxo.data.MD_CAP_GAINS_SURTAX_AGI_THRESHOLD_USD
 import io.nomoxcel.utxo.data.TaxFilingStatus
 import io.nomoxcel.utxo.data.TaxProfile
+import io.nomoxcel.utxo.data.server.decimal
 import io.nomoxcel.utxo.data.US_STATES
 import io.nomoxcel.utxo.data.filingStatusLabel
 import io.nomoxcel.utxo.data.normalizeTaxProfile
@@ -68,7 +69,7 @@ fun TaxProfileScreen(
     LaunchedEffect(taxProfile) {
         taxProfile ?: return@LaunchedEffect
         filingStatus = taxProfile.filingStatus
-        incomeStr = taxProfile.taxableOrdinaryIncomeUsd.toLong().toString()
+        incomeStr = decimal(taxProfile.taxableOrdinaryIncomeUsd)
         state = taxProfile.state
         stateRateStr = taxProfile.stateCapGainsRatePct?.toString() ?: ""
         stateRateLabel = taxProfile.stateRateLabel ?: ""
@@ -90,7 +91,7 @@ fun TaxProfileScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "Filing status, income, and residence sync to your relay on every device.",
+                "Filing status, income, and residence are kept on your server, where only you can see them.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -236,7 +237,7 @@ fun TaxProfileScreen(
                         applyMdCapGainsSurtax = applyMdSurtax,
                     )
                     onSaveProfile(profile)
-                    savedMessage = "Tax profile saved to relay."
+                    savedMessage = "Tax profile saved."
                 },
                 enabled = !saving,
                 modifier = Modifier.fillMaxWidth(),

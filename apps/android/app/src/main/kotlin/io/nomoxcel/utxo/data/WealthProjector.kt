@@ -1,6 +1,5 @@
 package io.nomoxcel.utxo.data
 
-import io.nomoxcel.utxo.ui.computeCagrPct
 
 private const val MS_PER_DAY = 86_400_000L
 private const val DAYS_PER_YEAR = 365.25
@@ -286,21 +285,17 @@ data class WealthScopeMetrics(
 fun wealthScopeMetrics(
     utxos: List<Utxo>,
     spends: List<Spend>,
-    purchases: List<Purchase>,
+    purchasesByGroupId: Map<String, List<GroupPurchaseSlice>>,
     fundId: String?,
     spotUsd: Double,
 ): WealthScopeMetrics {
     val pool = if (fundId != null) unspentUtxosInFund(fundId, utxos, spends) else unspentUtxos(utxos, spends)
-    val startingSats = spendableSatsFromUtxos(pool)
-    val groupIds = pool.mapNotNull { it.groupId?.trim() }.filter { it.isNotEmpty() }.toSet()
-    val scopedPurchases = if (groupIds.isNotEmpty()) {
-        purchases.filter { it.groupId != null && it.groupId.trim() in groupIds }
-    } else {
-        purchases
-    }
-    val investedUsd = scopedPurchases.sumOf { it.btcAmountSats * (it.btcPriceUsd / SATS_PER_BTC) }
+    val m = computeSummary(pool, purchasesByGroupId, SummaryFilter(), spotUsd)
+    val startingSats = m.totalSats
+    val investedUsd = m.investedUsd
     val currentValueUsd = (startingSats / SATS_PER_BTC) * spotUsd
-    val (cagrPct, cagrSpanDays) = computeCagrPct(currentValueUsd, investedUsd, scopedPurchases)
+    val cagrPct = m.cagrPct
+    val cagrSpanDays = m.cagrSpanDays
     return WealthScopeMetrics(
         startingSats = startingSats,
         investedUsd = investedUsd,

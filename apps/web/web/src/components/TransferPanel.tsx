@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import type { Fund, Purchase, PurchaseGroup, Utxo, Wallet } from "../lib/appData";
 import { activeWallets, walletDisplayName } from "../lib/appData";
 import { useBtcUnit } from "../lib/btcUnit";
-import { formatCalendarDate, formatUsd } from "../lib/format";
-import { normalizePurchaseDateInput } from "../lib/relayMutations";
+import { formatCalendarDate, formatUsd, formatUtxoPrimaryLabel } from "../lib/format";
+import { normalizePurchaseDateInput } from "../lib/purchaseMath";
 import {
   previewTransferLots,
   type ApplyTransferInput,
@@ -162,7 +162,7 @@ export function TransferPanel({
             className="flex justify-between gap-3 text-onSurfaceVariant"
           >
             <span className="truncate">
-              {utxo.address ?? utxo.id} ·{" "}
+              {utxo.address ?? formatUtxoPrimaryLabel(utxo)} ·{" "}
               {walletDisplayName(utxo.wallet_id, wallets)}
             </span>
             <span className="font-mono shrink-0">
@@ -413,7 +413,7 @@ export function TransferPanel({
           Cancel
         </button>
         <button type="submit" className="btn-primary text-sm" disabled={busy}>
-          {busy ? "Publishing…" : "Confirm transfer"}
+          {busy ? "Saving…" : "Confirm transfer"}
         </button>
       </div>
     </form>

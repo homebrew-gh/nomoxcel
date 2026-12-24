@@ -26,7 +26,7 @@ import {
   unspentUtxosInFund,
 } from "../../lib/taxImpactCalculator";
 import { usStateName } from "../../lib/usStates";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 function todayIsoDate(): string {
   return new Date().toISOString().slice(0, 10);
@@ -41,7 +41,7 @@ function parseUsdInput(raw: string): number | null {
 
 export function NetProceedsCalculatorRoute() {
   const { funds, utxos, purchases, purchaseGroups, spends, taxProfile, loading } =
-    useRelayData();
+    useHouseholdData();
   const { usd: spotUsd } = useBtcPrice();
   const { formatAmount } = useBtcUnit();
 

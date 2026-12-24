@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { DataPage } from "../../components/DataPage";
 import { isTaxProfileComplete } from "../../lib/taxProfile";
 import { hasSavingsGoals } from "../../lib/savingsGoals";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 const TOOLS = [
   {
@@ -56,7 +56,7 @@ const TOOLS = [
 ] as const;
 
 export function InsightsTab() {
-  const { taxProfile, savingsGoals } = useRelayData();
+  const { taxProfile, savingsGoals } = useHouseholdData();
   const profileReady = isTaxProfileComplete(taxProfile);
   const goalsConfigured = hasSavingsGoals(savingsGoals);
 

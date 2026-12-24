@@ -2,7 +2,6 @@ package io.nomoxcel.utxo.data
 
 /**
  * Cost basis in USD for a UTXO lot (total for [Utxo.amountSats]).
- * Matches [io.nomoxcel.utxo.ui.utxoCostBasisUsd] — kept in data layer for repository spend logic.
  */
 fun utxoCostBasisUsdTotal(utxo: Utxo, purchases: List<Purchase>, groups: List<PurchaseGroup> = emptyList()): Double =
     utxoCostBasisUsdTotal(utxo, purchasesByGroupId(purchases, groups))
@@ -77,21 +76,3 @@ fun proportionalSummaryPurchaseSlices(
 
 fun investedUsdFromSummarySlices(slices: List<SummaryPurchaseSlice>): Double =
     slices.sumOf { it.receivedSats * (it.purchase.btcPriceUsd / 100_000_000.0) }
-
-/** Synthetic purchase rows sized to allocated sats (for volume-weighted return metrics). */
-fun purchasesFromSummarySlices(slices: List<SummaryPurchaseSlice>): List<Purchase> =
-    slices.map { slice ->
-        slice.purchase.copy(btcAmountSats = kotlin.math.round(slice.receivedSats).toLong())
-    }
-
-fun costBasisUsdForDisposedSats(
-    utxo: Utxo,
-    purchases: List<Purchase>,
-    amountBefore: Long,
-    satsDisposed: Long,
-    groups: List<PurchaseGroup> = emptyList(),
-): Double {
-    if (amountBefore <= 0L || satsDisposed <= 0L) return 0.0
-    val totalBefore = utxoCostBasisUsdTotal(utxo.copy(amountSats = amountBefore), purchases, groups)
-    return totalBefore * (satsDisposed.toDouble() / amountBefore.toDouble())
-}

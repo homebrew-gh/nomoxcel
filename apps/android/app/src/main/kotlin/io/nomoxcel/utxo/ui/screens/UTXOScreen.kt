@@ -50,7 +50,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import io.nomoxcel.utxo.data.Fund
 import io.nomoxcel.utxo.data.Purchase
-import io.nomoxcel.utxo.data.PurchaseAllocation
+import io.nomoxcel.utxo.data.Transfer
+import io.nomoxcel.utxo.data.movesBehind
+import io.nomoxcel.utxo.data.server.Taken
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import io.nomoxcel.utxo.data.PurchaseGroup
 import io.nomoxcel.utxo.data.Utxo
 import io.nomoxcel.utxo.data.Wallet
@@ -60,9 +64,8 @@ import io.nomoxcel.utxo.ui.GlowCard
 import io.nomoxcel.utxo.ui.SatsText
 import io.nomoxcel.utxo.ui.PurchasesByGroupId
 import io.nomoxcel.utxo.ui.byGroupId
-import io.nomoxcel.utxo.ui.daysUntilLtcg
 import io.nomoxcel.utxo.ui.formatSatsString
-import io.nomoxcel.utxo.ui.isLongTerm
+import io.nomoxcel.utxo.ui.holdingPeriod
 import io.nomoxcel.utxo.ui.parseDateToInstant
 import io.nomoxcel.utxo.ui.utxoCostBasisPerBtc
 import io.nomoxcel.utxo.ui.utxoCostBasisUsd
@@ -93,18 +96,11 @@ fun UTXOScreen(
     funds: List<Fund>,
     purchaseGroups: List<PurchaseGroup>,
     btcPriceUsd: Double?,
-    isRelayRefreshing: Boolean,
+    isRefreshing: Boolean,
     onRefresh: () -> Unit,
-    onAssignPurchases: (
-        allocations: List<PurchaseAllocation>,
-        amountSats: Long,
-        feesSats: Long,
-        address: String?,
-        label: String?,
-        receivedAt: String?,
-        walletId: String,
-        fundId: String?,
-    ) -> Unit,
+    transfers: List<Transfer>,
+    /** Runs on the server. Answers with what went wrong, or null when it was done. */
+    onAssign: suspend (taken: List<Taken>, feesSats: Long, address: String?, label: String?, receivedAt: String?, walletId: String, fundId: String?) -> String?,
     onUpdateUtxo: (Utxo) -> Unit,
     onDeleteUtxo: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -141,7 +137,8 @@ fun UTXOScreen(
             selectedFundFilter != null -> wallets.filter { w ->
                 utxos.any { it.walletId == w.id && it.fundId == selectedFundFilter }
             }
-            else -> wallets
+            // An archived wallet is out of the way unless it still holds something.
+            else -> wallets.filter { w -> w.archivedAt == null || utxos.any { it.walletId == w.id } }
         }
     }
 
@@ -172,7 +169,7 @@ fun UTXOScreen(
         }
 
         PullToRefreshBox(
-            isRefreshing = isRelayRefreshing,
+            isRefreshing = isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier
                 .fillMaxWidth()
@@ -231,7 +228,7 @@ fun UTXOScreen(
                                         )
                                         if (entry.unassignedSats < p.btcAmountSats) {
                                             Text(
-                                                text = " unassigned of ",
+                                                text = " left of ",
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -292,7 +289,7 @@ fun UTXOScreen(
                     item(key = "utxo-wallet-header-${wallet.id}") {
                         Column {
                             Text(
-                                text = wallet.name,
+                                text = if (wallet.archivedAt == null) wallet.name else "${wallet.name} (archived)",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -308,6 +305,7 @@ fun UTXOScreen(
                             utxo = u,
                             purchasesByGroupId = purchasesByGroupId,
                             funds = funds,
+                            transfers = transfers,
                             btcPriceUsd = btcPriceUsd,
                             expanded = expandedUtxoIds.contains(u.id),
                             onToggleExpanded = {
@@ -338,11 +336,11 @@ fun UTXOScreen(
         ) {
             AssignPurchasesSheet(
                 rows = unassigned.filter { it.purchase.id in selectedPurchaseIds },
-                wallets = wallets,
+                wallets = wallets.filter { it.archivedAt == null },
                 funds = funds,
                 onDismiss = { showAssignSheet = false },
-                onSubmit = { allocations, amountSats, feesSats, address, label, receivedAt, walletId, fundId ->
-                    onAssignPurchases(allocations, amountSats, feesSats, address, label, receivedAt, walletId, fundId)
+                onAssign = onAssign,
+                onDone = {
                     selectedPurchaseIds = emptySet()
                     showAssignSheet = false
                 }
@@ -361,7 +359,7 @@ fun UTXOScreen(
         ) {
             EditUtxoSheet(
                 utxo = u,
-                wallets = wallets,
+                wallets = wallets.filter { it.archivedAt == null || it.id == u.walletId },
                 funds = funds,
                 onDismiss = { showEditUtxo = null },
                 onSubmit = { updated ->
@@ -376,7 +374,7 @@ fun UTXOScreen(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { deleteConfirmUtxoId = null },
             title = { Text("Delete UTXO?") },
-            text = { Text("This will remove the UTXO. Assigned purchases will be unassigned.") },
+            text = { Text("This removes the coin, and its purchases can be assigned again.") },
             confirmButton = {
                 Button(
                     onClick = {
@@ -499,6 +497,7 @@ private fun UtxoCardItem(
     utxo: Utxo,
     purchasesByGroupId: PurchasesByGroupId,
     funds: List<Fund>,
+    transfers: List<Transfer>,
     btcPriceUsd: Double?,
     expanded: Boolean,
     onToggleExpanded: () -> Unit,
@@ -506,8 +505,9 @@ private fun UtxoCardItem(
     onDelete: () -> Unit,
 ) {
     val mono = LocalMonoTypography.current
-    val ltcgDays = daysUntilLtcg(utxo, purchasesByGroupId)
-    val isLt = isLongTerm(utxo, purchasesByGroupId)
+    val holding = remember(utxo, purchasesByGroupId) { holdingPeriod(utxo, purchasesByGroupId) }
+    val ltcgDays = holding.daysUntilAll
+    val isLt = holding.isLong
     val costBasisTotal = utxoCostBasisUsd(utxo, purchasesByGroupId)
     val currentValueUsd = btcPriceUsd?.let { utxo.amountSats * (it / 100_000_000.0) }
     val unrealizedGain = if (currentValueUsd != null && costBasisTotal > 0) currentValueUsd - costBasisTotal else null
@@ -525,7 +525,7 @@ private fun UtxoCardItem(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = utxo.label ?: utxo.address ?: utxo.id,
+                            text = utxo.shownName,
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -540,8 +540,9 @@ private fun UtxoCardItem(
                             MaterialTheme.colorScheme.error
                         }
                         val badgeText = when {
-                            ltcgDays == null -> ""
                             isLt -> "LTCG"
+                            holding.isMixed -> "PART LTCG"
+                            ltcgDays == null -> ""
                             ltcgDays <= 30 -> "${ltcgDays}d"
                             else -> "STCG"
                         }
@@ -599,8 +600,12 @@ private fun UtxoCardItem(
                     )
                 }
                 when {
-                    ltcgDays == null -> Text("Holding period: unknown (no date)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    holding.isMixed -> Text(
+                        "Holding period: ${formatSatsString(holding.longSats)} of ${formatSatsString(holding.totalSats)} sats are LTCG" + (ltcgDays?.let { ", all of it in $it day${if (it != 1L) "s" else ""}" } ?: ""),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     isLt -> Text("Holding period: LTCG eligible", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    ltcgDays == null -> Text("Holding period: unknown (no date)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else -> Text("LTCG in $ltcgDays day${if (ltcgDays != 1L) "s" else ""}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 }
                 Text("Address: ${utxo.address ?: "—"}", style = MaterialTheme.typography.bodySmall)
@@ -617,7 +622,15 @@ private fun UtxoCardItem(
                     Text("Fees: ", style = MaterialTheme.typography.bodySmall)
                     SatsText(value = utxo.feesSats ?: 0L, style = MaterialTheme.typography.bodySmall)
                 }
-                Text("Received: ${utxo.receivedAt ?: "—"}", style = MaterialTheme.typography.bodySmall)
+                Text("Received: ${utxo.receivedAt?.take(10) ?: "—"}", style = MaterialTheme.typography.bodySmall)
+                Text("Transaction: ${if (utxo.txid == "pending") "—" else "${utxo.txid}:${utxo.vout}"}", style = MaterialTheme.typography.bodySmall)
+                movesBehind(utxo.id, transfers).forEach { t ->
+                    val from = t.sources.mapNotNull { it.walletName }.distinct().joinToString(", ").ifEmpty { "another wallet" }
+                    Text(
+                        "Moved ${t.date.take(10)} from $from, ${t.sources.size} coin${if (t.sources.size == 1) "" else "s"}",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
                 Spacer(modifier = Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = onEdit) {
@@ -643,16 +656,8 @@ private fun AssignPurchasesSheet(
     wallets: List<Wallet>,
     funds: List<Fund>,
     onDismiss: () -> Unit,
-    onSubmit: (
-        allocations: List<PurchaseAllocation>,
-        amountSats: Long,
-        feesSats: Long,
-        address: String?,
-        label: String?,
-        receivedAt: String?,
-        walletId: String,
-        fundId: String?,
-    ) -> Unit,
+    onAssign: suspend (taken: List<Taken>, feesSats: Long, address: String?, label: String?, receivedAt: String?, walletId: String, fundId: String?) -> String?,
+    onDone: () -> Unit,
 ) {
     var receivedInputs by rememberSaveable(rows) {
         mutableStateOf(rows.associate { it.purchase.id to "" })
@@ -669,6 +674,8 @@ private fun AssignPurchasesSheet(
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val slashDateFmt = remember { DateTimeFormatter.ofPattern("yyyy/MM/dd") }
     val assignSheetScroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
 
     val totalGrossSats = rows.sumOf { row ->
         (receivedInputs[row.purchase.id]?.trim()?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L)
@@ -835,6 +842,7 @@ private fun AssignPurchasesSheet(
             OutlinedButton(onClick = onDismiss) { Text("Cancel") }
             Spacer(Modifier.width(8.dp))
             Button(
+                enabled = !busy,
                 onClick = {
                     val grossAllocations = rows.mapNotNull { row ->
                         val value = receivedInputs[row.purchase.id]?.trim()?.toLongOrNull() ?: return@mapNotNull null
@@ -856,21 +864,27 @@ private fun AssignPurchasesSheet(
                         totalGross <= 0 -> error = "Enter valid sats"
                         fee >= totalGross -> error = "Network fees must be less than the total sats taken from purchases"
                         selectedWalletId.isBlank() -> error = "Select a wallet"
+                        receivedAt.isNotBlank() && parseDateToInstant(receivedAt) == null -> error = "Use YYYY-MM-DD for the date"
                         else -> {
-                            onSubmit(
-                                grossAllocations.map { PurchaseAllocation(it.first.purchase.id, it.second) },
-                                totalGross - fee,
-                                parsedFees,
-                                address.trim().takeIf { it.isNotBlank() },
-                                label.trim().takeIf { it.isNotBlank() },
-                                receivedAt.trim().takeIf { it.isNotBlank() },
-                                selectedWalletId,
-                                selectedFundId,
-                            )
+                            busy = true
+                            error = null
+                            scope.launch {
+                                error = onAssign(
+                                    grossAllocations.map { Taken(it.first.purchase.id, it.second) },
+                                    parsedFees,
+                                    address.trim().takeIf { it.isNotBlank() },
+                                    label.trim().takeIf { it.isNotBlank() },
+                                    receivedAt.trim().takeIf { it.isNotBlank() },
+                                    selectedWalletId,
+                                    selectedFundId,
+                                )
+                                busy = false
+                                if (error == null) onDone()
+                            }
                         }
                     }
                 }
-            ) { Text("Confirm") }
+            ) { Text(if (busy) "Assigning…" else "Confirm") }
         }
     }
 }
@@ -885,8 +899,7 @@ private fun EditUtxoSheet(
 ) {
     var address by rememberSaveable(utxo.id) { mutableStateOf(utxo.address ?: "") }
     var label by rememberSaveable(utxo.id) { mutableStateOf(utxo.label ?: "") }
-    var amountSats by rememberSaveable(utxo.id) { mutableStateOf(utxo.amountSats.toString()) }
-    var receivedAt by rememberSaveable(utxo.id) { mutableStateOf(utxo.receivedAt ?: "") }
+    var receivedAt by rememberSaveable(utxo.id) { mutableStateOf(utxo.receivedAt?.take(10) ?: "") }
     var walletId by rememberSaveable(utxo.id) { mutableStateOf(utxo.walletId ?: "") }
     var fundId by rememberSaveable(utxo.id) { mutableStateOf(utxo.fundId ?: "") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
@@ -903,7 +916,10 @@ private fun EditUtxoSheet(
         Spacer(Modifier.height(12.dp))
         androidx.compose.material3.OutlinedTextField(value = label, onValueChange = { label = it }, label = { Text("Label") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(12.dp))
-        androidx.compose.material3.OutlinedTextField(value = amountSats, onValueChange = { amountSats = it; error = null }, label = { Text("Amount (sats)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth())
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Amount, from its purchases: ", style = MaterialTheme.typography.bodyMedium)
+            SatsText(value = utxo.amountSats, style = MaterialTheme.typography.bodyMedium)
+        }
         Spacer(Modifier.height(12.dp))
         androidx.compose.material3.OutlinedTextField(value = receivedAt, onValueChange = { receivedAt = it }, label = { Text("Date received") }, placeholder = { Text("YYYY-MM-DD") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(12.dp))
@@ -924,16 +940,14 @@ private fun EditUtxoSheet(
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = {
-                    val amt = amountSats.trim().toLongOrNull()
-                    if (amt == null || amt < 0) {
-                        error = "Enter valid amount"
+                    if (receivedAt.isNotBlank() && parseDateToInstant(receivedAt) == null) {
+                        error = "Use YYYY-MM-DD for the date"
                         return@Button
                     }
                     onSubmit(
                         utxo.copy(
                             address = address.trim().takeIf { it.isNotBlank() },
                             label = label.trim().takeIf { it.isNotBlank() },
-                            amountSats = amt,
                             receivedAt = receivedAt.trim().takeIf { it.isNotBlank() },
                             walletId = walletId.takeIf { it.isNotBlank() },
                             fundId = fundId.takeIf { it.isNotBlank() }

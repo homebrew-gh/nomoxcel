@@ -1,10 +1,12 @@
-import type { Purchase, Spend, Utxo } from "./appData";
-import { purchasesByGroupId } from "./costBasis";
+import type { Purchase, PurchaseGroup, Spend, Utxo } from "./appData";
+import { proportionalPurchaseSlicesForUtxos, purchasesByGroupId } from "./costBasis";
 import {
   chartHistoryAcquisitionMs,
   parseDateToMs,
 } from "./chartDates";
+import { disposalsInScope } from "./sales";
 import type { SummaryFilterState } from "./summaryFilters";
+import { buildTaxLotsForUtxo } from "./taxLotMath";
 
 export type BtcUsdHistoryPoint = {
   timestamp_millis: number;
@@ -20,6 +22,7 @@ export type ChartPlotPoint = {
 export type SummaryChartContext = {
   filters: SummaryFilterState;
   purchases: Purchase[];
+  purchaseGroups: PurchaseGroup[];
   utxos: Utxo[];
   spends: Spend[];
 };
@@ -37,53 +40,29 @@ function filterUtxosForChart(utxos: Utxo[], filters: SummaryFilterState): Utxo[]
   return result;
 }
 
-function spendChartSatsDelta(
-  spend: Spend,
-  utxoById: Map<string, Utxo>,
-): number {
-  const inScope = spend.utxo_ids.filter((id) => utxoById.has(id));
-  if (inScope.length === 0) return 0;
-  if (spend.utxo_disposals?.length) {
-    return spend.utxo_disposals
-      .filter((d) => utxoById.has(d.utxo_id))
-      .reduce((sum, d) => sum + d.sats_disposed, 0);
-  }
-  const weights = inScope.map((id) => Math.max(1, utxoById.get(id)!.amount_sats));
-  const sumW = weights.reduce((a, b) => a + b, 0);
-  if (sumW <= 0) return 0;
-  let allocated = 0;
-  let total = 0;
-  for (let i = 0; i < inScope.length; i++) {
-    const share =
-      i === inScope.length - 1
-        ? Math.max(0, spend.total_sats - allocated)
-        : Math.floor((spend.total_sats * weights[i]!) / sumW);
-    allocated += share;
-    total += share;
-  }
-  return total;
-}
-
+/** Each lot from the day it was bought, whichever coin holds it now, and what was sold until its sale. */
 function buildScopedSatsEvents(ctx: SummaryChartContext): SatsEvent[] {
-  const utxosForMetrics = filterUtxosForChart(ctx.utxos, ctx.filters);
-  const utxoById = new Map(utxosForMetrics.map((u) => [u.id, u]));
-  const byGroup = purchasesByGroupId(ctx.purchases);
+  const byGroup = purchasesByGroupId(ctx.purchases, ctx.purchaseGroups);
   const events: SatsEvent[] = [];
-
-  for (const utxo of utxosForMetrics) {
-    const t = chartHistoryAcquisitionMs(utxo, byGroup);
-    if (t == null) continue;
-    events.push({ tMillis: t, deltaSats: utxo.amount_sats });
+  for (const utxo of filterUtxosForChart(ctx.utxos, ctx.filters)) {
+    for (const lot of buildTaxLotsForUtxo(utxo, byGroup)) {
+      const t = lot.acquiredAt?.getTime() ?? chartHistoryAcquisitionMs(utxo, byGroup);
+      if (t != null) events.push({ tMillis: t, deltaSats: lot.sats });
+    }
   }
-
   for (const spend of ctx.spends) {
-    const delta = spendChartSatsDelta(spend, utxoById);
-    if (delta <= 0) continue;
-    const t = parseDateToMs(spend.spend_date);
-    if (t == null) continue;
-    events.push({ tMillis: t, deltaSats: -delta });
+    const sold = parseDateToMs(spend.spend_date);
+    if (sold == null) continue;
+    for (const d of disposalsInScope(spend, ctx.filters)) {
+      const received = spend.source_snapshots?.find((s) => s.utxo.id === d.utxo_id)?.utxo.received_at;
+      const lots = d.lots?.length ? d.lots : [{ acquired_at: null, sats_disposed: d.sats_disposed }];
+      for (const lot of lots) {
+        const bought = parseDateToMs(lot.acquired_at ?? received);
+        if (bought == null || bought > sold) continue;
+        events.push({ tMillis: bought, deltaSats: lot.sats_disposed }, { tMillis: sold, deltaSats: -lot.sats_disposed });
+      }
+    }
   }
-
   return events.sort((a, b) => a.tMillis - b.tMillis);
 }
 
@@ -136,27 +115,9 @@ export function chartYearPurchaseStackSats(ctx: SummaryChartContext): number {
   const year = ctx.filters.year;
   if (!year) return 0;
 
-  const utxosForMetrics = filterUtxosForChart(ctx.utxos, ctx.filters);
-  const noUtxoScopeFilter = !ctx.filters.fundId && !ctx.filters.walletId;
-  const groupIdsInScope = new Set(
-    utxosForMetrics
-      .map((utxo) => utxo.group_id)
-      .filter((groupId): groupId is string => Boolean(groupId)),
-  );
-
-  const purchasesFromYear = noUtxoScopeFilter
-    ? ctx.purchases.filter((purchase) => purchase.purchase_date.startsWith(year))
-    : ctx.purchases.filter(
-        (purchase) =>
-          purchase.group_id != null &&
-          groupIdsInScope.has(purchase.group_id) &&
-          purchase.purchase_date.startsWith(year),
-      );
-
-  return purchasesFromYear.reduce(
-    (sum, purchase) => sum + purchase.btc_amount_sats,
-    0,
-  );
+  return proportionalPurchaseSlicesForUtxos(filterUtxosForChart(ctx.utxos, ctx.filters), purchasesByGroupId(ctx.purchases, ctx.purchaseGroups))
+    .filter((slice) => slice.purchase.purchase_date.startsWith(year))
+    .reduce((sum, slice) => sum + slice.receivedSats, 0);
 }
 
 export function buildConstantStackChartPlotPoints(
@@ -188,25 +149,8 @@ export function buildSummaryChartPlotPoints(
 }
 
 export function chartHistoryStartMs(ctx: SummaryChartContext): number | null {
-  const utxosForMetrics = filterUtxosForChart(ctx.utxos, ctx.filters);
-  if (utxosForMetrics.length === 0) return null;
-
-  const utxoById = new Map(utxosForMetrics.map((u) => [u.id, u]));
-  const byGroup = purchasesByGroupId(ctx.purchases);
-
-  let minT = Number.MAX_SAFE_INTEGER;
-  for (const utxo of utxosForMetrics) {
-    const t = chartHistoryAcquisitionMs(utxo, byGroup);
-    if (t != null) minT = Math.min(minT, t);
-  }
-  for (const spend of ctx.spends) {
-    if (!spend.utxo_ids.some((id) => utxoById.has(id))) continue;
-    const t = parseDateToMs(spend.spend_date);
-    if (t != null) minT = Math.min(minT, t);
-  }
-
-  if (minT === Number.MAX_SAFE_INTEGER) return null;
-  return minT - 86_400_000;
+  const first = buildScopedSatsEvents(ctx)[0];
+  return first ? first.tMillis - 86_400_000 : null;
 }
 
 /** Price history fetch start: year window when zoomed to a year, else full scoped timeline. */

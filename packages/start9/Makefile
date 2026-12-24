@@ -1,17 +1,18 @@
 # StartOS 0.4.x package (TypeScript SDK + start-cli).
 #
-# Prereqs: Node.js/npm, start-cli, Docker (or use image-import fallback below).
+# Prereqs: Node.js/npm, start-cli, Docker. No sudo, and no docker buildx for the first two.
 #
-#   make x86          # build nomoxcel-utxo_x86_64.s9pk (typical for sideload)
-#   make arm          # build nomoxcel-utxo_aarch64.s9pk
-#   make              # build all configured arches
+#   make x86-import   # build the image and pack nomoxcel-utxo_x86_64.s9pk (typical for sideload)
+#   make test-image   # run that image on made-up data
+#   make x86-pack     # pack only (the image must exist)
+#   make x86          # build through docker buildx (needs docker-buildx-plugin)
 #   make install      # install latest .s9pk to ~/.startos/config.yaml host
 #
 # Docs: https://docs.start9.com/packaging/0.4.0.x/
 
 ARCHES := x86 arm
 
-.PHONY: verify image-import clean-rootfs x86-import arm-import x86-pack arm-pack
+.PHONY: verify image-import test-image x86-import arm-import x86-pack arm-pack
 
 # Build .s9pk using a pre-built local Docker image (after `make image-import`).
 x86-import: check-deps image-import
@@ -32,8 +33,8 @@ arm-pack: check-deps
 	@scripts/pack-local-image.sh aarch64
 
 image-import: check-deps
-	@chmod +x scripts/build-image-import.sh scripts/docker.sh
-	@scripts/build-image-import.sh "start9/nomoxcel-utxo/main:0.2.3"
+	@chmod +x scripts/build-image-import.sh scripts/build-artifacts.sh scripts/docker.sh
+	@scripts/build-image-import.sh "start9/nomoxcel-utxo/main:local"
 	@echo "Local Docker image ready."
 
 verify: check-deps
@@ -41,8 +42,8 @@ verify: check-deps
 	start-cli s9pk inspect nomoxcel-utxo_x86_64.s9pk manifest >/dev/null
 	@echo "OK: nomoxcel-utxo_x86_64.s9pk"
 
-clean-rootfs:
-	@sudo rm -rf ../apps/web/.pack/rootfs
+test-image:
+	@scripts/test-image.sh "start9/nomoxcel-utxo/main:local"
 
 include s9pk.mk
 

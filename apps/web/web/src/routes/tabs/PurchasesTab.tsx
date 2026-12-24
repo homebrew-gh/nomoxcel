@@ -5,7 +5,6 @@ import { ConfirmDeletePanel } from "../../components/ConfirmDeletePanel";
 import { CopyableText } from "../../components/CopyableText";
 import { EditPurchasePanel } from "../../components/EditPurchasePanel";
 import { OverlayPanel } from "../../components/OverlayPanel";
-import { StatusBanner } from "../../components/StatusBanner";
 import {
   DataPage,
   DataTable,
@@ -18,7 +17,7 @@ import { useBtcUnit } from "../../lib/btcUnit";
 import { satsToUsd, useBtcPrice } from "../../lib/btcPrice";
 import type { Purchase } from "../../lib/appData";
 import { unassignedPurchases as listUnassignedPurchases, unassignedSatsForPurchase } from "../../lib/purchaseAllocations";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 const PAGE_SIZE = 10;
 
@@ -27,17 +26,14 @@ export function PurchasesTab() {
     purchases,
     purchaseGroups,
     purchasesUpdatedAt,
-    recordCount,
-    decryptedCount,
     loading,
-    error,
     syncing,
     reload,
     addPurchase,
     addPurchasesBulk,
     updatePurchase,
     deletePurchase,
-  } = useRelayData();
+  } = useHouseholdData();
   const { usd: btcUsd } = useBtcPrice();
   const { unit, formatAmount } = useBtcUnit();
   const [query, setQuery] = useState("");
@@ -105,7 +101,7 @@ export function PurchasesTab() {
         actions={
           <div className="flex gap-2">
             <button className="btn-ghost text-sm" onClick={reload} disabled={loading || syncing}>
-              {loading ? "Loading…" : syncing ? "Syncing…" : "Refresh relay"}
+              {loading ? "Loading…" : syncing ? "Syncing…" : "Refresh"}
             </button>
             <button
               className="btn-ghost text-sm"
@@ -124,12 +120,6 @@ export function PurchasesTab() {
           </div>
         }
       >
-        {!loading && !error && recordCount > 0 && purchases.length === 0 ? (
-          <StatusBanner
-            tone="warn"
-            message={`Relay returned ${recordCount} encrypted record(s) (${decryptedCount} decrypted) but no purchase lots were parsed.`}
-          />
-        ) : null}
 
         <div className="grid gap-3 sm:grid-cols-3">
           <MetricCard
@@ -140,7 +130,7 @@ export function PurchasesTab() {
                 ? `${unassignedCount} unassigned on UTXO tab`
                 : purchasesUpdatedAt
                   ? `Updated ${formatDate(purchasesUpdatedAt)}`
-                  : "Loaded from io.nomoxcel.utxo.purchases"
+                  : "None yet"
             }
             tone="primary"
           />
@@ -188,7 +178,7 @@ export function PurchasesTab() {
             ]}
           >
             {loading ? (
-              <MutedTableRow colSpan={6}>Loading purchases from relay…</MutedTableRow>
+              <MutedTableRow colSpan={6}>Loading purchases…</MutedTableRow>
             ) : sortedPurchases.length > 0 ? (
               visiblePurchases.flatMap((purchase) => {
                 const selected = selectedPurchaseId === purchase.id;

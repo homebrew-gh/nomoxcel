@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, ApiError } from "../lib/api";
+import { api } from "../lib/api";
+import { ApiError } from "../lib/apiError";
 import { formatBtcAmountShort, formatUsd } from "../lib/format";
 import { useBtcUnit } from "../lib/btcUnit";
 import {
@@ -378,8 +379,8 @@ export function SummaryValueChart({
 
   const chartDescription =
     yearChartMode && !showFullHistory
-      ? "Market value of sats purchased in the selected year (matches the year Summary metrics). The chart zooms to that calendar year."
-      : "Total USD value of UTXOs matching your filters, from each acquisition through recorded spends.";
+      ? "What the sats bought that year and still held were worth during it."
+      : "What your coins were worth, each purchase from the day you bought it, and what you sold until its sale.";
 
   return (
     <section className="card min-w-0 overflow-hidden p-5">

@@ -32,14 +32,17 @@ import io.nomoxcel.utxo.data.Utxo
 import io.nomoxcel.utxo.data.UtxoDisposal
 import io.nomoxcel.utxo.ui.SatsText
 import java.time.format.DateTimeFormatter
-import java.util.UUID
+import io.nomoxcel.utxo.ui.parseDateToInstant
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 
 @Composable
 fun AddSpendSheet(
     /** UTXOs that can be disposed (positive balance, not stuck in legacy full-spend rows). */
     availableUtxos: List<Utxo>,
     onDismiss: () -> Unit,
-    onSubmit: (Spend) -> Unit,
+    /** Runs on the server. Answers with what went wrong, or null when it was done. */
+    onSell: suspend (Spend) -> String?,
     modifier: Modifier = Modifier
 ) {
     var selectedUtxoIds by rememberSaveable { mutableStateOf<Set<String>>(emptySet()) }
@@ -64,6 +67,8 @@ fun AddSpendSheet(
     }
     var memo by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -85,7 +90,7 @@ fun AddSpendSheet(
         Spacer(modifier = Modifier.height(8.dp))
         if (availableUtxos.isEmpty()) {
             Text(
-                text = "No UTXOs available with a spendable balance (add UTXOs on the UTXO tab, or fix legacy data if a coin still appears after an old spend).",
+                text = "No coins to spend. Add one on the UTXO tab first.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -101,9 +106,7 @@ fun AddSpendSheet(
                 ) {
                     items(availableUtxos, key = { it.id }) { utxo ->
                         val selected = selectedUtxoIds.contains(utxo.id)
-                        val label = utxo.label?.takeIf { it.isNotBlank() }
-                            ?: utxo.address?.takeIf { it.isNotBlank() }
-                            ?: (utxo.id.take(16) + if (utxo.id.length > 16) "…" else "")
+                        val label = utxo.shownName
                         val date = utxo.receivedAt?.take(10) ?: "—"
                         Column(
                             modifier = Modifier
@@ -270,6 +273,7 @@ fun AddSpendSheet(
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
+            enabled = !busy,
             onClick = {
                 val price = sellPriceUsd.trim().toDoubleOrNull()
                 val exchangeTrim = exchangeVendor.trim()
@@ -278,6 +282,8 @@ fun AddSpendSheet(
                     totalSats <= 0 -> error = "Enter valid sats for each selected UTXO"
                     price == null || price < 0 -> error = "Enter a valid sell price (USD per BTC)"
                     exchangeTrim.isBlank() -> error = "Enter exchange or vendor"
+                    spendDate.isNotBlank() && parseDateToInstant(spendDate) == null -> error = "Use YYYY-MM-DD for the date"
+                    saleFeesUsd.isNotBlank() && (saleFeesUsd.trim().toDoubleOrNull() ?: -1.0) < 0 -> error = "Enter valid selling fees"
                     else -> {
                         val disposals = ArrayList<UtxoDisposal>()
                         for (id in selectedUtxoIds) {
@@ -285,7 +291,7 @@ fun AddSpendSheet(
                             val sats = satsForUtxo(u)
                             when {
                                 sats <= 0 -> {
-                                    error = "Enter sats sold for ${u.label ?: u.address ?: u.id.take(12)}"
+                                    error = "Enter sats sold for ${u.shownName}"
                                     return@Button
                                 }
                                 sats > u.amountSats -> {
@@ -301,25 +307,30 @@ fun AddSpendSheet(
                         }
                         val feesUsd = saleFeesUsd.trim().toDoubleOrNull()?.takeIf { it >= 0 }
                         val spend = Spend(
-                            id = UUID.randomUUID().toString(),
+                            id = "",
                             utxoIds = disposals.map { it.utxoId },
                             totalSats = disposals.sumOf { it.satsDisposed },
                             sellPriceUsd = price,
                             exchangeVendor = exchangeTrim,
                             referenceNumber = referenceNumber.trim().takeIf { it.isNotBlank() },
-                            spendDate = spendDate.trim().takeIf { it.isNotBlank() }?.let { "${it}T00:00:00Z" },
+                            spendDate = spendDate.trim().takeIf { it.isNotBlank() },
                             saleFeesUsd = feesUsd,
                             utxoDisposals = disposals,
                             memo = memo.trim().takeIf { it.isNotBlank() },
                         )
-                        onSubmit(spend)
-                        onDismiss()
+                        busy = true
+                        error = null
+                        scope.launch {
+                            error = onSell(spend)
+                            busy = false
+                            if (error == null) onDismiss()
+                        }
                     }
                 }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Save spend")
+            Text(if (busy) "Saving…" else "Save spend")
         }
     }
 }

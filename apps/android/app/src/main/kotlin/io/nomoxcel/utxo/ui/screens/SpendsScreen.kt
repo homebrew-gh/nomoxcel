@@ -40,7 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.nomoxcel.utxo.data.Purchase
 import io.nomoxcel.utxo.data.Spend
+import io.nomoxcel.utxo.ui.formatSatsString
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import io.nomoxcel.utxo.data.Utxo
 import io.nomoxcel.utxo.data.canSelectUtxoForSpend
 import io.nomoxcel.utxo.ui.GlowCard
@@ -63,16 +67,18 @@ private fun List<Spend>.sortedBySpendDate(order: SpendDateSortOrder): List<Spend
 fun SpendsScreen(
     spends: List<Spend>,
     utxos: List<Utxo>,
-    isRelayRefreshing: Boolean,
+    isRefreshing: Boolean,
     onRefresh: () -> Unit,
-    onAddSpend: (Spend) -> Unit,
+    purchases: List<Purchase>,
+    /** These two run on the server. They answer with what went wrong, or null when it was done. */
+    onSell: suspend (Spend) -> String?,
     onUpdateSpend: (Spend) -> Unit,
-    onDeleteSpend: (String) -> Unit,
+    onUndoSpend: suspend (String) -> String?,
     modifier: Modifier = Modifier
 ) {
     var showAddSheet by remember { mutableStateOf(false) }
     var spendToEdit by remember { mutableStateOf<Spend?>(null) }
-    var spendIdPendingDelete by remember { mutableStateOf<String?>(null) }
+    var spendIdPendingUndo by remember { mutableStateOf<String?>(null) }
     var filterYear by remember { mutableStateOf<String?>(null) }
     var filterExchange by remember { mutableStateOf<String?>(null) }
     var spendDateSortOrder by remember { mutableStateOf(SpendDateSortOrder.NewestFirst) }
@@ -87,6 +93,7 @@ fun SpendsScreen(
         spendDateSortOrder = SpendDateSortOrder.NewestFirst
     }
 
+    val purchaseNames = remember(purchases) { purchases.associate { it.id to it.exchange } }
     val uniqueYears = remember(spends) {
         spends.mapNotNull { it.spendDate?.take(4) }.filter { it.length == 4 }.toSet().sortedDescending()
     }
@@ -102,26 +109,29 @@ fun SpendsScreen(
         }
     }
 
-    spendIdPendingDelete?.let { deleteId ->
+    spendIdPendingUndo?.let { id ->
+        val scope = rememberCoroutineScope()
+        var busy by remember { mutableStateOf(false) }
+        var problem by remember { mutableStateOf<String?>(null) }
         AlertDialog(
-            onDismissRequest = { spendIdPendingDelete = null },
-            title = { Text("Delete this spend?") },
-            text = {
-                Text(
-                    "Disposed sats will be added back to the matching UTXO rows on your relay. " +
-                        "If an output was fully removed, a minimal row is re-created (you may need to re-link wallet or labels)."
-                )
-            },
+            onDismissRequest = { if (!busy) spendIdPendingUndo = null },
+            title = { Text("Undo this spend?") },
+            text = { Text(problem ?: "The spend is removed, and its coins go back to how they were before it.") },
             confirmButton = {
                 TextButton(
+                    enabled = !busy,
                     onClick = {
-                        onDeleteSpend(deleteId)
-                        spendIdPendingDelete = null
+                        busy = true
+                        scope.launch {
+                            problem = onUndoSpend(id)
+                            busy = false
+                            if (problem == null) spendIdPendingUndo = null
+                        }
                     }
-                ) { Text("Delete") }
+                ) { Text(if (busy) "Undoing…" else if (problem != null) "Try again" else "Undo") }
             },
             dismissButton = {
-                TextButton(onClick = { spendIdPendingDelete = null }) { Text("Cancel") }
+                TextButton(enabled = !busy, onClick = { spendIdPendingUndo = null }) { Text("Cancel") }
             }
         )
     }
@@ -234,7 +244,7 @@ fun SpendsScreen(
                 }
             }
             PullToRefreshBox(
-                isRefreshing = isRelayRefreshing,
+                isRefreshing = isRefreshing,
                 onRefresh = onRefresh,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -266,7 +276,8 @@ fun SpendsScreen(
                             SpendCard(
                                 spend = spend,
                                 onEdit = { spendToEdit = spend },
-                                onDelete = { spendIdPendingDelete = spend.id },
+                                purchaseNames = purchaseNames,
+                                onUndo = { spendIdPendingUndo = spend.id },
                                 modifier = Modifier.animateItem()
                             )
                         }
@@ -298,10 +309,7 @@ fun SpendsScreen(
             AddSpendSheet(
                 availableUtxos = spendableUtxos,
                 onDismiss = { showAddSheet = false },
-                onSubmit = { spend ->
-                    onAddSpend(spend)
-                    showAddSheet = false
-                }
+                onSell = onSell
             )
         }
     }
@@ -330,14 +338,15 @@ fun SpendsScreen(
 private fun SpendCard(
     spend: Spend,
     onEdit: () -> Unit,
-    onDelete: () -> Unit,
+    purchaseNames: Map<String, String>,
+    onUndo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var expanded by remember(spend.id) { mutableStateOf(false) }
     val grossUsd = spend.totalSats * (spend.sellPriceUsd / 100_000_000.0)
     val netUsd = spend.saleFeesUsd?.let { grossUsd - it } ?: grossUsd
     val mono = LocalMonoTypography.current
-    val canDelete = !spend.utxoDisposals.isNullOrEmpty()
+    val labels = remember(spend) { spend.sources.associate { it.utxo.id to it.utxo.shownName } }
 
     GlowCard(modifier = modifier) {
         Column(
@@ -409,10 +418,7 @@ private fun SpendCard(
                     Text(if (expanded) "Hide breakdown" else "Breakdown")
                 }
                 TextButton(onClick = onEdit) { Text("Edit") }
-                TextButton(
-                    onClick = onDelete,
-                    enabled = canDelete
-                ) { Text("Delete") }
+                TextButton(onClick = onUndo) { Text("Undo") }
             }
             if (expanded) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -433,7 +439,7 @@ private fun SpendCard(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = d.utxoId,
+                                    text = labels[d.utxoId] ?: "Unnamed coin",
                                     style = mono.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -441,6 +447,15 @@ private fun SpendCard(
                                     Text(
                                         text = "Basis (this slice): $%.2f".format(b),
                                         style = mono.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                d.lots.forEach { lot ->
+                                    val from = lot.purchaseId?.let { purchaseNames[it] } ?: "Manual basis"
+                                    val bought = lot.acquiredAt?.take(10) ?: "no date"
+                                    Text(
+                                        text = "$from, $bought: ${formatSatsString(lot.sats)} sats, basis $%.2f".format(lot.basisUsd),
+                                        style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }

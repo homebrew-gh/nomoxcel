@@ -17,9 +17,9 @@ What you expected to happen.
 
 **Environment**
 - OS: [e.g. Linux, Android version]
-- App: [Linux CLI / Android]
+- App: [web / server / Android]
 - Version or commit: [e.g. 0.1.0 or abc1234]
-- Relay: [e.g. self-hosted, NIP-42 enabled]
+- Where the server runs: [e.g. Start9, a computer]
 
 **Additional context**
 Logs (redact secrets), screenshots, or config (redact secrets).

@@ -16,7 +16,7 @@ import {
   parseOptionalRateInput,
 } from "../../lib/taxProfile";
 import { usStateName, US_STATES } from "../../lib/usStates";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 import type { TaxProfile } from "../../lib/appData";
 
 function parseUsdInput(raw: string): number {
@@ -28,7 +28,7 @@ function parseUsdInput(raw: string): number {
 
 export function TaxProfileRoute() {
   const { taxProfile, taxProfileUpdatedAt, saveTaxProfile, syncing, syncError } =
-    useRelayData();
+    useHouseholdData();
 
   const [filingStatus, setFilingStatus] = useState<TaxProfile["filing_status"]>("single");
   const [incomeStr, setIncomeStr] = useState("");
@@ -102,7 +102,7 @@ export function TaxProfileRoute() {
         applyMdCapGainsSurtax,
       });
       await saveTaxProfile(profile);
-      setSavedMessage("Tax profile saved to your relay.");
+      setSavedMessage("Tax profile saved to your server.");
     } catch {
       setError("Could not save tax profile.");
     }
@@ -112,7 +112,7 @@ export function TaxProfileRoute() {
     <DataPage
       eyebrow="Insights"
       title="Tax Profile"
-      description="Filing status, income, and residence — plus optional state/local rates you research yourself — synced to your relay on every device."
+      description="Filing status, income, and residence — plus optional state/local rates you research yourself — kept on your server, for you alone."
       actions={
         <Link to="/app/home/insights" className="btn-ghost text-sm">
           ← All tools
@@ -284,7 +284,7 @@ export function TaxProfileRoute() {
           disabled={syncing}
           onClick={() => void onSave()}
         >
-          {syncing ? "Saving…" : "Save to relay"}
+          {syncing ? "Saving…" : "Save"}
         </button>
 
         {isTaxProfileComplete(taxProfile) ? (

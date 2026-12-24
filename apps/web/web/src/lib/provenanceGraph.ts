@@ -70,6 +70,19 @@ export function buildProvenanceGraph(input: {
   const { focusUtxoId, purchases, groups, utxos, transfers, spends, wallets } =
     input;
 
+  /** The transaction and output of each coin known by an id of its own. */
+  const outpoints = new Map<string, string>();
+  const known = (id: string, coin: { txid: string; vout: number }) => {
+    if (coin.txid !== "pending") outpoints.set(id, `${coin.txid}#${coin.vout}`);
+  };
+  for (const utxo of utxos) known(utxo.id, utxo);
+  for (const { sources, destination, change } of transfers) {
+    for (const coin of [...sources, destination, ...(change ? [change] : [])]) known(coin.utxo_id, coin);
+  }
+  for (const spend of spends) {
+    for (const { utxo } of spend.source_snapshots ?? []) known(utxo.id, utxo);
+  }
+
   const nodes: ProvenanceNode[] = [];
   const edges: ProvenanceEdge[] = [];
   const nodeIds = new Set<string>();
@@ -312,8 +325,8 @@ export function buildProvenanceGraph(input: {
       id: `utxo:${hop.utxoId}`,
       kind: "utxo",
       column: col,
-      label: truncateAddr(hop.address) || hop.utxoId,
-      subtitle: hop.utxoId.startsWith("pending") ? "Pending outpoint" : hop.utxoId.slice(0, 12),
+      label: truncateAddr(hop.address) || "Coin",
+      subtitle: outpoints.get(hop.utxoId) ?? "No transaction id",
       walletName: hop.isActive
         ? walletDisplayName(hop.walletId, wallets)
         : transferWalletDisplayName(hop.walletId, hop.walletName, wallets),

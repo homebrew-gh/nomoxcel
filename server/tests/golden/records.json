@@ -1,0 +1,5033 @@
+{
+ "purchases": [
+  {
+   "id": "caaa1b02-ba02-48b5-9f75-89beecb91711",
+   "exchange": "Exchange 1",
+   "purchase_date": "2023-10-28T00:00:00.000Z",
+   "btc_amount_sats": 773116,
+   "btc_price_usd": 73423,
+   "reference_number": "REF-3643",
+   "group_id": null
+  },
+  {
+   "id": "b7996065-d351-4229-94c3-743ce07a76cd",
+   "exchange": "Exchange 1",
+   "purchase_date": "2019-01-09T00:00:00.000Z",
+   "btc_amount_sats": 1722541,
+   "btc_price_usd": 40554,
+   "reference_number": "REF-9546",
+   "group_id": null
+  },
+  {
+   "id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+   "exchange": "Exchange 2",
+   "purchase_date": "2023-11-25T00:00:00.000Z",
+   "btc_amount_sats": 2018968,
+   "btc_price_usd": 55859.04,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-10-05T00:00:00.000Z",
+   "btc_amount_sats": 1330768,
+   "btc_price_usd": 87418.41,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "5be507d1-028d-41ae-8587-b722854d78b8",
+   "exchange": "Exchange 3",
+   "purchase_date": "2023-11-17T00:00:00.000Z",
+   "btc_amount_sats": 3623005,
+   "btc_price_usd": 69021.59,
+   "reference_number": "REF-6099",
+   "group_id": null
+  },
+  {
+   "id": "a8d0e563-fc59-490a-85d3-350a2d600395",
+   "exchange": "Exchange 3",
+   "purchase_date": "2019-06-13T00:00:00.000Z",
+   "btc_amount_sats": 2139663,
+   "btc_price_usd": 30558.6,
+   "reference_number": "REF-9781",
+   "group_id": null
+  },
+  {
+   "id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+   "exchange": "Exchange 3",
+   "purchase_date": "2022-06-25T00:00:00.000Z",
+   "btc_amount_sats": 644296,
+   "btc_price_usd": 26678.27,
+   "reference_number": "REF-8360",
+   "group_id": null
+  },
+  {
+   "id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-04-22T00:00:00.000Z",
+   "btc_amount_sats": 2070018,
+   "btc_price_usd": 73959,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+   "exchange": "Exchange 2",
+   "purchase_date": "2023-05-24T00:00:00.000Z",
+   "btc_amount_sats": 1445598,
+   "btc_price_usd": 72943.2,
+   "reference_number": "REF-8084",
+   "group_id": null
+  },
+  {
+   "id": "f8949965-5d3f-4779-ad2c-d8b45d37f7ea",
+   "exchange": "Exchange 1",
+   "purchase_date": "2019-08-23T00:00:00.000Z",
+   "btc_amount_sats": 2073237,
+   "btc_price_usd": 17413.43,
+   "reference_number": "REF-5524",
+   "group_id": "cd7c3da6-953a-4a1e-b807-58de92369333"
+  },
+  {
+   "id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-05-09T00:00:00.000Z",
+   "btc_amount_sats": 2782271,
+   "btc_price_usd": 68470.27,
+   "reference_number": "REF-8826",
+   "group_id": null
+  },
+  {
+   "id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+   "exchange": "Exchange 2",
+   "purchase_date": "2019-03-21T00:00:00.000Z",
+   "btc_amount_sats": 1987496,
+   "btc_price_usd": 60729.61,
+   "reference_number": "REF-1278",
+   "group_id": null
+  },
+  {
+   "id": "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2",
+   "exchange": "Exchange 2",
+   "purchase_date": "2021-12-03T00:00:00.000Z",
+   "btc_amount_sats": 1937037,
+   "btc_price_usd": 41671,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "c62a8fb7-14cc-45e9-a8ab-c7ffb27745fc",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-10-28T00:00:00.000Z",
+   "btc_amount_sats": 1652067,
+   "btc_price_usd": 51810.68,
+   "reference_number": "REF-6895",
+   "group_id": null
+  },
+  {
+   "id": "388132fc-cb9d-499b-9428-2bd169a308e2",
+   "exchange": "Exchange 1",
+   "purchase_date": "2019-01-18T00:00:00.000Z",
+   "btc_amount_sats": 1584341,
+   "btc_price_usd": 40734.35,
+   "reference_number": "REF-1698",
+   "group_id": null
+  },
+  {
+   "id": "2611a32e-ba73-4a1e-8bca-c504b4a984e5",
+   "exchange": "Exchange 1",
+   "purchase_date": "2020-03-25T00:00:00.000Z",
+   "btc_amount_sats": 2903328,
+   "btc_price_usd": 48482,
+   "reference_number": null,
+   "group_id": "b0f5cc4d-57a9-4d2a-b713-eefdfafd2164"
+  },
+  {
+   "id": "d5935bf6-ca6c-42ad-a0a5-634970e11b8d",
+   "exchange": "Exchange 2",
+   "purchase_date": "2022-04-19T00:00:00.000Z",
+   "btc_amount_sats": 353267,
+   "btc_price_usd": 67472,
+   "reference_number": "REF-3280",
+   "group_id": "spend-0ee78f1298e39516:disposed:f4876f9894a0f784"
+  },
+  {
+   "id": "71943458-c357-45fa-94f2-dda3e4bd2e14",
+   "exchange": "Exchange 2",
+   "purchase_date": "2022-09-12T00:00:00.000Z",
+   "btc_amount_sats": 2297332,
+   "btc_price_usd": 14044,
+   "reference_number": "REF-5464",
+   "group_id": "spend-d308d7283ea294a4:disposed:9517ca1ed14eb16a"
+  },
+  {
+   "id": "b1aa476e-c707-4a92-96fb-15ecc697de16",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-11-28T00:00:00.000Z",
+   "btc_amount_sats": 1815785,
+   "btc_price_usd": 63918,
+   "reference_number": "REF-8105",
+   "group_id": "a2fe35e9-90bb-4bfd-9a06-710f366d00ed"
+  },
+  {
+   "id": "91c9e031-083f-416b-a271-541914786179",
+   "exchange": "Exchange 3",
+   "purchase_date": "2019-03-20T00:00:00.000Z",
+   "btc_amount_sats": 2698844,
+   "btc_price_usd": 81951,
+   "reference_number": "REF-5346",
+   "group_id": null
+  },
+  {
+   "id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+   "exchange": "Exchange 1",
+   "purchase_date": "2023-12-18T00:00:00.000Z",
+   "btc_amount_sats": 3844025,
+   "btc_price_usd": 58295,
+   "reference_number": "REF-4261",
+   "group_id": null
+  },
+  {
+   "id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+   "exchange": "Exchange 1",
+   "purchase_date": "2020-12-04T00:00:00.000Z",
+   "btc_amount_sats": 871015,
+   "btc_price_usd": 49369.64,
+   "reference_number": "REF-7639",
+   "group_id": null
+  },
+  {
+   "id": "acd0c657-4336-4596-99f0-f0c907fb5232",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-11-09T00:00:00.000Z",
+   "btc_amount_sats": 3896243,
+   "btc_price_usd": 80398.37,
+   "reference_number": "REF-2974",
+   "group_id": null
+  },
+  {
+   "id": "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-08-21T00:00:00.000Z",
+   "btc_amount_sats": 1900427,
+   "btc_price_usd": 34888,
+   "reference_number": "REF-1643",
+   "group_id": null
+  },
+  {
+   "id": "898173cc-9214-4987-8975-f85aab1ce6c0",
+   "exchange": "Exchange 2",
+   "purchase_date": "2023-03-08T00:00:00.000Z",
+   "btc_amount_sats": 59488,
+   "btc_price_usd": 81796,
+   "reference_number": "REF-1580",
+   "group_id": null
+  },
+  {
+   "id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+   "exchange": "Exchange 3",
+   "purchase_date": "2021-08-06T00:00:00.000Z",
+   "btc_amount_sats": 1850694,
+   "btc_price_usd": 88316.57,
+   "reference_number": "REF-7978",
+   "group_id": null
+  },
+  {
+   "id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-05-09T00:00:00.000Z",
+   "btc_amount_sats": 3171446,
+   "btc_price_usd": 67120.07,
+   "reference_number": "REF-4943",
+   "group_id": null
+  },
+  {
+   "id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+   "exchange": "Exchange 2",
+   "purchase_date": "2022-01-11T00:00:00.000Z",
+   "btc_amount_sats": 156568,
+   "btc_price_usd": 43119,
+   "reference_number": "REF-9574",
+   "group_id": null
+  },
+  {
+   "id": "6380b3a8-4667-4b78-815c-0f1e06897d49",
+   "exchange": "Exchange 2",
+   "purchase_date": "2023-06-23T00:00:00.000Z",
+   "btc_amount_sats": 2597373,
+   "btc_price_usd": 56286,
+   "reference_number": "REF-4551",
+   "group_id": null
+  },
+  {
+   "id": "25d1f191-febe-4198-bc97-8d43f8af4a87",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-06-08T00:00:00.000Z",
+   "btc_amount_sats": 52010,
+   "btc_price_usd": 13872.23,
+   "reference_number": "REF-3983",
+   "group_id": null
+  },
+  {
+   "id": "d1338066-509e-452f-92e5-99308b80238a",
+   "exchange": "Exchange 3",
+   "purchase_date": "2021-10-18T00:00:00.000Z",
+   "btc_amount_sats": 1312532,
+   "btc_price_usd": 42536.43,
+   "reference_number": "REF-4862",
+   "group_id": null
+  },
+  {
+   "id": "7dcd9296-6f6e-49ec-96fa-19968591dde4",
+   "exchange": "Exchange 3",
+   "purchase_date": "2019-04-08T00:00:00.000Z",
+   "btc_amount_sats": 1816233,
+   "btc_price_usd": 73781,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "aabe0d31-6a11-4ba8-a985-27ea9428dbb3",
+   "exchange": "Exchange 2",
+   "purchase_date": "2019-08-27T00:00:00.000Z",
+   "btc_amount_sats": 3217877,
+   "btc_price_usd": 76574.13,
+   "reference_number": "REF-3457",
+   "group_id": "5be1d432-5dd2-4646-94d5-ece15faa2412"
+  },
+  {
+   "id": "58598ce4-d1ed-4939-a758-6e6c3d37a6f4",
+   "exchange": "Exchange 1",
+   "purchase_date": "2022-08-26T00:00:00.000Z",
+   "btc_amount_sats": 939198,
+   "btc_price_usd": 35678.77,
+   "reference_number": "REF-4015",
+   "group_id": "3038dd06-01ab-4294-82c8-8d1766b28c48"
+  },
+  {
+   "id": "d0e35349-168e-4619-aed4-5a9058c81fda",
+   "exchange": "Exchange 2",
+   "purchase_date": "2022-11-01T00:00:00.000Z",
+   "btc_amount_sats": 1512001,
+   "btc_price_usd": 56774.54,
+   "reference_number": "REF-5127",
+   "group_id": "3e330dda-a5b0-48e6-be0d-44ed747671e1"
+  },
+  {
+   "id": "93112d09-eba4-452b-b6a8-9bebd1bdf076",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-02-10T00:00:00.000Z",
+   "btc_amount_sats": 2618669,
+   "btc_price_usd": 48092.02,
+   "reference_number": "REF-5319",
+   "group_id": null
+  },
+  {
+   "id": "b1ed3210-9ada-4711-afea-663c9c856d18",
+   "exchange": "Exchange 2",
+   "purchase_date": "2023-07-23T00:00:00.000Z",
+   "btc_amount_sats": 3386839,
+   "btc_price_usd": 15466.72,
+   "reference_number": "REF-2410",
+   "group_id": "0315222e-b3d6-4449-ba18-a838f311935f"
+  },
+  {
+   "id": "14b6bea0-24b8-4dc1-ab38-93bf7672d521",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-12-07T00:00:00.000Z",
+   "btc_amount_sats": 369732,
+   "btc_price_usd": 31947.06,
+   "reference_number": "REF-9871",
+   "group_id": "b0f5cc4d-57a9-4d2a-b713-eefdfafd2164"
+  },
+  {
+   "id": "36d99cbe-9e12-4ca3-938a-cad8161add82",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-05-18T00:00:00.000Z",
+   "btc_amount_sats": 2233588,
+   "btc_price_usd": 18203.15,
+   "reference_number": "REF-4503",
+   "group_id": "a2fe35e9-90bb-4bfd-9a06-710f366d00ed"
+  },
+  {
+   "id": "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+   "exchange": "Exchange 3",
+   "purchase_date": "2019-08-16T00:00:00.000Z",
+   "btc_amount_sats": 1637236,
+   "btc_price_usd": 30270,
+   "reference_number": "REF-4430",
+   "group_id": null
+  },
+  {
+   "id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-07-18T00:00:00.000Z",
+   "btc_amount_sats": 2197055,
+   "btc_price_usd": 35056,
+   "reference_number": "REF-2693",
+   "group_id": null
+  },
+  {
+   "id": "92da1670-8e08-43e0-b524-ba5243ec2e15",
+   "exchange": "Exchange 2",
+   "purchase_date": "2021-12-09T00:00:00.000Z",
+   "btc_amount_sats": 2268192,
+   "btc_price_usd": 50091,
+   "reference_number": "REF-3173",
+   "group_id": null
+  },
+  {
+   "id": "2666b0d1-0782-48e7-982e-066c61b316ae",
+   "exchange": "Exchange 2",
+   "purchase_date": "2022-10-14T00:00:00.000Z",
+   "btc_amount_sats": 3357889,
+   "btc_price_usd": 13561,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "788ff104-0a20-4f22-a162-68f51a4ebe63",
+   "exchange": "Exchange 3",
+   "purchase_date": "2021-11-15T00:00:00.000Z",
+   "btc_amount_sats": 527915,
+   "btc_price_usd": 50391.57,
+   "reference_number": "REF-8358",
+   "group_id": null
+  },
+  {
+   "id": "3a3dbe1f-c1b0-45b8-b8af-910daaa3ac8c",
+   "exchange": "Exchange 1",
+   "purchase_date": "2022-04-14T00:00:00.000Z",
+   "btc_amount_sats": 903276,
+   "btc_price_usd": 23524.99,
+   "reference_number": "REF-6926",
+   "group_id": null
+  },
+  {
+   "id": "24fa5b80-581f-4ed4-b844-ba9a28cd1047",
+   "exchange": "Exchange 3",
+   "purchase_date": "2022-09-24T00:00:00.000Z",
+   "btc_amount_sats": 821379,
+   "btc_price_usd": 78384.41,
+   "reference_number": "REF-7959",
+   "group_id": "spend-0cb957cf0bf136ab:disposed:7d5a845b5952ca3f"
+  },
+  {
+   "id": "dd762856-49e9-4567-b049-a082c228e8fe",
+   "exchange": "Exchange 1",
+   "purchase_date": "2019-01-20T00:00:00.000Z",
+   "btc_amount_sats": 3754863,
+   "btc_price_usd": 10852.43,
+   "reference_number": "REF-2226",
+   "group_id": null
+  },
+  {
+   "id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+   "exchange": "Exchange 3",
+   "purchase_date": "2021-11-03T00:00:00.000Z",
+   "btc_amount_sats": 2168053,
+   "btc_price_usd": 81619.67,
+   "reference_number": "REF-9830",
+   "group_id": null
+  },
+  {
+   "id": "65186b65-6cd0-4e4c-b02f-9ead3d076501",
+   "exchange": "Exchange 2",
+   "purchase_date": "2023-09-01T00:00:00.000Z",
+   "btc_amount_sats": 2095985,
+   "btc_price_usd": 78831,
+   "reference_number": "REF-5602",
+   "group_id": null
+  },
+  {
+   "id": "344a6651-de36-40d3-ac28-b65eecc7e2a3",
+   "exchange": "Exchange 1",
+   "purchase_date": "2022-12-09T00:00:00.000Z",
+   "btc_amount_sats": 241796,
+   "btc_price_usd": 80381,
+   "reference_number": "REF-4116",
+   "group_id": null
+  },
+  {
+   "id": "60fd40f7-8594-4018-9e75-caad0883581e",
+   "exchange": "Exchange 1",
+   "purchase_date": "2022-11-03T00:00:00.000Z",
+   "btc_amount_sats": 514306,
+   "btc_price_usd": 55364.67,
+   "reference_number": "REF-8816",
+   "group_id": null
+  },
+  {
+   "id": "af68eb56-3487-4fec-9ccd-f3cf37399882",
+   "exchange": "Exchange 2",
+   "purchase_date": "2022-05-14T00:00:00.000Z",
+   "btc_amount_sats": 1808768,
+   "btc_price_usd": 84842,
+   "reference_number": "REF-1046",
+   "group_id": "spend-81a91f8aa5a0198e:disposed:7b663bf629a1076a"
+  },
+  {
+   "id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+   "exchange": "Exchange 1",
+   "purchase_date": "2019-04-05T00:00:00.000Z",
+   "btc_amount_sats": 2050937,
+   "btc_price_usd": 45525.24,
+   "reference_number": "REF-6122",
+   "group_id": null
+  },
+  {
+   "id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+   "exchange": "Exchange 3",
+   "purchase_date": "2023-05-18T00:00:00.000Z",
+   "btc_amount_sats": 3836613,
+   "btc_price_usd": 23037,
+   "reference_number": "REF-6951",
+   "group_id": null
+  },
+  {
+   "id": "0ea468a3-0dcd-4976-9705-d9820f7fc40f",
+   "exchange": "Exchange 1",
+   "purchase_date": "2019-08-22T00:00:00.000Z",
+   "btc_amount_sats": 2448018,
+   "btc_price_usd": 81306.93,
+   "reference_number": "REF-9094",
+   "group_id": null
+  },
+  {
+   "id": "418284d2-b084-4b53-8cee-a6205655fa1a",
+   "exchange": "Exchange 2",
+   "purchase_date": "2021-09-03T00:00:00.000Z",
+   "btc_amount_sats": 1271789,
+   "btc_price_usd": 20912.81,
+   "reference_number": "REF-8352",
+   "group_id": null
+  },
+  {
+   "id": "c36ef610-e2aa-4ac9-98b7-62b660b05cf5",
+   "exchange": "Exchange 3",
+   "purchase_date": "2019-08-15T00:00:00.000Z",
+   "btc_amount_sats": 1118960,
+   "btc_price_usd": 61548,
+   "reference_number": null,
+   "group_id": "a2fe35e9-90bb-4bfd-9a06-710f366d00ed"
+  },
+  {
+   "id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+   "exchange": "Exchange 1",
+   "purchase_date": "2020-05-22T00:00:00.000Z",
+   "btc_amount_sats": 1881844,
+   "btc_price_usd": 25180,
+   "reference_number": "REF-3615",
+   "group_id": null
+  },
+  {
+   "id": "22fcf206-d7b3-4fe1-834a-34c721b9c685",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-09-01T00:00:00.000Z",
+   "btc_amount_sats": 1396278,
+   "btc_price_usd": 20709.45,
+   "reference_number": "REF-6915",
+   "group_id": null
+  },
+  {
+   "id": "8b9b6097-2186-4531-900b-e557c8b0ccec",
+   "exchange": "Exchange 2",
+   "purchase_date": "2021-10-09T00:00:00.000Z",
+   "btc_amount_sats": 1408268,
+   "btc_price_usd": 25032.31,
+   "reference_number": "REF-4700",
+   "group_id": null
+  },
+  {
+   "id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+   "exchange": "Exchange 2",
+   "purchase_date": "2019-03-20T00:00:00.000Z",
+   "btc_amount_sats": 375429,
+   "btc_price_usd": 64327.04,
+   "reference_number": "REF-6974",
+   "group_id": null
+  },
+  {
+   "id": "90e7dea6-079b-4246-b04b-143726ce339e",
+   "exchange": "Exchange 1",
+   "purchase_date": "2021-12-25T00:00:00.000Z",
+   "btc_amount_sats": 2361376,
+   "btc_price_usd": 72382.17,
+   "reference_number": "REF-6339",
+   "group_id": null
+  },
+  {
+   "id": "730a3c64-7993-46f3-91b2-5be94670f654",
+   "exchange": "Exchange 2",
+   "purchase_date": "2019-05-10T00:00:00.000Z",
+   "btc_amount_sats": 2331437,
+   "btc_price_usd": 36886,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+   "exchange": "Exchange 3",
+   "purchase_date": "2020-11-10T00:00:00.000Z",
+   "btc_amount_sats": 1469950,
+   "btc_price_usd": 62614.85,
+   "reference_number": "REF-7596",
+   "group_id": null
+  },
+  {
+   "id": "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+   "exchange": "Exchange 3",
+   "purchase_date": "2022-10-05T00:00:00.000Z",
+   "btc_amount_sats": 2032997,
+   "btc_price_usd": 12981.24,
+   "reference_number": "REF-6558",
+   "group_id": null
+  },
+  {
+   "id": "408ab418-e448-4edd-bd48-8bfc9a98a44f",
+   "exchange": "Exchange 3",
+   "purchase_date": "2022-06-13T00:00:00.000Z",
+   "btc_amount_sats": 3332194,
+   "btc_price_usd": 31389,
+   "reference_number": "REF-5342",
+   "group_id": "cd7c3da6-953a-4a1e-b807-58de92369333"
+  },
+  {
+   "id": "4967b6d8-6ad8-43ce-8f46-a5f1ccdf81e5",
+   "exchange": "Exchange 2",
+   "purchase_date": "2019-10-20T00:00:00.000Z",
+   "btc_amount_sats": 791956,
+   "btc_price_usd": 27467.9,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "105e600d-0233-42c5-b302-0463eec802ed",
+   "exchange": "Exchange 3",
+   "purchase_date": "2019-01-01T00:00:00.000Z",
+   "btc_amount_sats": 2878370,
+   "btc_price_usd": 59929,
+   "reference_number": null,
+   "group_id": null
+  },
+  {
+   "id": "aea64e1c-3fff-4769-9384-0c5b8df2c677",
+   "exchange": "Exchange 1",
+   "purchase_date": "2019-12-13T00:00:00.000Z",
+   "btc_amount_sats": 2980136,
+   "btc_price_usd": 65000.95,
+   "reference_number": "REF-6024",
+   "group_id": "08f9f8a4-ce63-4ef4-af28-20b92a344cab"
+  }
+ ],
+ "purchasesUpdatedAt": "2026-01-02T03:04:05.000Z",
+ "utxos": [
+  {
+   "id": "efc12f6ed435637f0e40915d7482da6c7dbcd21f6cab58e33e1a14a5d5e4e2a6#2",
+   "txid": "efc12f6ed435637f0e40915d7482da6c7dbcd21f6cab58e33e1a14a5d5e4e2a6",
+   "vout": 2,
+   "amount_sats": 1980549,
+   "label": null,
+   "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+   "address": "made-up-address-5382",
+   "cost_basis_usd": 68470.27,
+   "fees_sats": 5882,
+   "group_id": "f5d581f6-3460-492d-8e8d-7fd17c41b738",
+   "received_at": "2023-11-17T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "1a26964d875f292d6db5edd93003311729a2cd82946a54862291b70b1ecd4395#0",
+   "txid": "1a26964d875f292d6db5edd93003311729a2cd82946a54862291b70b1ecd4395",
+   "vout": 0,
+   "amount_sats": 1754510,
+   "label": null,
+   "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+   "address": "made-up-address-1668",
+   "cost_basis_usd": 38039.05974898974,
+   "fees_sats": 7153,
+   "group_id": "3038dd06-01ab-4294-82c8-8d1766b28c48",
+   "received_at": "2023-01-01T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "pending#e2a1e0d5-75c8-4796-809e-5767dc41f3de",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 6475378,
+   "label": null,
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": "made-up-address-8958",
+   "cost_basis_usd": 56570.00545945272,
+   "fees_sats": 1116,
+   "group_id": "08f9f8a4-ce63-4ef4-af28-20b92a344cab",
+   "received_at": null,
+   "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+  },
+  {
+   "id": "pending#d0a8a7b9-a9de-4782-bc08-5fb8982851a2",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 5432340,
+   "label": null,
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": null,
+   "cost_basis_usd": 42734.60842189553,
+   "fees_sats": 5024,
+   "group_id": "a2fe35e9-90bb-4bfd-9a06-710f366d00ed",
+   "received_at": "2023-01-09T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "pending#4778cef18e47c495-change",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 2103053,
+   "label": "Change",
+   "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+   "address": "made-up-address-5695",
+   "cost_basis_usd": 50130.33204460372,
+   "fees_sats": 1190,
+   "group_id": "group-4778cef18e47c495-change",
+   "received_at": "2023-03-14T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "pending#17717c3e92f5c102",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 3518628,
+   "label": "Made-up move",
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": "made-up-address-6788",
+   "cost_basis_usd": 34176.28431752092,
+   "fees_sats": 1659,
+   "group_id": "group-17717c3e92f5c102",
+   "received_at": "2025-08-12T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "pending#17717c3e92f5c102-change",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 2855590,
+   "label": "Change",
+   "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+   "address": "made-up-address-3954",
+   "cost_basis_usd": 34176.2867429498,
+   "fees_sats": 1346,
+   "group_id": "group-17717c3e92f5c102-change",
+   "received_at": "2023-01-16T00:00:00.000Z",
+   "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+  },
+  {
+   "id": "pending#ad793cc12db81ded-change",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 4197059,
+   "label": "Change",
+   "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+   "address": "made-up-address-420",
+   "cost_basis_usd": 75606.89121885112,
+   "fees_sats": 1620,
+   "group_id": "group-ad793cc12db81ded-change",
+   "received_at": "2023-11-20T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "pending#7c8839d9-7148-4fe9-8477-379837e78215",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 395074,
+   "label": "Made-up coin",
+   "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+   "address": "made-up-address-216",
+   "cost_basis_usd": 59929.00000000001,
+   "fees_sats": 2835,
+   "group_id": "e1602571-cef3-4e80-aad0-f46c4cb32c50",
+   "received_at": "2023-02-07T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "380d3f252a7ffcf78ce96eb2f7750af10067e47dc1ef22e984b1f23f17c6e044#0",
+   "txid": "380d3f252a7ffcf78ce96eb2f7750af10067e47dc1ef22e984b1f23f17c6e044",
+   "vout": 0,
+   "amount_sats": 4824430,
+   "label": "Made-up move",
+   "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+   "address": "made-up-address-5467",
+   "cost_basis_usd": 45308.76154063174,
+   "fees_sats": 2136,
+   "group_id": "group-bea9652817abb3e4",
+   "received_at": "2025-04-08T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "a09833c0cbbc687875e81bde030c9f419881e58b53139f4ca5ccc8bc4167f6ba#1",
+   "txid": "a09833c0cbbc687875e81bde030c9f419881e58b53139f4ca5ccc8bc4167f6ba",
+   "vout": 1,
+   "amount_sats": 3649926,
+   "label": null,
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": "made-up-address-6831",
+   "cost_basis_usd": 13428.527163391527,
+   "fees_sats": 6248,
+   "group_id": "a83f5209-960c-440b-b7a8-7b2ee93f25e3",
+   "received_at": "2023-08-15T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "pending#2677bcc5-9971-4c56-8713-bdf1328c5c5a",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 3380147,
+   "label": null,
+   "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+   "address": "made-up-address-4256",
+   "cost_basis_usd": 15466.72,
+   "fees_sats": 6692,
+   "group_id": "0315222e-b3d6-4449-ba18-a838f311935f",
+   "received_at": "2023-11-20T00:00:00.000Z",
+   "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+  },
+  {
+   "id": "pending#cf6fda97-bd52-4cda-86f7-426708dd5b7b",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 3270224,
+   "label": "Made-up coin",
+   "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+   "address": "made-up-address-9320",
+   "cost_basis_usd": 46614.175271394255,
+   "fees_sats": 2836,
+   "group_id": "b0f5cc4d-57a9-4d2a-b713-eefdfafd2164",
+   "received_at": "2023-03-05T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "pending#f4927259e7f5c515-change",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 133546,
+   "label": "Change",
+   "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+   "address": "made-up-address-4414",
+   "cost_basis_usd": 55859.04,
+   "fees_sats": 1626,
+   "group_id": "group-f4927259e7f5c515-change",
+   "received_at": "2023-08-12T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "5d8d9623e2a052ebb2a6a9b093c468dcaeaed31de8489bc981cc4a80a906d84a#0",
+   "txid": "5d8d9623e2a052ebb2a6a9b093c468dcaeaed31de8489bc981cc4a80a906d84a",
+   "vout": 0,
+   "amount_sats": 7392373,
+   "label": null,
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": "made-up-address-3706",
+   "cost_basis_usd": 22514.808300864956,
+   "fees_sats": 5403,
+   "group_id": "cd7c3da6-953a-4a1e-b807-58de92369333",
+   "received_at": null,
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "ec6ce30115d3b06355e5525d92900a97517a0b38bc874cec6e741ca8fea13ef4#2",
+   "txid": "ec6ce30115d3b06355e5525d92900a97517a0b38bc874cec6e741ca8fea13ef4",
+   "vout": 2,
+   "amount_sats": 2006368,
+   "label": null,
+   "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+   "address": "made-up-address-7793",
+   "cost_basis_usd": 55763.4807540534,
+   "fees_sats": 3006,
+   "group_id": "776d14a4-6618-4a73-a218-23972cdd3a54",
+   "received_at": "2023-12-20T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "pending#d6ee3bd8a607dbfc-change",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 2872392,
+   "label": "Change",
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": "made-up-address-8987",
+   "cost_basis_usd": 83756.5960532511,
+   "fees_sats": 941,
+   "group_id": "group-d6ee3bd8a607dbfc-change",
+   "received_at": "2023-03-27T00:00:00.000Z",
+   "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+  },
+  {
+   "id": "9843227dc6fc12b1da37e90272bc93da6cae93ea4569692a8bfc8635dc401ce4#1",
+   "txid": "9843227dc6fc12b1da37e90272bc93da6cae93ea4569692a8bfc8635dc401ce4",
+   "vout": 1,
+   "amount_sats": 629478,
+   "label": null,
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": "made-up-address-6623",
+   "cost_basis_usd": 25032.31,
+   "fees_sats": 1302,
+   "group_id": "b99a07cd-9b28-42c3-809d-f46db45059d1",
+   "received_at": "2023-03-22T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "09807d916e40868843294f9b737977b48d321a098fbef4e91f9bd3c9e9dd0a67#0",
+   "txid": "09807d916e40868843294f9b737977b48d321a098fbef4e91f9bd3c9e9dd0a67",
+   "vout": 0,
+   "amount_sats": 1880636,
+   "label": null,
+   "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+   "address": "made-up-address-8796",
+   "cost_basis_usd": 41671,
+   "fees_sats": 5016,
+   "group_id": "f078e2e4-21db-437d-a0b5-2535b4c39c31",
+   "received_at": "2023-03-17T00:00:00.000Z",
+   "fund_id": null
+  },
+  {
+   "id": "b780bf513446405f2babfc7284cebc3c36c92b973f7ddb3655e9d69349a2f7d0#2",
+   "txid": "b780bf513446405f2babfc7284cebc3c36c92b973f7ddb3655e9d69349a2f7d0",
+   "vout": 2,
+   "amount_sats": 6808826,
+   "label": "Made-up coin",
+   "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "address": "made-up-address-8470",
+   "cost_basis_usd": 69387.77644444579,
+   "fees_sats": 388,
+   "group_id": "5be1d432-5dd2-4646-94d5-ece15faa2412",
+   "received_at": "2023-06-20T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  },
+  {
+   "id": "pending#abc279df-d517-47b1-a432-33a82d61983e",
+   "txid": "pending",
+   "vout": 0,
+   "amount_sats": 2273877,
+   "label": "Made-up coin",
+   "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+   "address": "made-up-address-4535",
+   "cost_basis_usd": 51400.17903129326,
+   "fees_sats": 0,
+   "group_id": "3e330dda-a5b0-48e6-be0d-44ed747671e1",
+   "received_at": "2023-10-07T00:00:00.000Z",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+  }
+ ],
+ "utxosUpdatedAt": "2026-01-02T03:04:05.000Z",
+ "wallets": [
+  {
+   "id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+   "name": "Cold",
+   "created_at": "2020-10-07T00:00:00.000Z",
+   "archived_at": null
+  },
+  {
+   "id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+   "name": "Savings",
+   "created_at": "2020-02-17T00:00:00.000Z",
+   "archived_at": null
+  },
+  {
+   "id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+   "name": "Spending",
+   "created_at": "2020-06-26T00:00:00.000Z",
+   "archived_at": null
+  },
+  {
+   "id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+   "name": "Old phone",
+   "created_at": "2019-10-21T00:00:00.000Z",
+   "archived_at": "2025-02-01T00:00:00.000Z"
+  }
+ ],
+ "funds": [
+  {
+   "id": "405277ae-9cf3-4144-8365-20ff02349fb3",
+   "name": "House",
+   "created_at": "2020-01-14T00:00:00.000Z"
+  },
+  {
+   "id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+   "name": "Later",
+   "created_at": "2019-11-09T00:00:00.000Z"
+  }
+ ],
+ "purchaseGroups": [
+  {
+   "id": "b0f5cc4d-57a9-4d2a-b713-eefdfafd2164",
+   "name": "Assigned",
+   "purchase_ids": [
+    "14b6bea0-24b8-4dc1-ab38-93bf7672d521",
+    "2611a32e-ba73-4a1e-8bca-c504b4a984e5"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "14b6bea0-24b8-4dc1-ab38-93bf7672d521",
+     "sats": 369412,
+     "fees_sats": 320
+    },
+    {
+     "purchase_id": "2611a32e-ba73-4a1e-8bca-c504b4a984e5",
+     "sats": 2900812,
+     "fees_sats": 2516
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.065Z"
+  },
+  {
+   "id": "spend-d308d7283ea294a4:disposed:9517ca1ed14eb16a",
+   "name": "Disposed",
+   "purchase_ids": [
+    "71943458-c357-45fa-94f2-dda3e4bd2e14"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "71943458-c357-45fa-94f2-dda3e4bd2e14",
+     "sats": 2293145,
+     "fees_sats": 4187,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.066Z"
+  },
+  {
+   "id": "a2fe35e9-90bb-4bfd-9a06-710f366d00ed",
+   "name": "Assigned",
+   "purchase_ids": [
+    "c36ef610-e2aa-4ac9-98b7-62b660b05cf5",
+    "b1aa476e-c707-4a92-96fb-15ecc697de16",
+    "36d99cbe-9e12-4ca3-938a-cad8161add82",
+    "936ed261-3bc8-4376-a1b9-2885a0285d6d"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "c36ef610-e2aa-4ac9-98b7-62b660b05cf5",
+     "sats": 1117926,
+     "fees_sats": 1034
+    },
+    {
+     "purchase_id": "b1aa476e-c707-4a92-96fb-15ecc697de16",
+     "sats": 1814107,
+     "fees_sats": 1678
+    },
+    {
+     "purchase_id": "36d99cbe-9e12-4ca3-938a-cad8161add82",
+     "sats": 2231524,
+     "fees_sats": 2064
+    },
+    {
+     "purchase_id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+     "sats": 268783,
+     "fees_sats": 248
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.068Z"
+  },
+  {
+   "id": "group-d6ee3bd8a607dbfc-change",
+   "name": "Transferred",
+   "purchase_ids": [
+    "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+    "91c9e031-083f-416b-a271-541914786179"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+     "sats": 948599,
+     "fees_sats": 311,
+     "acquired_at": "2020-10-05T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+     "sats": 1923793,
+     "fees_sats": 630,
+     "acquired_at": "2019-03-20T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2023-03-27T00:00:00.000Z"
+  },
+  {
+   "id": "spend-0ee78f1298e39516:disposed:f4876f9894a0f784",
+   "name": "Disposed",
+   "purchase_ids": [
+    "d5935bf6-ca6c-42ad-a0a5-634970e11b8d"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "d5935bf6-ca6c-42ad-a0a5-634970e11b8d",
+     "sats": 344682,
+     "fees_sats": 8585,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.066Z"
+  },
+  {
+   "id": "group-f4927259e7f5c515-change",
+   "name": "Transferred",
+   "purchase_ids": [
+    "9b93ce6f-49e1-49f9-933f-90fbc8486a78"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+     "sats": 133546,
+     "fees_sats": 1626,
+     "acquired_at": "2023-11-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2023-08-12T00:00:00.000Z"
+  },
+  {
+   "id": "group-4778cef18e47c495-change",
+   "name": "Transferred",
+   "purchase_ids": [
+    "b7996065-d351-4229-94c3-743ce07a76cd",
+    "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+    "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+    "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+    "91c9e031-083f-416b-a271-541914786179"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+     "sats": 520892,
+     "fees_sats": 295,
+     "acquired_at": "2019-01-09T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+     "sats": 568438,
+     "fees_sats": 322,
+     "acquired_at": "2023-11-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+     "sats": 664384,
+     "fees_sats": 376,
+     "acquired_at": "2021-07-18T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+     "sats": 115368,
+     "fees_sats": 65,
+     "acquired_at": "2020-10-05T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+     "sats": 233971,
+     "fees_sats": 132,
+     "acquired_at": "2019-03-20T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2023-03-14T00:00:00.000Z"
+  },
+  {
+   "id": "spend-ce648abff0141f53:disposed:cbfaa5c57dcbb2c1",
+   "name": "Disposed",
+   "purchase_ids": [
+    "2666b0d1-0782-48e7-982e-066c61b316ae"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "2666b0d1-0782-48e7-982e-066c61b316ae",
+     "sats": 2243359,
+     "fees_sats": 5692,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.073Z"
+  },
+  {
+   "id": "group-17717c3e92f5c102",
+   "name": "Transferred",
+   "purchase_ids": [
+    "caaa1b02-ba02-48b5-9f75-89beecb91711",
+    "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+    "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+    "a8d0e563-fc59-490a-85d3-350a2d600395",
+    "fd7fb590-40ee-40a4-917b-d6a9821bb53f"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "caaa1b02-ba02-48b5-9f75-89beecb91711",
+     "sats": 425720,
+     "fees_sats": 201,
+     "acquired_at": "2023-10-28T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+     "sats": 888104,
+     "fees_sats": 418,
+     "acquired_at": "2020-05-22T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+     "sats": 901552,
+     "fees_sats": 425,
+     "acquired_at": "2019-08-16T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "a8d0e563-fc59-490a-85d3-350a2d600395",
+     "sats": 1179035,
+     "fees_sats": 556,
+     "acquired_at": "2019-06-13T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+     "sats": 124217,
+     "fees_sats": 59,
+     "acquired_at": "2022-06-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2025-08-12T00:00:00.000Z"
+  },
+  {
+   "id": "group-17717c3e92f5c102-change",
+   "name": "Transferred",
+   "purchase_ids": [
+    "caaa1b02-ba02-48b5-9f75-89beecb91711",
+    "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+    "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+    "a8d0e563-fc59-490a-85d3-350a2d600395",
+    "fd7fb590-40ee-40a4-917b-d6a9821bb53f"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "caaa1b02-ba02-48b5-9f75-89beecb91711",
+     "sats": 345499,
+     "fees_sats": 163,
+     "acquired_at": "2023-10-28T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+     "sats": 720753,
+     "fees_sats": 340,
+     "acquired_at": "2020-05-22T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+     "sats": 731667,
+     "fees_sats": 345,
+     "acquired_at": "2019-08-16T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "a8d0e563-fc59-490a-85d3-350a2d600395",
+     "sats": 956861,
+     "fees_sats": 451,
+     "acquired_at": "2019-06-13T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+     "sats": 100810,
+     "fees_sats": 47,
+     "acquired_at": "2022-06-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2023-01-16T00:00:00.000Z"
+  },
+  {
+   "id": "b99a07cd-9b28-42c3-809d-f46db45059d1",
+   "name": "Assigned",
+   "purchase_ids": [
+    "8b9b6097-2186-4531-900b-e557c8b0ccec"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "8b9b6097-2186-4531-900b-e557c8b0ccec",
+     "sats": 629478,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.072Z"
+  },
+  {
+   "id": "spend-d40d767d977bfe29:disposed:313c0374a79dd2f8",
+   "name": "Disposed",
+   "purchase_ids": [
+    "8b9b6097-2186-4531-900b-e557c8b0ccec"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "8b9b6097-2186-4531-900b-e557c8b0ccec",
+     "sats": 777488,
+     "fees_sats": 1302,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.072Z"
+  },
+  {
+   "id": "spend-d40d767d977bfe29:disposed:fdc5443e05873cc2",
+   "name": "Disposed",
+   "purchase_ids": [
+    "b7996065-d351-4229-94c3-743ce07a76cd",
+    "91c9e031-083f-416b-a271-541914786179",
+    "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+    "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+    "9b93ce6f-49e1-49f9-933f-90fbc8486a78"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+     "sats": 1199665,
+     "fees_sats": 678,
+     "acquired_at": "2019-01-09T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+     "sats": 538858,
+     "fees_sats": 305,
+     "acquired_at": "2019-03-20T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+     "sats": 265704,
+     "fees_sats": 151,
+     "acquired_at": "2020-10-05T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+     "sats": 1530140,
+     "fees_sats": 866,
+     "acquired_at": "2021-07-18T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+     "sats": 1309167,
+     "fees_sats": 740,
+     "acquired_at": "2023-11-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2025-09-25T00:00:00.000Z"
+  },
+  {
+   "id": "group-ad793cc12db81ded-change",
+   "name": "Transferred",
+   "purchase_ids": [
+    "e80c409d-7f82-463a-9838-b7b5162c258f",
+    "57e64958-6b46-4d1f-966b-4c73e324c263",
+    "7822f7e2-480d-44e6-a297-bd684de5f744",
+    "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+    "e772fbb5-d23e-4413-bc1c-7309e74cbc54"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+     "sats": 1077473,
+     "fees_sats": 416,
+     "acquired_at": "2021-11-03T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+     "sats": 920265,
+     "fees_sats": 355,
+     "acquired_at": "2021-08-06T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+     "sats": 445811,
+     "fees_sats": 172,
+     "acquired_at": "2020-04-22T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+     "sats": 1185612,
+     "fees_sats": 458,
+     "acquired_at": "2021-05-09T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+     "sats": 567898,
+     "fees_sats": 219,
+     "acquired_at": "2020-11-10T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2023-11-20T00:00:00.000Z"
+  },
+  {
+   "id": "cd7c3da6-953a-4a1e-b807-58de92369333",
+   "name": "Assigned",
+   "purchase_ids": [
+    "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+    "408ab418-e448-4edd-bd48-8bfc9a98a44f",
+    "f8949965-5d3f-4779-ad2c-d8b45d37f7ea"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+     "sats": 1990890,
+     "fees_sats": 1455
+    },
+    {
+     "purchase_id": "408ab418-e448-4edd-bd48-8bfc9a98a44f",
+     "sats": 3329760,
+     "fees_sats": 2434
+    },
+    {
+     "purchase_id": "f8949965-5d3f-4779-ad2c-d8b45d37f7ea",
+     "sats": 2071723,
+     "fees_sats": 1514
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.089Z"
+  },
+  {
+   "id": "spend-4104a795224c9461:disposed:9c34add5a161b371",
+   "name": "Disposed",
+   "purchase_ids": [
+    "40c2f024-9a51-4c87-8c7b-409d0e163099",
+    "cf25114c-fdd7-4f1f-a7d8-aafa41054202"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+     "sats": 3854,
+     "fees_sats": 13,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+     "sats": 610948,
+     "fees_sats": 1984,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.086Z"
+  },
+  {
+   "id": "spend-4104a795224c9461:disposed:4ccf14f7aec232cb",
+   "name": "Disposed",
+   "purchase_ids": [
+    "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+    "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+    "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+    "a721ad2e-1980-45a6-8e7d-106e30209969"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+     "sats": 29216,
+     "fees_sats": 80,
+     "acquired_at": "2019-03-20T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+     "sats": 78643,
+     "fees_sats": 216,
+     "acquired_at": "2020-12-04T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+     "sats": 37820,
+     "fees_sats": 104,
+     "acquired_at": "2022-06-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+     "sats": 347075,
+     "fees_sats": 954,
+     "acquired_at": "2023-12-18T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2025-07-25T00:00:00.000Z"
+  },
+  {
+   "id": "f5d581f6-3460-492d-8e8d-7fd17c41b738",
+   "name": "Assigned",
+   "purchase_ids": [
+    "7344ec65-8224-40d5-8aef-437348b7dd8c"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+     "sats": 1980549,
+     "fees_sats": 5882
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.091Z"
+  },
+  {
+   "id": "spend-81a91f8aa5a0198e:disposed:4ccf14f7aec232cb",
+   "name": "Disposed",
+   "purchase_ids": [
+    "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+    "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+    "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+    "a721ad2e-1980-45a6-8e7d-106e30209969"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+     "sats": 236415,
+     "fees_sats": 0,
+     "acquired_at": "2019-03-20T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+     "sats": 636381,
+     "fees_sats": 0,
+     "acquired_at": "2020-12-04T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+     "sats": 306036,
+     "fees_sats": 0,
+     "acquired_at": "2022-06-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+     "sats": 2808518,
+     "fees_sats": 0,
+     "acquired_at": "2023-12-18T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2025-07-25T00:00:00.000Z"
+  },
+  {
+   "id": "spend-81a91f8aa5a0198e:disposed:7b663bf629a1076a",
+   "name": "Disposed",
+   "purchase_ids": [
+    "af68eb56-3487-4fec-9ccd-f3cf37399882"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "af68eb56-3487-4fec-9ccd-f3cf37399882",
+     "sats": 1808768,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.090Z"
+  },
+  {
+   "id": "spend-0cb957cf0bf136ab:disposed:7d5a845b5952ca3f",
+   "name": "Disposed",
+   "purchase_ids": [
+    "24fa5b80-581f-4ed4-b844-ba9a28cd1047"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "24fa5b80-581f-4ed4-b844-ba9a28cd1047",
+     "sats": 818223,
+     "fees_sats": 3156,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.074Z"
+  },
+  {
+   "id": "spend-0cb957cf0bf136ab:disposed:cbfaa5c57dcbb2c1",
+   "name": "Disposed",
+   "purchase_ids": [
+    "2666b0d1-0782-48e7-982e-066c61b316ae"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "2666b0d1-0782-48e7-982e-066c61b316ae",
+     "sats": 1108838,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.073Z"
+  },
+  {
+   "id": "776d14a4-6618-4a73-a218-23972cdd3a54",
+   "name": "Assigned",
+   "purchase_ids": [
+    "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+    "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+    "40c2f024-9a51-4c87-8c7b-409d0e163099",
+    "6380b3a8-4667-4b78-815c-0f1e06897d49"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+     "sats": 211300,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+     "sats": 26198,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+     "sats": 95022,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "6380b3a8-4667-4b78-815c-0f1e06897d49",
+     "sats": 1673848,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.088Z"
+  },
+  {
+   "id": "spend-0cb957cf0bf136ab:disposed:64a841df5d7488c3",
+   "name": "Disposed",
+   "purchase_ids": [
+    "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+    "40c2f024-9a51-4c87-8c7b-409d0e163099",
+    "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+    "6380b3a8-4667-4b78-815c-0f1e06897d49"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+     "sats": 116265,
+     "fees_sats": 317,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+     "sats": 52285,
+     "fees_sats": 142,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+     "sats": 14415,
+     "fees_sats": 39,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "6380b3a8-4667-4b78-815c-0f1e06897d49",
+     "sats": 921017,
+     "fees_sats": 2508,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.088Z"
+  },
+  {
+   "id": "e1602571-cef3-4e80-aad0-f46c4cb32c50",
+   "name": "Assigned",
+   "purchase_ids": [
+    "105e600d-0233-42c5-b302-0463eec802ed"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "105e600d-0233-42c5-b302-0463eec802ed",
+     "sats": 395074,
+     "fees_sats": 2835
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.093Z"
+  },
+  {
+   "id": "spend-8e29f2eb33527e6f:disposed:4ccf14f7aec232cb",
+   "name": "Disposed",
+   "purchase_ids": [
+    "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+    "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+    "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+    "a721ad2e-1980-45a6-8e7d-106e30209969"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+     "sats": 57384,
+     "fees_sats": 0,
+     "acquired_at": "2019-03-20T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+     "sats": 154466,
+     "fees_sats": 0,
+     "acquired_at": "2020-12-04T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+     "sats": 74283,
+     "fees_sats": 0,
+     "acquired_at": "2022-06-25T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+     "sats": 681702,
+     "fees_sats": 0,
+     "acquired_at": "2023-12-18T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2025-07-25T00:00:00.000Z"
+  },
+  {
+   "id": "spend-8e29f2eb33527e6f:disposed:1a97b936bc647c9a",
+   "name": "Disposed",
+   "purchase_ids": [
+    "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+    "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+    "7344ec65-8224-40d5-8aef-437348b7dd8c",
+    "72ffe6fe-85bb-4e8e-a460-92ba50fd9181"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+     "sats": 663554,
+     "fees_sats": 468,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+     "sats": 1028495,
+     "fees_sats": 726,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+     "sats": 399094,
+     "fees_sats": 282,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+     "sats": 1923967,
+     "fees_sats": 1358,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.091Z"
+  },
+  {
+   "id": "f078e2e4-21db-437d-a0b5-2535b4c39c31",
+   "name": "Assigned",
+   "purchase_ids": [
+    "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2",
+     "sats": 1880636,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.093Z"
+  },
+  {
+   "id": "spend-8e29f2eb33527e6f:disposed:4b08643c32e3a9c0",
+   "name": "Disposed",
+   "purchase_ids": [
+    "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2",
+     "sats": 51385,
+     "fees_sats": 5016,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.093Z"
+  },
+  {
+   "id": "group-bea9652817abb3e4",
+   "name": "Transferred",
+   "purchase_ids": [
+    "40c2f024-9a51-4c87-8c7b-409d0e163099",
+    "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+    "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+    "7344ec65-8224-40d5-8aef-437348b7dd8c",
+    "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+    "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+     "sats": 5250,
+     "fees_sats": 2,
+     "acquired_at": "2022-01-11T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+     "sats": 832297,
+     "fees_sats": 369,
+     "acquired_at": "2023-05-24T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+     "sats": 1021264,
+     "fees_sats": 452,
+     "acquired_at": "2019-04-05T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+     "sats": 396289,
+     "fees_sats": 175,
+     "acquired_at": "2020-05-09T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+     "sats": 1910442,
+     "fees_sats": 846,
+     "acquired_at": "2023-05-18T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+     "sats": 658888,
+     "fees_sats": 292,
+     "acquired_at": "2019-03-21T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2025-04-08T00:00:00.000Z"
+  },
+  {
+   "id": "5be1d432-5dd2-4646-94d5-ece15faa2412",
+   "name": "Assigned",
+   "purchase_ids": [
+    "105e600d-0233-42c5-b302-0463eec802ed",
+    "0ea468a3-0dcd-4976-9705-d9820f7fc40f",
+    "aabe0d31-6a11-4ba8-a985-27ea9428dbb3",
+    "c62a8fb7-14cc-45e9-a8ab-c7ffb27745fc"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "105e600d-0233-42c5-b302-0463eec802ed",
+     "sats": 2480320,
+     "fees_sats": 141
+    },
+    {
+     "purchase_id": "0ea468a3-0dcd-4976-9705-d9820f7fc40f",
+     "sats": 673379,
+     "fees_sats": 39
+    },
+    {
+     "purchase_id": "aabe0d31-6a11-4ba8-a985-27ea9428dbb3",
+     "sats": 3217694,
+     "fees_sats": 183
+    },
+    {
+     "purchase_id": "c62a8fb7-14cc-45e9-a8ab-c7ffb27745fc",
+     "sats": 437433,
+     "fees_sats": 25
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.094Z"
+  },
+  {
+   "id": "3038dd06-01ab-4294-82c8-8d1766b28c48",
+   "name": "Assigned",
+   "purchase_ids": [
+    "388132fc-cb9d-499b-9428-2bd169a308e2",
+    "58598ce4-d1ed-4939-a758-6e6c3d37a6f4"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "388132fc-cb9d-499b-9428-2bd169a308e2",
+     "sats": 819125,
+     "fees_sats": 3340
+    },
+    {
+     "purchase_id": "58598ce4-d1ed-4939-a758-6e6c3d37a6f4",
+     "sats": 935385,
+     "fees_sats": 3813
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.095Z"
+  },
+  {
+   "id": "3e330dda-a5b0-48e6-be0d-44ed747671e1",
+   "name": "Assigned",
+   "purchase_ids": [
+    "388132fc-cb9d-499b-9428-2bd169a308e2",
+    "d0e35349-168e-4619-aed4-5a9058c81fda"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "388132fc-cb9d-499b-9428-2bd169a308e2",
+     "sats": 761876,
+     "fees_sats": 0
+    },
+    {
+     "purchase_id": "d0e35349-168e-4619-aed4-5a9058c81fda",
+     "sats": 1512001,
+     "fees_sats": 0
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.095Z"
+  },
+  {
+   "id": "08f9f8a4-ce63-4ef4-af28-20b92a344cab",
+   "name": "Assigned",
+   "purchase_ids": [
+    "c62a8fb7-14cc-45e9-a8ab-c7ffb27745fc",
+    "aea64e1c-3fff-4769-9384-0c5b8df2c677",
+    "93112d09-eba4-452b-b6a8-9bebd1bdf076"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "c62a8fb7-14cc-45e9-a8ab-c7ffb27745fc",
+     "sats": 1214400,
+     "fees_sats": 209
+    },
+    {
+     "purchase_id": "aea64e1c-3fff-4769-9384-0c5b8df2c677",
+     "sats": 2979622,
+     "fees_sats": 514
+    },
+    {
+     "purchase_id": "93112d09-eba4-452b-b6a8-9bebd1bdf076",
+     "sats": 2281356,
+     "fees_sats": 393
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.096Z"
+  },
+  {
+   "id": "a83f5209-960c-440b-b7a8-7b2ee93f25e3",
+   "name": "Assigned",
+   "purchase_ids": [
+    "dd762856-49e9-4567-b049-a082c228e8fe",
+    "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "dd762856-49e9-4567-b049-a082c228e8fe",
+     "sats": 3258732,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b",
+     "sats": 391194,
+     "fees_sats": 0,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.075Z"
+  },
+  {
+   "id": "spend-cde2b1fea72368a2:disposed:75a37e4702f49353",
+   "name": "Disposed",
+   "purchase_ids": [
+    "dd762856-49e9-4567-b049-a082c228e8fe",
+    "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "dd762856-49e9-4567-b049-a082c228e8fe",
+     "sats": 490553,
+     "fees_sats": 5578,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b",
+     "sats": 58888,
+     "fees_sats": 670,
+     "acquired_at": null,
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.075Z"
+  },
+  {
+   "id": "spend-cde2b1fea72368a2:disposed:80122dbb1076ba87",
+   "name": "Disposed",
+   "purchase_ids": [
+    "7822f7e2-480d-44e6-a297-bd684de5f744",
+    "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+    "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+    "57e64958-6b46-4d1f-966b-4c73e324c263",
+    "e80c409d-7f82-463a-9838-b7b5162c258f"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+     "sats": 450388,
+     "fees_sats": 174,
+     "acquired_at": "2020-04-22T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+     "sats": 573729,
+     "fees_sats": 222,
+     "acquired_at": "2020-11-10T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+     "sats": 1197786,
+     "fees_sats": 463,
+     "acquired_at": "2021-05-09T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+     "sats": 929715,
+     "fees_sats": 359,
+     "acquired_at": "2021-08-06T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    },
+    {
+     "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+     "sats": 1088537,
+     "fees_sats": 421,
+     "acquired_at": "2021-11-03T00:00:00.000Z",
+     "basis_usd_total": null,
+     "is_fallback": false
+    }
+   ],
+   "created_at": "2025-11-03T00:00:00.000Z"
+  },
+  {
+   "id": "0315222e-b3d6-4449-ba18-a838f311935f",
+   "name": "Assigned",
+   "purchase_ids": [
+    "b1ed3210-9ada-4711-afea-663c9c856d18"
+   ],
+   "allocations": [
+    {
+     "purchase_id": "b1ed3210-9ada-4711-afea-663c9c856d18",
+     "sats": 3380147,
+     "fees_sats": 6692
+    }
+   ],
+   "created_at": "2026-12-22T18:01:17.096Z"
+  }
+ ],
+ "spends": [
+  {
+   "id": "spend-d308d7283ea294a4",
+   "operation_id": "d308d7283ea294a4",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "5b22f18623f609ac833df81a7417f823f3cb906e0c7875ad4504d7df8a11888a#1"
+   ],
+   "total_sats": 2293145,
+   "sell_price_usd": 99679.83,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": null,
+   "spend_date": "2024-06-01T00:00:00.000Z",
+   "sale_fees_usd": null,
+   "memo": null,
+   "utxo_disposals": [
+    {
+     "utxo_id": "5b22f18623f609ac833df81a7417f823f3cb906e0c7875ad4504d7df8a11888a#1",
+     "sats_disposed": 2293145,
+     "cost_basis_usd": 322.0492838,
+     "lots": [
+      {
+       "purchase_id": "71943458-c357-45fa-94f2-dda3e4bd2e14",
+       "acquired_at": "2022-09-12T00:00:00.000Z",
+       "sats_disposed": 2293145,
+       "basis_usd": 322.0492838,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "5b22f18623f609ac833df81a7417f823f3cb906e0c7875ad4504d7df8a11888a#1",
+      "txid": "5b22f18623f609ac833df81a7417f823f3cb906e0c7875ad4504d7df8a11888a",
+      "vout": 1,
+      "amount_sats": 2293145,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-4350",
+      "cost_basis_usd": 14044,
+      "fees_sats": 4187,
+      "group_id": "8f232c6d-cc49-4d81-a3f7-299309b429cf",
+      "received_at": "2023-03-23T00:00:00.000Z",
+      "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+     },
+     "group_snapshot": {
+      "id": "8f232c6d-cc49-4d81-a3f7-299309b429cf",
+      "name": "Assigned",
+      "purchase_ids": [
+       "71943458-c357-45fa-94f2-dda3e4bd2e14"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "71943458-c357-45fa-94f2-dda3e4bd2e14",
+        "sats": 2293145,
+        "fees_sats": 4187,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.066Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-ce648abff0141f53",
+   "operation_id": "ce648abff0141f53",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09#2"
+   ],
+   "total_sats": 2243359,
+   "sell_price_usd": 80201.09,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": null,
+   "spend_date": "2024-08-19T00:00:00.000Z",
+   "sale_fees_usd": null,
+   "memo": "Made-up sale",
+   "utxo_disposals": [
+    {
+     "utxo_id": "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09#2",
+     "sats_disposed": 2243359,
+     "cost_basis_usd": 304.22191398999996,
+     "lots": [
+      {
+       "purchase_id": "2666b0d1-0782-48e7-982e-066c61b316ae",
+       "acquired_at": "2022-10-14T00:00:00.000Z",
+       "sats_disposed": 2243359,
+       "basis_usd": 304.22191398999996,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09#2",
+      "txid": "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09",
+      "vout": 2,
+      "amount_sats": 3352197,
+      "label": null,
+      "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+      "address": "made-up-address-2943",
+      "cost_basis_usd": 13561.000000000002,
+      "fees_sats": 5692,
+      "group_id": "39efbf92-9b26-44c3-9bcb-fb4fa5628a9e",
+      "received_at": "2023-02-21T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "39efbf92-9b26-44c3-9bcb-fb4fa5628a9e",
+      "name": "Assigned",
+      "purchase_ids": [
+       "2666b0d1-0782-48e7-982e-066c61b316ae"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "2666b0d1-0782-48e7-982e-066c61b316ae",
+        "sats": 3352197,
+        "fees_sats": 5692,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.073Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-d40d767d977bfe29",
+   "operation_id": "d40d767d977bfe29",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "9843227dc6fc12b1da37e90272bc93da6cae93ea4569692a8bfc8635dc401ce4#1",
+    "7741bee177e96592f16a5a940b26feae40267d85e18bc2559df6310a22dbb96f#0"
+   ],
+   "total_sats": 5621022,
+   "sell_price_usd": 39060.33,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": null,
+   "spend_date": "2024-02-26T00:00:00.000Z",
+   "sale_fees_usd": 4.71,
+   "memo": null,
+   "utxo_disposals": [
+    {
+     "utxo_id": "9843227dc6fc12b1da37e90272bc93da6cae93ea4569692a8bfc8635dc401ce4#1",
+     "sats_disposed": 777488,
+     "cost_basis_usd": 194.62320637280004,
+     "lots": [
+      {
+       "purchase_id": "8b9b6097-2186-4531-900b-e557c8b0ccec",
+       "acquired_at": "2021-10-09T00:00:00.000Z",
+       "sats_disposed": 777488,
+       "basis_usd": 194.62320637280004,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "7741bee177e96592f16a5a940b26feae40267d85e18bc2559df6310a22dbb96f#0",
+     "sats_disposed": 4843534,
+     "cost_basis_usd": 2428.0798723832,
+     "lots": [
+      {
+       "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+       "acquired_at": "2019-01-09T00:00:00.000Z",
+       "sats_disposed": 1199665,
+       "basis_usd": 486.5121441,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+       "acquired_at": "2019-03-20T00:00:00.000Z",
+       "sats_disposed": 538858,
+       "basis_usd": 441.59951958,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+       "acquired_at": "2020-10-05T00:00:00.000Z",
+       "sats_disposed": 265704,
+       "basis_usd": 232.2742121064,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+       "acquired_at": "2021-07-18T00:00:00.000Z",
+       "sats_disposed": 1530140,
+       "basis_usd": 536.4058784,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+       "acquired_at": "2023-11-25T00:00:00.000Z",
+       "sats_disposed": 1309167,
+       "basis_usd": 731.2881181968,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "9843227dc6fc12b1da37e90272bc93da6cae93ea4569692a8bfc8635dc401ce4#1",
+      "txid": "9843227dc6fc12b1da37e90272bc93da6cae93ea4569692a8bfc8635dc401ce4",
+      "vout": 1,
+      "amount_sats": 1406966,
+      "label": null,
+      "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+      "address": "made-up-address-6623",
+      "cost_basis_usd": 25032.31,
+      "fees_sats": 1302,
+      "group_id": "b99a07cd-9b28-42c3-809d-f46db45059d1",
+      "received_at": "2023-03-22T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "b99a07cd-9b28-42c3-809d-f46db45059d1",
+      "name": "Assigned",
+      "purchase_ids": [
+       "8b9b6097-2186-4531-900b-e557c8b0ccec"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "8b9b6097-2186-4531-900b-e557c8b0ccec",
+        "sats": 1406966,
+        "fees_sats": 1302,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.072Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "7741bee177e96592f16a5a940b26feae40267d85e18bc2559df6310a22dbb96f#0",
+      "txid": "7741bee177e96592f16a5a940b26feae40267d85e18bc2559df6310a22dbb96f",
+      "vout": 0,
+      "amount_sats": 4843534,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-2103",
+      "cost_basis_usd": 50130.33608070471,
+      "fees_sats": 2740,
+      "group_id": "group-4778cef18e47c495",
+      "received_at": "2025-09-25T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "group-4778cef18e47c495",
+      "name": "Transferred",
+      "purchase_ids": [
+       "b7996065-d351-4229-94c3-743ce07a76cd",
+       "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+       "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+       "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+       "91c9e031-083f-416b-a271-541914786179"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+        "sats": 1199665,
+        "fees_sats": 678,
+        "acquired_at": "2019-01-09T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+        "sats": 1309167,
+        "fees_sats": 740,
+        "acquired_at": "2023-11-25T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+        "sats": 1530140,
+        "fees_sats": 866,
+        "acquired_at": "2021-07-18T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+        "sats": 265704,
+        "fees_sats": 151,
+        "acquired_at": "2020-10-05T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+        "sats": 538858,
+        "fees_sats": 305,
+        "acquired_at": "2019-03-20T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2025-09-25T00:00:00.000Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-81a91f8aa5a0198e",
+   "operation_id": "81a91f8aa5a0198e",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+    "1372a4bbee1ed58a760b78288f460f725a8f9d51f909206a6182390b51926ca7#0"
+   ],
+   "total_sats": 5796118,
+   "sell_price_usd": 49881.9,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": null,
+   "spend_date": "2024-09-18T00:00:00.000Z",
+   "sale_fees_usd": 40.35,
+   "memo": "Made-up sale",
+   "utxo_disposals": [
+    {
+     "utxo_id": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+     "sats_disposed": 3987350,
+     "cost_basis_usd": 2185.1284588216,
+     "lots": [
+      {
+       "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "acquired_at": "2019-03-20T00:00:00.000Z",
+       "sats_disposed": 236415,
+       "basis_usd": 152.07877161599998,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+       "acquired_at": "2020-12-04T00:00:00.000Z",
+       "sats_disposed": 636381,
+       "basis_usd": 314.1790087284,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "acquired_at": "2022-06-25T00:00:00.000Z",
+       "sats_disposed": 306036,
+       "basis_usd": 81.6451103772,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "acquired_at": "2023-12-18T00:00:00.000Z",
+       "sats_disposed": 2808518,
+       "basis_usd": 1637.2255681,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "1372a4bbee1ed58a760b78288f460f725a8f9d51f909206a6182390b51926ca7#0",
+     "sats_disposed": 1808768,
+     "cost_basis_usd": 1534.59494656,
+     "lots": [
+      {
+       "purchase_id": "af68eb56-3487-4fec-9ccd-f3cf37399882",
+       "acquired_at": "2022-05-14T00:00:00.000Z",
+       "sats_disposed": 1808768,
+       "basis_usd": 1534.59494656,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+      "txid": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63",
+      "vout": 0,
+      "amount_sats": 4955185,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-1585",
+      "cost_basis_usd": 54801.521139228986,
+      "fees_sats": 1354,
+      "group_id": "group-3ff2d7d10751982d",
+      "received_at": "2025-07-25T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "group-3ff2d7d10751982d",
+      "name": "Transferred",
+      "purchase_ids": [
+       "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "0b4b02fb-399b-4fef-80cd-21f02fc090e9"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+        "sats": 380319,
+        "fees_sats": 0,
+        "acquired_at": "2022-06-25T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+        "sats": 3490220,
+        "fees_sats": 0,
+        "acquired_at": "2023-12-18T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+        "sats": 293799,
+        "fees_sats": 0,
+        "acquired_at": "2019-03-20T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+        "sats": 790847,
+        "fees_sats": 0,
+        "acquired_at": "2020-12-04T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2025-07-25T00:00:00.000Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "1372a4bbee1ed58a760b78288f460f725a8f9d51f909206a6182390b51926ca7#0",
+      "txid": "1372a4bbee1ed58a760b78288f460f725a8f9d51f909206a6182390b51926ca7",
+      "vout": 0,
+      "amount_sats": 1808768,
+      "label": null,
+      "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+      "address": "made-up-address-3708",
+      "cost_basis_usd": 84842,
+      "fees_sats": 0,
+      "group_id": "a98a54fa-020b-43c4-9eb0-5783a098aea6",
+      "received_at": "2023-12-07T00:00:00.000Z",
+      "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+     },
+     "group_snapshot": {
+      "id": "a98a54fa-020b-43c4-9eb0-5783a098aea6",
+      "name": "Assigned",
+      "purchase_ids": [
+       "af68eb56-3487-4fec-9ccd-f3cf37399882"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "af68eb56-3487-4fec-9ccd-f3cf37399882",
+        "sats": 1808768,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.090Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-0ee78f1298e39516",
+   "operation_id": "0ee78f1298e39516",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "814824c215ca614f5bb1ce915606e4c0d18d3915a4a34fa7b09a0255af9dc412#0"
+   ],
+   "total_sats": 344682,
+   "sell_price_usd": 53698.85,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": "SALE-336",
+   "spend_date": "2024-02-07T00:00:00.000Z",
+   "sale_fees_usd": 35.13,
+   "memo": "Made-up sale",
+   "utxo_disposals": [
+    {
+     "utxo_id": "814824c215ca614f5bb1ce915606e4c0d18d3915a4a34fa7b09a0255af9dc412#0",
+     "sats_disposed": 344682,
+     "cost_basis_usd": 232.56383903999998,
+     "lots": [
+      {
+       "purchase_id": "d5935bf6-ca6c-42ad-a0a5-634970e11b8d",
+       "acquired_at": "2022-04-19T00:00:00.000Z",
+       "sats_disposed": 344682,
+       "basis_usd": 232.56383903999998,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "814824c215ca614f5bb1ce915606e4c0d18d3915a4a34fa7b09a0255af9dc412#0",
+      "txid": "814824c215ca614f5bb1ce915606e4c0d18d3915a4a34fa7b09a0255af9dc412",
+      "vout": 0,
+      "amount_sats": 344682,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": null,
+      "cost_basis_usd": 67472,
+      "fees_sats": 8585,
+      "group_id": "4b925ab2-80da-49fb-9646-c8afd5c650ac",
+      "received_at": null,
+      "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+     },
+     "group_snapshot": {
+      "id": "4b925ab2-80da-49fb-9646-c8afd5c650ac",
+      "name": "Assigned",
+      "purchase_ids": [
+       "d5935bf6-ca6c-42ad-a0a5-634970e11b8d"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "d5935bf6-ca6c-42ad-a0a5-634970e11b8d",
+        "sats": 344682,
+        "fees_sats": 8585,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.066Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-4104a795224c9461",
+   "operation_id": "4104a795224c9461",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "61b770c3f232566e6ae489b52c6820e3773f0379a427197fc4992bc70e03aa4b#0",
+    "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0"
+   ],
+   "total_sats": 1107556,
+   "sell_price_usd": 92965.69,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": "SALE-970",
+   "spend_date": "2024-02-11T00:00:00.000Z",
+   "sale_fees_usd": 24.04,
+   "memo": null,
+   "utxo_disposals": [
+    {
+     "utxo_id": "61b770c3f232566e6ae489b52c6820e3773f0379a427197fc4992bc70e03aa4b#0",
+     "sats_disposed": 614802,
+     "cost_basis_usd": 447.306827796,
+     "lots": [
+      {
+       "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+       "acquired_at": "2022-01-11T00:00:00.000Z",
+       "sats_disposed": 3854,
+       "basis_usd": 1.66180626,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+       "acquired_at": "2023-05-24T00:00:00.000Z",
+       "sats_disposed": 610948,
+       "basis_usd": 445.645021536,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+     "sats_disposed": 492754,
+     "cost_basis_usd": 270.0366469556,
+     "lots": [
+      {
+       "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "acquired_at": "2019-03-20T00:00:00.000Z",
+       "sats_disposed": 29216,
+       "basis_usd": 18.7937880064,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+       "acquired_at": "2020-12-04T00:00:00.000Z",
+       "sats_disposed": 78643,
+       "basis_usd": 38.8257659852,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "acquired_at": "2022-06-25T00:00:00.000Z",
+       "sats_disposed": 37820,
+       "basis_usd": 10.089721714,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "acquired_at": "2023-12-18T00:00:00.000Z",
+       "sats_disposed": 347075,
+       "basis_usd": 202.32737125000003,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "61b770c3f232566e6ae489b52c6820e3773f0379a427197fc4992bc70e03aa4b#0",
+      "txid": "61b770c3f232566e6ae489b52c6820e3773f0379a427197fc4992bc70e03aa4b",
+      "vout": 0,
+      "amount_sats": 1452720,
+      "label": "Made-up coin",
+      "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+      "address": null,
+      "cost_basis_usd": 72756.25470758301,
+      "fees_sats": 1997,
+      "group_id": "d06e5ed5-8ec0-4134-ba4b-6a5e252d82dc",
+      "received_at": "2023-12-13T00:00:00.000Z",
+      "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+     },
+     "group_snapshot": {
+      "id": "d06e5ed5-8ec0-4134-ba4b-6a5e252d82dc",
+      "name": "Assigned",
+      "purchase_ids": [
+       "40c2f024-9a51-4c87-8c7b-409d0e163099",
+       "cf25114c-fdd7-4f1f-a7d8-aafa41054202"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+        "sats": 9106,
+        "fees_sats": 13,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+        "sats": 1443614,
+        "fees_sats": 1984,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.086Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+      "txid": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63",
+      "vout": 0,
+      "amount_sats": 5447939,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-1585",
+      "cost_basis_usd": 54801.521139228986,
+      "fees_sats": 1354,
+      "group_id": "group-3ff2d7d10751982d",
+      "received_at": "2025-07-25T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "group-3ff2d7d10751982d",
+      "name": "Transferred",
+      "purchase_ids": [
+       "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "0b4b02fb-399b-4fef-80cd-21f02fc090e9"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+        "sats": 418139,
+        "fees_sats": 104,
+        "acquired_at": "2022-06-25T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+        "sats": 3837295,
+        "fees_sats": 954,
+        "acquired_at": "2023-12-18T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+        "sats": 323015,
+        "fees_sats": 80,
+        "acquired_at": "2019-03-20T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+        "sats": 869490,
+        "fees_sats": 216,
+        "acquired_at": "2020-12-04T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2025-07-25T00:00:00.000Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-0cb957cf0bf136ab",
+   "operation_id": "0cb957cf0bf136ab",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "089b60c69123667d947c5628f41a8d930805beb3a43fff7e22340848bb17e516#2",
+    "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09#2",
+    "ec6ce30115d3b06355e5525d92900a97517a0b38bc874cec6e741ca8fea13ef4#2"
+   ],
+   "total_sats": 3031043,
+   "sell_price_usd": 100299.62,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": null,
+   "spend_date": "2024-09-16T00:00:00.000Z",
+   "sale_fees_usd": 12.81,
+   "memo": null,
+   "utxo_disposals": [
+    {
+     "utxo_id": "089b60c69123667d947c5628f41a8d930805beb3a43fff7e22340848bb17e516#2",
+     "sats_disposed": 818223,
+     "cost_basis_usd": 641.3592710343,
+     "lots": [
+      {
+       "purchase_id": "24fa5b80-581f-4ed4-b844-ba9a28cd1047",
+       "acquired_at": "2022-09-24T00:00:00.000Z",
+       "sats_disposed": 818223,
+       "basis_usd": 641.3592710343,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09#2",
+     "sats_disposed": 1108838,
+     "cost_basis_usd": 150.36952118000002,
+     "lots": [
+      {
+       "purchase_id": "2666b0d1-0782-48e7-982e-066c61b316ae",
+       "acquired_at": "2022-10-14T00:00:00.000Z",
+       "sats_disposed": 1108838,
+       "basis_usd": 150.36952118000002,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "ec6ce30115d3b06355e5525d92900a97517a0b38bc874cec6e741ca8fea13ef4#2",
+     "sats_disposed": 1103982,
+     "cost_basis_usd": 615.6187988685,
+     "lots": [
+      {
+       "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+       "acquired_at": "2020-11-10T00:00:00.000Z",
+       "sats_disposed": 116265,
+       "basis_usd": 72.7991553525,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+       "acquired_at": "2022-01-11T00:00:00.000Z",
+       "sats_disposed": 52285,
+       "basis_usd": 22.544769150000004,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+       "acquired_at": "2022-10-05T00:00:00.000Z",
+       "sats_disposed": 14415,
+       "basis_usd": 1.871245746,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "6380b3a8-4667-4b78-815c-0f1e06897d49",
+       "acquired_at": "2023-06-23T00:00:00.000Z",
+       "sats_disposed": 921017,
+       "basis_usd": 518.40362862,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "089b60c69123667d947c5628f41a8d930805beb3a43fff7e22340848bb17e516#2",
+      "txid": "089b60c69123667d947c5628f41a8d930805beb3a43fff7e22340848bb17e516",
+      "vout": 2,
+      "amount_sats": 818223,
+      "label": "Made-up coin",
+      "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+      "address": null,
+      "cost_basis_usd": 78384.41,
+      "fees_sats": 3156,
+      "group_id": "a2c5a672-e95b-4420-b795-345e49ddc033",
+      "received_at": null,
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "a2c5a672-e95b-4420-b795-345e49ddc033",
+      "name": "Assigned",
+      "purchase_ids": [
+       "24fa5b80-581f-4ed4-b844-ba9a28cd1047"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "24fa5b80-581f-4ed4-b844-ba9a28cd1047",
+        "sats": 818223,
+        "fees_sats": 3156,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.074Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09#2",
+      "txid": "725ecc17c54fe2485972006e6648a018c6bc4eeaf9278a95f5bab4c3547e2a09",
+      "vout": 2,
+      "amount_sats": 1108838,
+      "label": null,
+      "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+      "address": "made-up-address-2943",
+      "cost_basis_usd": 13561.000000000002,
+      "fees_sats": 5692,
+      "group_id": "39efbf92-9b26-44c3-9bcb-fb4fa5628a9e",
+      "received_at": "2023-02-21T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "39efbf92-9b26-44c3-9bcb-fb4fa5628a9e",
+      "name": "Assigned",
+      "purchase_ids": [
+       "2666b0d1-0782-48e7-982e-066c61b316ae"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "2666b0d1-0782-48e7-982e-066c61b316ae",
+        "sats": 1108838,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.073Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "ec6ce30115d3b06355e5525d92900a97517a0b38bc874cec6e741ca8fea13ef4#2",
+      "txid": "ec6ce30115d3b06355e5525d92900a97517a0b38bc874cec6e741ca8fea13ef4",
+      "vout": 2,
+      "amount_sats": 3110350,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-7793",
+      "cost_basis_usd": 55763.4807540534,
+      "fees_sats": 3006,
+      "group_id": "776d14a4-6618-4a73-a218-23972cdd3a54",
+      "received_at": "2023-12-20T00:00:00.000Z",
+      "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+     },
+     "group_snapshot": {
+      "id": "776d14a4-6618-4a73-a218-23972cdd3a54",
+      "name": "Assigned",
+      "purchase_ids": [
+       "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+       "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+       "40c2f024-9a51-4c87-8c7b-409d0e163099",
+       "6380b3a8-4667-4b78-815c-0f1e06897d49"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+        "sats": 327565,
+        "fees_sats": 317,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "d47db80c-f9dc-4707-84a8-9c018222c0fc",
+        "sats": 40613,
+        "fees_sats": 39,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+        "sats": 147307,
+        "fees_sats": 142,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "6380b3a8-4667-4b78-815c-0f1e06897d49",
+        "sats": 2594865,
+        "fees_sats": 2508,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.088Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-cde2b1fea72368a2",
+   "operation_id": "cde2b1fea72368a2",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "a09833c0cbbc687875e81bde030c9f419881e58b53139f4ca5ccc8bc4167f6ba#1",
+    "5aa19d4dba9f2a35decd7017da0666a5cd5ddef4c3e935e131c9b5cad9fd4019#0"
+   ],
+   "total_sats": 4789596,
+   "sell_price_usd": 104694.55,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": null,
+   "spend_date": "2024-09-16T00:00:00.000Z",
+   "sale_fees_usd": 35.41,
+   "memo": null,
+   "utxo_disposals": [
+    {
+     "utxo_id": "a09833c0cbbc687875e81bde030c9f419881e58b53139f4ca5ccc8bc4167f6ba#1",
+     "sats_disposed": 549441,
+     "cost_basis_usd": 73.7817663779,
+     "lots": [
+      {
+       "purchase_id": "dd762856-49e9-4567-b049-a082c228e8fe",
+       "acquired_at": "2019-01-20T00:00:00.000Z",
+       "sats_disposed": 490553,
+       "basis_usd": 53.236920937899995,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b",
+       "acquired_at": "2021-08-21T00:00:00.000Z",
+       "sats_disposed": 58888,
+       "basis_usd": 20.54484544,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "5aa19d4dba9f2a35decd7017da0666a5cd5ddef4c3e935e131c9b5cad9fd4019#0",
+     "sats_disposed": 4240155,
+     "cost_basis_usd": 3205.8495213301003,
+     "lots": [
+      {
+       "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+       "acquired_at": "2020-04-22T00:00:00.000Z",
+       "sats_disposed": 450388,
+       "basis_usd": 333.10246092,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+       "acquired_at": "2020-11-10T00:00:00.000Z",
+       "sats_disposed": 573729,
+       "basis_usd": 359.23955275649996,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+       "acquired_at": "2021-05-09T00:00:00.000Z",
+       "sats_disposed": 1197786,
+       "basis_usd": 803.9548016502001,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+       "acquired_at": "2021-08-06T00:00:00.000Z",
+       "sats_disposed": 929715,
+       "basis_usd": 821.0923987755001,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+       "acquired_at": "2021-11-03T00:00:00.000Z",
+       "sats_disposed": 1088537,
+       "basis_usd": 888.4603072279,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "a09833c0cbbc687875e81bde030c9f419881e58b53139f4ca5ccc8bc4167f6ba#1",
+      "txid": "a09833c0cbbc687875e81bde030c9f419881e58b53139f4ca5ccc8bc4167f6ba",
+      "vout": 1,
+      "amount_sats": 4199367,
+      "label": null,
+      "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+      "address": "made-up-address-6831",
+      "cost_basis_usd": 13428.527163391527,
+      "fees_sats": 6248,
+      "group_id": "a83f5209-960c-440b-b7a8-7b2ee93f25e3",
+      "received_at": "2023-08-15T00:00:00.000Z",
+      "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3"
+     },
+     "group_snapshot": {
+      "id": "a83f5209-960c-440b-b7a8-7b2ee93f25e3",
+      "name": "Assigned",
+      "purchase_ids": [
+       "dd762856-49e9-4567-b049-a082c228e8fe",
+       "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "dd762856-49e9-4567-b049-a082c228e8fe",
+        "sats": 3749285,
+        "fees_sats": 5578,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "e0233ac7-ec0d-4dc5-a33e-9c928e22c13b",
+        "sats": 450082,
+        "fees_sats": 670,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.075Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "5aa19d4dba9f2a35decd7017da0666a5cd5ddef4c3e935e131c9b5cad9fd4019#0",
+      "txid": "5aa19d4dba9f2a35decd7017da0666a5cd5ddef4c3e935e131c9b5cad9fd4019",
+      "vout": 0,
+      "amount_sats": 4240155,
+      "label": "Made-up move",
+      "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+      "address": "made-up-address-3507",
+      "cost_basis_usd": 75606.89459064823,
+      "fees_sats": 1639,
+      "group_id": "group-ad793cc12db81ded",
+      "received_at": "2025-11-03T00:00:00.000Z",
+      "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c"
+     },
+     "group_snapshot": {
+      "id": "group-ad793cc12db81ded",
+      "name": "Transferred",
+      "purchase_ids": [
+       "e80c409d-7f82-463a-9838-b7b5162c258f",
+       "57e64958-6b46-4d1f-966b-4c73e324c263",
+       "7822f7e2-480d-44e6-a297-bd684de5f744",
+       "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+       "e772fbb5-d23e-4413-bc1c-7309e74cbc54"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+        "sats": 1088537,
+        "fees_sats": 421,
+        "acquired_at": "2021-11-03T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+        "sats": 929715,
+        "fees_sats": 359,
+        "acquired_at": "2021-08-06T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+        "sats": 450388,
+        "fees_sats": 174,
+        "acquired_at": "2020-04-22T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+        "sats": 1197786,
+        "fees_sats": 463,
+        "acquired_at": "2021-05-09T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+        "sats": 573729,
+        "fees_sats": 222,
+        "acquired_at": "2020-11-10T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2025-11-03T00:00:00.000Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spend-8e29f2eb33527e6f",
+   "operation_id": "8e29f2eb33527e6f",
+   "status": "committed",
+   "revision": 1,
+   "utxo_ids": [
+    "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+    "a7848413f09568f3de00ab2b59b99738256a9f4341e38b9028cf3f4d9d9c07da#2",
+    "09807d916e40868843294f9b737977b48d321a098fbef4e91f9bd3c9e9dd0a67#0"
+   ],
+   "total_sats": 5034330,
+   "sell_price_usd": 33402.27,
+   "exchange_vendor": "Exchange 1",
+   "reference_number": "SALE-544",
+   "spend_date": "2024-04-04T00:00:00.000Z",
+   "sale_fees_usd": null,
+   "memo": "Made-up sale",
+   "utxo_disposals": [
+    {
+     "utxo_id": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+     "sats_disposed": 967835,
+     "cost_basis_usd": 530.3883369601001,
+     "lots": [
+      {
+       "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "acquired_at": "2019-03-20T00:00:00.000Z",
+       "sats_disposed": 57384,
+       "basis_usd": 36.9134286336,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+       "acquired_at": "2020-12-04T00:00:00.000Z",
+       "sats_disposed": 154466,
+       "basis_usd": 76.2593081224,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "acquired_at": "2022-06-25T00:00:00.000Z",
+       "sats_disposed": 74283,
+       "basis_usd": 19.8174193041,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "acquired_at": "2023-12-18T00:00:00.000Z",
+       "sats_disposed": 681702,
+       "basis_usd": 397.39818090000006,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "a7848413f09568f3de00ab2b59b99738256a9f4341e38b9028cf3f4d9d9c07da#2",
+     "sats_disposed": 4015110,
+     "cost_basis_usd": 1587.6835906212002,
+     "lots": [
+      {
+       "purchase_id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+       "acquired_at": "2019-03-21T00:00:00.000Z",
+       "sats_disposed": 663554,
+       "basis_usd": 402.9737563394,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+       "acquired_at": "2019-04-05T00:00:00.000Z",
+       "sats_disposed": 1028495,
+       "basis_usd": 468.224817138,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+       "acquired_at": "2020-05-09T00:00:00.000Z",
+       "sats_disposed": 399094,
+       "basis_usd": 273.26073935380003,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+       "acquired_at": "2023-05-18T00:00:00.000Z",
+       "sats_disposed": 1923967,
+       "basis_usd": 443.22427779000003,
+       "is_fallback": false
+      }
+     ]
+    },
+    {
+     "utxo_id": "09807d916e40868843294f9b737977b48d321a098fbef4e91f9bd3c9e9dd0a67#0",
+     "sats_disposed": 51385,
+     "cost_basis_usd": 21.41264335,
+     "lots": [
+      {
+       "purchase_id": "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2",
+       "acquired_at": "2021-12-03T00:00:00.000Z",
+       "sats_disposed": 51385,
+       "basis_usd": 21.41264335,
+       "is_fallback": false
+      }
+     ]
+    }
+   ],
+   "source_snapshots": [
+    {
+     "utxo": {
+      "id": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+      "txid": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63",
+      "vout": 0,
+      "amount_sats": 967835,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-1585",
+      "cost_basis_usd": 54801.521139228986,
+      "fees_sats": 1354,
+      "group_id": "group-3ff2d7d10751982d",
+      "received_at": "2025-07-25T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "group-3ff2d7d10751982d",
+      "name": "Transferred",
+      "purchase_ids": [
+       "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "0b4b02fb-399b-4fef-80cd-21f02fc090e9"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+        "sats": 74283,
+        "fees_sats": 0,
+        "acquired_at": "2022-06-25T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+        "sats": 681702,
+        "fees_sats": 0,
+        "acquired_at": "2023-12-18T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+        "sats": 57384,
+        "fees_sats": 0,
+        "acquired_at": "2019-03-20T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+        "sats": 154466,
+        "fees_sats": 0,
+        "acquired_at": "2020-12-04T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2025-07-25T00:00:00.000Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "a7848413f09568f3de00ab2b59b99738256a9f4341e38b9028cf3f4d9d9c07da#2",
+      "txid": "a7848413f09568f3de00ab2b59b99738256a9f4341e38b9028cf3f4d9d9c07da",
+      "vout": 2,
+      "amount_sats": 8003758,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-308",
+      "cost_basis_usd": 39542.71334478629,
+      "fees_sats": 2834,
+      "group_id": "88ba509b-9f3a-40d1-8d1f-0b16e2276f61",
+      "received_at": "2023-11-08T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "88ba509b-9f3a-40d1-8d1f-0b16e2276f61",
+      "name": "Assigned",
+      "purchase_ids": [
+       "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+       "7344ec65-8224-40d5-8aef-437348b7dd8c",
+       "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+       "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+        "sats": 2050211,
+        "fees_sats": 726,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+        "sats": 795558,
+        "fees_sats": 282,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+        "sats": 3835255,
+        "fees_sats": 1358,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+        "sats": 1322734,
+        "fees_sats": 468,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.091Z"
+     }
+    },
+    {
+     "utxo": {
+      "id": "09807d916e40868843294f9b737977b48d321a098fbef4e91f9bd3c9e9dd0a67#0",
+      "txid": "09807d916e40868843294f9b737977b48d321a098fbef4e91f9bd3c9e9dd0a67",
+      "vout": 0,
+      "amount_sats": 1932021,
+      "label": null,
+      "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+      "address": "made-up-address-8796",
+      "cost_basis_usd": 41671,
+      "fees_sats": 5016,
+      "group_id": "f078e2e4-21db-437d-a0b5-2535b4c39c31",
+      "received_at": "2023-03-17T00:00:00.000Z",
+      "fund_id": null
+     },
+     "group_snapshot": {
+      "id": "f078e2e4-21db-437d-a0b5-2535b4c39c31",
+      "name": "Assigned",
+      "purchase_ids": [
+       "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "f4bd9bfd-0a1a-4c6d-ba26-dd8a670e66a2",
+        "sats": 1932021,
+        "fees_sats": 5016,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.093Z"
+     }
+    }
+   ]
+  }
+ ],
+ "spendsUpdatedAt": "2026-01-02T03:04:05.000Z",
+ "transfers": [
+  {
+   "id": "transfer-d6ee3bd8a607dbfc",
+   "operation_id": "d6ee3bd8a607dbfc",
+   "status": "committed",
+   "revision": 2,
+   "transfer_date": "2025-05-26T00:00:00.000Z",
+   "label": null,
+   "network_fees_sats": 1319,
+   "sources": [
+    {
+     "utxo_id": "4251209ef426bf0abb61f71b7328b4575d502cee5ef275c04b520c36fe2bc3ae#1",
+     "txid": "4251209ef426bf0abb61f71b7328b4575d502cee5ef275c04b520c36fe2bc3ae",
+     "vout": 1,
+     "address": "made-up-address-5918",
+     "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+     "wallet_name": "Spending",
+     "amount_sats": 4028265,
+     "group_id": "0c817c65-7242-4c61-b59b-973699293e82",
+     "cost_basis_usd": 83756.59652193439,
+     "received_at": "2023-03-27T00:00:00.000Z",
+     "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+     "label": "Made-up coin",
+     "allocations": [
+      {
+       "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+       "sats": 1330323,
+       "fees_sats": 445,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+       "sats": 2697942,
+       "fees_sats": 902,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "0c817c65-7242-4c61-b59b-973699293e82",
+      "name": "Assigned",
+      "purchase_ids": [
+       "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+       "91c9e031-083f-416b-a271-541914786179"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+        "sats": 1330323,
+        "fees_sats": 445,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+        "sats": 2697942,
+        "fees_sats": 902,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.069Z"
+     }
+    }
+   ],
+   "destination": {
+    "utxo_id": "7192f2f3888ab8a55b1d9cdc355bd01742171429389709c1a4410152766f6802#0",
+    "txid": "7192f2f3888ab8a55b1d9cdc355bd01742171429389709c1a4410152766f6802",
+    "vout": 0,
+    "address": "made-up-address-557",
+    "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+    "wallet_name": "Old phone",
+    "fund_id": null,
+    "amount_sats": 1154554,
+    "group_id": "group-d6ee3bd8a607dbfc",
+    "label": null,
+    "allocations": [
+     {
+      "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+      "sats": 381288,
+      "fees_sats": 125,
+      "acquired_at": "2020-10-05T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+      "sats": 773266,
+      "fees_sats": 253,
+      "acquired_at": "2019-03-20T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   },
+   "change": {
+    "utxo_id": "pending#d6ee3bd8a607dbfc-change",
+    "txid": "pending",
+    "vout": 0,
+    "address": "made-up-address-8987",
+    "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+    "wallet_name": "Deleted wallet (165f8204-34b9-42c5-a725-38b58b0b1619)",
+    "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+    "amount_sats": 2872392,
+    "group_id": "group-d6ee3bd8a607dbfc-change",
+    "label": "Change",
+    "allocations": [
+     {
+      "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+      "sats": 948599,
+      "fees_sats": 311,
+      "acquired_at": "2020-10-05T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+      "sats": 1923793,
+      "fees_sats": 630,
+      "acquired_at": "2019-03-20T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "transfer-f4927259e7f5c515",
+   "operation_id": "f4927259e7f5c515",
+   "status": "committed",
+   "revision": 2,
+   "transfer_date": "2025-07-16T00:00:00.000Z",
+   "label": "Made-up move",
+   "network_fees_sats": 3916,
+   "sources": [
+    {
+     "utxo_id": "bb8cb0848ef3ac76b68a76695c91d28cf4077945cd7adc7b9fbff6ea0f67f911#0",
+     "txid": "bb8cb0848ef3ac76b68a76695c91d28cf4077945cd7adc7b9fbff6ea0f67f911",
+     "vout": 0,
+     "address": "made-up-address-5740",
+     "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+     "wallet_name": "Cold",
+     "amount_sats": 325490,
+     "group_id": "bbed576a-6412-49ca-be23-6025407ba75d",
+     "cost_basis_usd": 55859.04,
+     "received_at": "2023-08-12T00:00:00.000Z",
+     "fund_id": null,
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+       "sats": 325490,
+       "fees_sats": 1846,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "bbed576a-6412-49ca-be23-6025407ba75d",
+      "name": "Assigned",
+      "purchase_ids": [
+       "9b93ce6f-49e1-49f9-933f-90fbc8486a78"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+        "sats": 325490,
+        "fees_sats": 1846,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.069Z"
+     }
+    }
+   ],
+   "destination": {
+    "utxo_id": "39a1b8ef7e3f00d35db879ed71457ab0aef26147853d61df494a7aa02f2f08fb#0",
+    "txid": "39a1b8ef7e3f00d35db879ed71457ab0aef26147853d61df494a7aa02f2f08fb",
+    "vout": 0,
+    "address": "made-up-address-4284",
+    "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+    "wallet_name": "Spending",
+    "fund_id": null,
+    "amount_sats": 188028,
+    "group_id": "group-f4927259e7f5c515",
+    "label": "Made-up move",
+    "allocations": [
+     {
+      "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+      "sats": 188028,
+      "fees_sats": 2290,
+      "acquired_at": "2023-11-25T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   },
+   "change": {
+    "utxo_id": "pending#f4927259e7f5c515-change",
+    "txid": "pending",
+    "vout": 0,
+    "address": "made-up-address-4414",
+    "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+    "wallet_name": "Deleted wallet (2425936c-ee5b-49f4-a86b-a7abde17f53e)",
+    "fund_id": null,
+    "amount_sats": 133546,
+    "group_id": "group-f4927259e7f5c515-change",
+    "label": "Change",
+    "allocations": [
+     {
+      "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+      "sats": 133546,
+      "fees_sats": 1626,
+      "acquired_at": "2023-11-25T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "transfer-4778cef18e47c495",
+   "operation_id": "4778cef18e47c495",
+   "status": "committed",
+   "revision": 2,
+   "transfer_date": "2025-09-25T00:00:00.000Z",
+   "label": null,
+   "network_fees_sats": 3930,
+   "sources": [
+    {
+     "utxo_id": "c55b6c81d2872c4361e0e6cf77279830a2f5095f40e08bee22c6bfa668842551#1",
+     "txid": "c55b6c81d2872c4361e0e6cf77279830a2f5095f40e08bee22c6bfa668842551",
+     "vout": 1,
+     "address": "made-up-address-1457",
+     "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+     "wallet_name": "Old phone",
+     "amount_sats": 5607935,
+     "group_id": "d6740cca-323b-4bb1-8082-ee4ee1560c32",
+     "cost_basis_usd": 43015.32953619469,
+     "received_at": "2023-03-14T00:00:00.000Z",
+     "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3",
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+       "sats": 1721530,
+       "fees_sats": 1011,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+       "sats": 1690639,
+       "fees_sats": 993,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+       "sats": 2195766,
+       "fees_sats": 1289,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "d6740cca-323b-4bb1-8082-ee4ee1560c32",
+      "name": "Assigned",
+      "purchase_ids": [
+       "b7996065-d351-4229-94c3-743ce07a76cd",
+       "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+       "ffa9e746-b5d8-445c-a9ee-c237e1c71478"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+        "sats": 1721530,
+        "fees_sats": 1011,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+        "sats": 1690639,
+        "fees_sats": 993,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+        "sats": 2195766,
+        "fees_sats": 1289,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.069Z"
+     }
+    },
+    {
+     "utxo_id": "7192f2f3888ab8a55b1d9cdc355bd01742171429389709c1a4410152766f6802#0",
+     "txid": "7192f2f3888ab8a55b1d9cdc355bd01742171429389709c1a4410152766f6802",
+     "vout": 0,
+     "address": "made-up-address-557",
+     "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+     "wallet_name": "Old phone",
+     "amount_sats": 1154554,
+     "group_id": "group-d6ee3bd8a607dbfc",
+     "cost_basis_usd": 83756.59577471473,
+     "received_at": "2025-05-26T00:00:00.000Z",
+     "fund_id": null,
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+       "sats": 381288,
+       "fees_sats": 125,
+       "acquired_at": "2020-10-05T00:00:00.000Z",
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+       "sats": 773266,
+       "fees_sats": 253,
+       "acquired_at": "2019-03-20T00:00:00.000Z",
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "group-d6ee3bd8a607dbfc",
+      "name": "Transferred",
+      "purchase_ids": [
+       "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+       "91c9e031-083f-416b-a271-541914786179"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+        "sats": 381288,
+        "fees_sats": 125,
+        "acquired_at": "2020-10-05T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+        "sats": 773266,
+        "fees_sats": 253,
+        "acquired_at": "2019-03-20T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2025-05-26T00:00:00.000Z"
+     }
+    },
+    {
+     "utxo_id": "39a1b8ef7e3f00d35db879ed71457ab0aef26147853d61df494a7aa02f2f08fb#0",
+     "txid": "39a1b8ef7e3f00d35db879ed71457ab0aef26147853d61df494a7aa02f2f08fb",
+     "vout": 0,
+     "address": "made-up-address-4284",
+     "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+     "wallet_name": "Spending",
+     "amount_sats": 188028,
+     "group_id": "group-f4927259e7f5c515",
+     "cost_basis_usd": 55859.04,
+     "received_at": "2025-07-16T00:00:00.000Z",
+     "fund_id": null,
+     "label": "Made-up move",
+     "allocations": [
+      {
+       "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+       "sats": 188028,
+       "fees_sats": 2290,
+       "acquired_at": "2023-11-25T00:00:00.000Z",
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "group-f4927259e7f5c515",
+      "name": "Transferred",
+      "purchase_ids": [
+       "9b93ce6f-49e1-49f9-933f-90fbc8486a78"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+        "sats": 188028,
+        "fees_sats": 2290,
+        "acquired_at": "2023-11-25T00:00:00.000Z",
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2025-07-16T00:00:00.000Z"
+     }
+    }
+   ],
+   "destination": {
+    "utxo_id": "7741bee177e96592f16a5a940b26feae40267d85e18bc2559df6310a22dbb96f#0",
+    "txid": "7741bee177e96592f16a5a940b26feae40267d85e18bc2559df6310a22dbb96f",
+    "vout": 0,
+    "address": "made-up-address-2103",
+    "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+    "wallet_name": "Savings",
+    "fund_id": null,
+    "amount_sats": 4843534,
+    "group_id": "group-4778cef18e47c495",
+    "label": null,
+    "allocations": [
+     {
+      "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+      "sats": 1199665,
+      "fees_sats": 678,
+      "acquired_at": "2019-01-09T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+      "sats": 1309167,
+      "fees_sats": 740,
+      "acquired_at": "2023-11-25T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+      "sats": 1530140,
+      "fees_sats": 866,
+      "acquired_at": "2021-07-18T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+      "sats": 265704,
+      "fees_sats": 151,
+      "acquired_at": "2020-10-05T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+      "sats": 538858,
+      "fees_sats": 305,
+      "acquired_at": "2019-03-20T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   },
+   "change": {
+    "utxo_id": "pending#4778cef18e47c495-change",
+    "txid": "pending",
+    "vout": 0,
+    "address": "made-up-address-5695",
+    "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+    "wallet_name": "Deleted wallet (608a454c-8709-41a1-979b-4bb4e817bc38)",
+    "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3",
+    "amount_sats": 2103053,
+    "group_id": "group-4778cef18e47c495-change",
+    "label": "Change",
+    "allocations": [
+     {
+      "purchase_id": "b7996065-d351-4229-94c3-743ce07a76cd",
+      "sats": 520892,
+      "fees_sats": 295,
+      "acquired_at": "2019-01-09T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "9b93ce6f-49e1-49f9-933f-90fbc8486a78",
+      "sats": 568438,
+      "fees_sats": 322,
+      "acquired_at": "2023-11-25T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "ffa9e746-b5d8-445c-a9ee-c237e1c71478",
+      "sats": 664384,
+      "fees_sats": 376,
+      "acquired_at": "2021-07-18T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "32e08296-2c2f-41c6-82f3-f4af3c6edbab",
+      "sats": 115368,
+      "fees_sats": 65,
+      "acquired_at": "2020-10-05T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "91c9e031-083f-416b-a271-541914786179",
+      "sats": 233971,
+      "fees_sats": 132,
+      "acquired_at": "2019-03-20T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "transfer-17717c3e92f5c102",
+   "operation_id": "17717c3e92f5c102",
+   "status": "committed",
+   "revision": 1,
+   "transfer_date": "2025-08-12T00:00:00.000Z",
+   "label": "Made-up move",
+   "network_fees_sats": 3005,
+   "sources": [
+    {
+     "utxo_id": "0de67d3394b50facc8855cef2c01dfa8768f129e3ae0ccd742747b3d2dd7320d#2",
+     "txid": "0de67d3394b50facc8855cef2c01dfa8768f129e3ae0ccd742747b3d2dd7320d",
+     "vout": 2,
+     "address": null,
+     "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+     "wallet_name": "Old phone",
+     "amount_sats": 4015187,
+     "group_id": "c7dabafc-3fab-450f-b8c7-a03e21f230b7",
+     "cost_basis_usd": 36522.05771213146,
+     "received_at": "2023-01-16T00:00:00.000Z",
+     "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+     "label": "Made-up coin",
+     "allocations": [
+      {
+       "purchase_id": "caaa1b02-ba02-48b5-9f75-89beecb91711",
+       "sats": 771583,
+       "fees_sats": 1533,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+       "sats": 1609615,
+       "fees_sats": 3198,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+       "sats": 1633989,
+       "fees_sats": 3247,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "c7dabafc-3fab-450f-b8c7-a03e21f230b7",
+      "name": "Assigned",
+      "purchase_ids": [
+       "caaa1b02-ba02-48b5-9f75-89beecb91711",
+       "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+       "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "caaa1b02-ba02-48b5-9f75-89beecb91711",
+        "sats": 771583,
+        "fees_sats": 1533,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+        "sats": 1609615,
+        "fees_sats": 3198,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+        "sats": 1633989,
+        "fees_sats": 3247,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.068Z"
+     }
+    },
+    {
+     "utxo_id": "4210546010cbc8d4c78086a8d309204fc33c0fb512aa6d2d42c42664f877f461#2",
+     "txid": "4210546010cbc8d4c78086a8d309204fc33c0fb512aa6d2d42c42664f877f461",
+     "vout": 2,
+     "address": "made-up-address-6248",
+     "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+     "wallet_name": "Cold",
+     "amount_sats": 2362036,
+     "group_id": "547c7ead-a955-4460-94fa-65ca51d85dbd",
+     "cost_basis_usd": 30188.753675096395,
+     "received_at": "2023-07-04T00:00:00.000Z",
+     "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "a8d0e563-fc59-490a-85d3-350a2d600395",
+       "sats": 2136903,
+       "fees_sats": 2760,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "sats": 225133,
+       "fees_sats": 291,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "547c7ead-a955-4460-94fa-65ca51d85dbd",
+      "name": "Assigned",
+      "purchase_ids": [
+       "a8d0e563-fc59-490a-85d3-350a2d600395",
+       "fd7fb590-40ee-40a4-917b-d6a9821bb53f"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "a8d0e563-fc59-490a-85d3-350a2d600395",
+        "sats": 2136903,
+        "fees_sats": 2760,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+        "sats": 225133,
+        "fees_sats": 291,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.071Z"
+     }
+    }
+   ],
+   "destination": {
+    "utxo_id": "pending#17717c3e92f5c102",
+    "txid": "pending",
+    "vout": 0,
+    "address": "made-up-address-6788",
+    "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+    "wallet_name": "Spending",
+    "fund_id": null,
+    "amount_sats": 3518628,
+    "group_id": "group-17717c3e92f5c102",
+    "label": "Made-up move",
+    "allocations": [
+     {
+      "purchase_id": "caaa1b02-ba02-48b5-9f75-89beecb91711",
+      "sats": 425720,
+      "fees_sats": 201,
+      "acquired_at": "2023-10-28T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+      "sats": 888104,
+      "fees_sats": 418,
+      "acquired_at": "2020-05-22T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+      "sats": 901552,
+      "fees_sats": 425,
+      "acquired_at": "2019-08-16T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "a8d0e563-fc59-490a-85d3-350a2d600395",
+      "sats": 1179035,
+      "fees_sats": 556,
+      "acquired_at": "2019-06-13T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+      "sats": 124217,
+      "fees_sats": 59,
+      "acquired_at": "2022-06-25T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   },
+   "change": {
+    "utxo_id": "pending#17717c3e92f5c102-change",
+    "txid": "pending",
+    "vout": 0,
+    "address": "made-up-address-3954",
+    "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+    "wallet_name": "Deleted wallet (608a454c-8709-41a1-979b-4bb4e817bc38)",
+    "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+    "amount_sats": 2855590,
+    "group_id": "group-17717c3e92f5c102-change",
+    "label": "Change",
+    "allocations": [
+     {
+      "purchase_id": "caaa1b02-ba02-48b5-9f75-89beecb91711",
+      "sats": 345499,
+      "fees_sats": 163,
+      "acquired_at": "2023-10-28T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "936ed261-3bc8-4376-a1b9-2885a0285d6d",
+      "sats": 720753,
+      "fees_sats": 340,
+      "acquired_at": "2020-05-22T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "7cd52cf5-ffab-4bf6-a6c1-2db7a240e06d",
+      "sats": 731667,
+      "fees_sats": 345,
+      "acquired_at": "2019-08-16T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "a8d0e563-fc59-490a-85d3-350a2d600395",
+      "sats": 956861,
+      "fees_sats": 451,
+      "acquired_at": "2019-06-13T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+      "sats": 100810,
+      "fees_sats": 47,
+      "acquired_at": "2022-06-25T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "transfer-ad793cc12db81ded",
+   "operation_id": "ad793cc12db81ded",
+   "status": "committed",
+   "revision": 2,
+   "transfer_date": "2025-11-03T00:00:00.000Z",
+   "label": "Made-up move",
+   "network_fees_sats": 3259,
+   "sources": [
+    {
+     "utxo_id": "1314514276cf9f51c81ab342322393a740cdfd3bec42153669095116e616b837#2",
+     "txid": "1314514276cf9f51c81ab342322393a740cdfd3bec42153669095116e616b837",
+     "vout": 2,
+     "address": null,
+     "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+     "wallet_name": "Cold",
+     "amount_sats": 2166847,
+     "group_id": "5c3a1557-a80e-4a2d-a87c-3888e458670b",
+     "cost_basis_usd": 81619.67,
+     "received_at": "2023-11-20T00:00:00.000Z",
+     "fund_id": null,
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+       "sats": 2166847,
+       "fees_sats": 1206,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "5c3a1557-a80e-4a2d-a87c-3888e458670b",
+      "name": "Assigned",
+      "purchase_ids": [
+       "e80c409d-7f82-463a-9838-b7b5162c258f"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+        "sats": 2166847,
+        "fees_sats": 1206,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.076Z"
+     }
+    },
+    {
+     "utxo_id": "d7f195149cfaa5339511b98e130305aa8064245219b431a42a1d68c0cb760791#2",
+     "txid": "d7f195149cfaa5339511b98e130305aa8064245219b431a42a1d68c0cb760791",
+     "vout": 2,
+     "address": null,
+     "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+     "wallet_name": "Old phone",
+     "amount_sats": 5131558,
+     "group_id": "f10802be-3b78-46e4-8631-d6fa65e302e0",
+     "cost_basis_usd": 75959.42129795864,
+     "received_at": "2023-05-20T00:00:00.000Z",
+     "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+       "sats": 1850694,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+       "sats": 896545,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+       "sats": 2384319,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "f10802be-3b78-46e4-8631-d6fa65e302e0",
+      "name": "Assigned",
+      "purchase_ids": [
+       "57e64958-6b46-4d1f-966b-4c73e324c263",
+       "7822f7e2-480d-44e6-a297-bd684de5f744",
+       "7571cbfa-3b80-4750-a5dc-48bf20b81a16"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+        "sats": 1850694,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+        "sats": 896545,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+        "sats": 2384319,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.084Z"
+     }
+    },
+    {
+     "utxo_id": "ff53e77eff43bc5ff4d84fe4e6dff3e13a9fefbd4d55135ed849d2319b4f5188#1",
+     "txid": "ff53e77eff43bc5ff4d84fe4e6dff3e13a9fefbd4d55135ed849d2319b4f5188",
+     "vout": 1,
+     "address": "made-up-address-6383",
+     "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+     "wallet_name": "Savings",
+     "amount_sats": 1142068,
+     "group_id": "cfd302c3-e21a-4386-9d86-e3129e8391b6",
+     "cost_basis_usd": 62614.84999999999,
+     "received_at": "2023-10-11T00:00:00.000Z",
+     "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+       "sats": 1142068,
+       "fees_sats": 343,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "cfd302c3-e21a-4386-9d86-e3129e8391b6",
+      "name": "Assigned",
+      "purchase_ids": [
+       "e772fbb5-d23e-4413-bc1c-7309e74cbc54"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+        "sats": 1142068,
+        "fees_sats": 343,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.084Z"
+     }
+    }
+   ],
+   "destination": {
+    "utxo_id": "5aa19d4dba9f2a35decd7017da0666a5cd5ddef4c3e935e131c9b5cad9fd4019#0",
+    "txid": "5aa19d4dba9f2a35decd7017da0666a5cd5ddef4c3e935e131c9b5cad9fd4019",
+    "vout": 0,
+    "address": "made-up-address-3507",
+    "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+    "wallet_name": "Old phone",
+    "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+    "amount_sats": 4240155,
+    "group_id": "group-ad793cc12db81ded",
+    "label": "Made-up move",
+    "allocations": [
+     {
+      "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+      "sats": 1088537,
+      "fees_sats": 421,
+      "acquired_at": "2021-11-03T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+      "sats": 929715,
+      "fees_sats": 359,
+      "acquired_at": "2021-08-06T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+      "sats": 450388,
+      "fees_sats": 174,
+      "acquired_at": "2020-04-22T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+      "sats": 1197786,
+      "fees_sats": 463,
+      "acquired_at": "2021-05-09T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+      "sats": 573729,
+      "fees_sats": 222,
+      "acquired_at": "2020-11-10T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   },
+   "change": {
+    "utxo_id": "pending#ad793cc12db81ded-change",
+    "txid": "pending",
+    "vout": 0,
+    "address": "made-up-address-420",
+    "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+    "wallet_name": "Deleted wallet (2425936c-ee5b-49f4-a86b-a7abde17f53e)",
+    "fund_id": null,
+    "amount_sats": 4197059,
+    "group_id": "group-ad793cc12db81ded-change",
+    "label": "Change",
+    "allocations": [
+     {
+      "purchase_id": "e80c409d-7f82-463a-9838-b7b5162c258f",
+      "sats": 1077473,
+      "fees_sats": 416,
+      "acquired_at": "2021-11-03T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "57e64958-6b46-4d1f-966b-4c73e324c263",
+      "sats": 920265,
+      "fees_sats": 355,
+      "acquired_at": "2021-08-06T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "7822f7e2-480d-44e6-a297-bd684de5f744",
+      "sats": 445811,
+      "fees_sats": 172,
+      "acquired_at": "2020-04-22T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "7571cbfa-3b80-4750-a5dc-48bf20b81a16",
+      "sats": 1185612,
+      "fees_sats": 458,
+      "acquired_at": "2021-05-09T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "e772fbb5-d23e-4413-bc1c-7309e74cbc54",
+      "sats": 567898,
+      "fees_sats": 219,
+      "acquired_at": "2020-11-10T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "transfer-3ff2d7d10751982d",
+   "operation_id": "3ff2d7d10751982d",
+   "status": "committed",
+   "revision": 2,
+   "transfer_date": "2025-07-25T00:00:00.000Z",
+   "label": null,
+   "network_fees_sats": 1354,
+   "sources": [
+    {
+     "utxo_id": "b95db2c288777fcad7ba461f3a8e54549e47937c756e01ae7d9a8aed813b8115#2",
+     "txid": "b95db2c288777fcad7ba461f3a8e54549e47937c756e01ae7d9a8aed813b8115",
+     "vout": 2,
+     "address": "made-up-address-8067",
+     "wallet_id": "165f8204-34b9-42c5-a725-38b58b0b1619",
+     "wallet_name": "Spending",
+     "amount_sats": 5449293,
+     "group_id": "8b0aa1fd-d1e1-4308-9bfd-7813aae99d7b",
+     "cost_basis_usd": 54801.520536563185,
+     "received_at": "2023-05-13T00:00:00.000Z",
+     "fund_id": null,
+     "label": "Made-up coin",
+     "allocations": [
+      {
+       "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "sats": 418243,
+       "fees_sats": 629,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "sats": 3838249,
+       "fees_sats": 5776,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "sats": 323095,
+       "fees_sats": 486,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+       "sats": 869706,
+       "fees_sats": 1309,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "8b0aa1fd-d1e1-4308-9bfd-7813aae99d7b",
+      "name": "Assigned",
+      "purchase_ids": [
+       "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+       "a721ad2e-1980-45a6-8e7d-106e30209969",
+       "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+       "0b4b02fb-399b-4fef-80cd-21f02fc090e9"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+        "sats": 418243,
+        "fees_sats": 629,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+        "sats": 3838249,
+        "fees_sats": 5776,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+        "sats": 323095,
+        "fees_sats": 486,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+        "sats": 869706,
+        "fees_sats": 1309,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.072Z"
+     }
+    }
+   ],
+   "destination": {
+    "utxo_id": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63#0",
+    "txid": "2c55f04cf5fc95ef8aa73d8fa22b1ce931ae9215f1dbd98ec2884d6a21742d63",
+    "vout": 0,
+    "address": "made-up-address-1585",
+    "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+    "wallet_name": "Savings",
+    "fund_id": null,
+    "amount_sats": 5447939,
+    "group_id": "group-3ff2d7d10751982d",
+    "label": null,
+    "allocations": [
+     {
+      "purchase_id": "fd7fb590-40ee-40a4-917b-d6a9821bb53f",
+      "sats": 418139,
+      "fees_sats": 104,
+      "acquired_at": "2022-06-25T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "a721ad2e-1980-45a6-8e7d-106e30209969",
+      "sats": 3837295,
+      "fees_sats": 954,
+      "acquired_at": "2023-12-18T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "0d19da21-5a4a-4fe9-bb03-ac2cc66215f5",
+      "sats": 323015,
+      "fees_sats": 80,
+      "acquired_at": "2019-03-20T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "0b4b02fb-399b-4fef-80cd-21f02fc090e9",
+      "sats": 869490,
+      "fees_sats": 216,
+      "acquired_at": "2020-12-04T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   },
+   "change": null
+  },
+  {
+   "id": "transfer-bea9652817abb3e4",
+   "operation_id": "bea9652817abb3e4",
+   "status": "committed",
+   "revision": 2,
+   "transfer_date": "2025-04-08T00:00:00.000Z",
+   "label": "Made-up move",
+   "network_fees_sats": 2136,
+   "sources": [
+    {
+     "utxo_id": "61b770c3f232566e6ae489b52c6820e3773f0379a427197fc4992bc70e03aa4b#0",
+     "txid": "61b770c3f232566e6ae489b52c6820e3773f0379a427197fc4992bc70e03aa4b",
+     "vout": 0,
+     "address": null,
+     "wallet_id": "2425936c-ee5b-49f4-a86b-a7abde17f53e",
+     "wallet_name": "Cold",
+     "amount_sats": 837918,
+     "group_id": "d06e5ed5-8ec0-4134-ba4b-6a5e252d82dc",
+     "cost_basis_usd": 72756.25470758301,
+     "received_at": "2023-12-13T00:00:00.000Z",
+     "fund_id": "dff6cf8d-e2a4-4749-a03a-f363f7ee8e7c",
+     "label": "Made-up coin",
+     "allocations": [
+      {
+       "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+       "sats": 5252,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+       "sats": 832666,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "d06e5ed5-8ec0-4134-ba4b-6a5e252d82dc",
+      "name": "Assigned",
+      "purchase_ids": [
+       "40c2f024-9a51-4c87-8c7b-409d0e163099",
+       "cf25114c-fdd7-4f1f-a7d8-aafa41054202"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+        "sats": 5252,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+        "sats": 832666,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.086Z"
+     }
+    },
+    {
+     "utxo_id": "a7848413f09568f3de00ab2b59b99738256a9f4341e38b9028cf3f4d9d9c07da#2",
+     "txid": "a7848413f09568f3de00ab2b59b99738256a9f4341e38b9028cf3f4d9d9c07da",
+     "vout": 2,
+     "address": "made-up-address-308",
+     "wallet_id": "fb40aac4-054b-4a62-89a7-91a6c7a011d0",
+     "wallet_name": "Savings",
+     "amount_sats": 3988648,
+     "group_id": "88ba509b-9f3a-40d1-8d1f-0b16e2276f61",
+     "cost_basis_usd": 39542.71334478629,
+     "received_at": "2023-11-08T00:00:00.000Z",
+     "fund_id": null,
+     "label": null,
+     "allocations": [
+      {
+       "purchase_id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+       "sats": 1021716,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+       "sats": 396464,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+       "sats": 1911288,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      },
+      {
+       "purchase_id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+       "sats": 659180,
+       "fees_sats": 0,
+       "acquired_at": null,
+       "basis_usd_total": null,
+       "is_fallback": false
+      }
+     ],
+     "group_snapshot": {
+      "id": "88ba509b-9f3a-40d1-8d1f-0b16e2276f61",
+      "name": "Assigned",
+      "purchase_ids": [
+       "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+       "7344ec65-8224-40d5-8aef-437348b7dd8c",
+       "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+       "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e"
+      ],
+      "allocations": [
+       {
+        "purchase_id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+        "sats": 1021716,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+        "sats": 396464,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+        "sats": 1911288,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       },
+       {
+        "purchase_id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+        "sats": 659180,
+        "fees_sats": 0,
+        "acquired_at": null,
+        "basis_usd_total": null,
+        "is_fallback": false
+       }
+      ],
+      "created_at": "2026-12-22T18:01:17.091Z"
+     }
+    }
+   ],
+   "destination": {
+    "utxo_id": "380d3f252a7ffcf78ce96eb2f7750af10067e47dc1ef22e984b1f23f17c6e044#0",
+    "txid": "380d3f252a7ffcf78ce96eb2f7750af10067e47dc1ef22e984b1f23f17c6e044",
+    "vout": 0,
+    "address": "made-up-address-5467",
+    "wallet_id": "608a454c-8709-41a1-979b-4bb4e817bc38",
+    "wallet_name": "Old phone",
+    "fund_id": null,
+    "amount_sats": 4824430,
+    "group_id": "group-bea9652817abb3e4",
+    "label": "Made-up move",
+    "allocations": [
+     {
+      "purchase_id": "40c2f024-9a51-4c87-8c7b-409d0e163099",
+      "sats": 5250,
+      "fees_sats": 2,
+      "acquired_at": "2022-01-11T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "cf25114c-fdd7-4f1f-a7d8-aafa41054202",
+      "sats": 832297,
+      "fees_sats": 369,
+      "acquired_at": "2023-05-24T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "c402d0fd-a3e1-4deb-88da-b1f02158c381",
+      "sats": 1021264,
+      "fees_sats": 452,
+      "acquired_at": "2019-04-05T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "7344ec65-8224-40d5-8aef-437348b7dd8c",
+      "sats": 396289,
+      "fees_sats": 175,
+      "acquired_at": "2020-05-09T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "72ffe6fe-85bb-4e8e-a460-92ba50fd9181",
+      "sats": 1910442,
+      "fees_sats": 846,
+      "acquired_at": "2023-05-18T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     },
+     {
+      "purchase_id": "e2b61ec4-6a8f-4f6a-91ee-840b17f1881e",
+      "sats": 658888,
+      "fees_sats": 292,
+      "acquired_at": "2019-03-21T00:00:00.000Z",
+      "basis_usd_total": null,
+      "is_fallback": false
+     }
+    ]
+   },
+   "change": null
+  }
+ ],
+ "transfersUpdatedAt": "2026-01-02T03:04:05.000Z",
+ "taxProfile": {
+  "filing_status": "single",
+  "taxable_ordinary_income_usd": 12345.67,
+  "state": "MD",
+  "tax_rules_year": 2025,
+  "state_cap_gains_rate_pct": null,
+  "state_rate_label": null,
+  "local_cap_gains_rate_pct": 3.2,
+  "local_rate_label": "Made up",
+  "rate_notes": null,
+  "apply_md_cap_gains_surtax": true
+ },
+ "taxProfileUpdatedAt": "2026-01-02T03:04:05.000Z",
+ "savingsGoals": [
+  {
+   "id": "1bd33719-f6c8-4813-be40-e5a6c0fd99ef",
+   "name": "One coin",
+   "scope": "overall",
+   "fund_id": null,
+   "wallet_id": null,
+   "target_unit": "btc",
+   "target_value": 1,
+   "created_at": "2024-09-08T00:00:00.000Z"
+  },
+  {
+   "id": "e5a5ccd0-8c25-49e7-9c95-2617cbaf03ea",
+   "name": "Deposit",
+   "scope": "fund",
+   "fund_id": "405277ae-9cf3-4144-8365-20ff02349fb3",
+   "wallet_id": null,
+   "target_unit": "usd",
+   "target_value": 50000.5,
+   "created_at": "2024-10-06T00:00:00.000Z"
+  }
+ ],
+ "savingsGoalsUpdatedAt": "2026-01-02T03:04:05.000Z"
+}

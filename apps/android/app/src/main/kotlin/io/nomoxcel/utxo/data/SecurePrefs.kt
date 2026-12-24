@@ -3,20 +3,9 @@ package io.nomoxcel.utxo.data
 import android.content.Context
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 
 private const val PREFS_NAME = "nomoxcel_secure"
-private const val KEY_NSEC = "nsec"
-private const val KEY_LOCAL_FUNDS = "local_funds"
-private const val KEY_LOCAL_SPENDS = "local_spends"
-private const val KEY_RELAY_URL = "relay_url"
-/** Newline-separated wss:// URLs; primary is first line. Replaces legacy [KEY_RELAY_URL] when set. */
-private const val KEY_RELAY_URLS = "relay_urls"
-/** When true, trust self-signed / private LAN TLS for wss:// relay URLs (Start9, etc.). */
-private const val KEY_RELAY_INSECURE_TLS = "relay_insecure_tls"
-private const val KEY_SIGNER_PUBKEY = "signer_pubkey"
-private const val KEY_SIGNER_PACKAGE = "signer_package"
+private val OLD_KEYS = listOf("nsec", "local_funds", "local_spends", "relay_url", "relay_urls", "relay_insecure_tls", "signer_pubkey", "signer_package")
 private const val KEY_PIN_LOCK_ENABLED = "pin_lock_enabled"
 private const val KEY_PIN_SALT = "pin_salt"
 private const val KEY_PIN_HASH = "pin_hash"
@@ -30,10 +19,8 @@ private const val KEY_DATA_RETENTION_MINUTES = "data_retention_minutes"
 private const val KEY_BACKGROUNDED_AT_MILLIS = "backgrounded_at_millis"
 
 /**
- * Stores nsec (or Amber signer session) and relay URL. Nsec and signer details
- * are in EncryptedSharedPreferences; relay URL is stored there as well so it's
- * only available after login. Only one auth method is active: either nsec or
- * Amber session. If the encrypted store is corrupted, reads return safe defaults.
+ * The PIN lock and how long the phone's copy is kept, in EncryptedSharedPreferences. If that store is
+ * corrupted, reads return safe defaults.
  */
 class SecurePrefs(context: Context) {
 
@@ -42,10 +29,11 @@ class SecurePrefs(context: Context) {
         const val DATA_RETENTION_NEVER: Int = -1
 
         /** Default retention used on first run and as a safe fallback. */
-        const val DATA_RETENTION_DEFAULT_MINUTES: Int = 60
+        const val DATA_RETENTION_DEFAULT_MINUTES: Int = DATA_RETENTION_NEVER
     }
 
     private val appContext = context.applicationContext
+    private val oldOutbox = java.io.File(appContext.filesDir, "relay_publish_outbox.json")
 
     private val prefs = try {
         val masterKey = MasterKey.Builder(appContext)
@@ -85,266 +73,14 @@ class SecurePrefs(context: Context) {
         } catch (_: Throwable) { }
     }
 
-    fun hasNsec(): Boolean = withPrefs(false) { it.getString(KEY_NSEC, null)?.isNotBlank() == true }
+    // --- What the app left behind from before it had a server ---
 
-    /**
-     * Returns nsec from storage. If stored under Android Keystore wrap, decrypts and returns.
-     * If legacy plain nsec is found, migrates it to Keystore wrap and returns the value.
-     */
-    fun getNsec(): String? = withPrefs(null) {
-        val raw = it.getString(KEY_NSEC, null)?.takeIf { s -> s.isNotBlank() } ?: return@withPrefs null
-        val decoded = try {
-            android.util.Base64.decode(raw, android.util.Base64.NO_WRAP)
-        } catch (_: Throwable) {
-            null
-        }
-        if (decoded != null && decoded.size > 12) {
-            NsecKeystore.decrypt(appContext, decoded)?.also { return@withPrefs it }
-        }
-        if (isLegacyNsecFormat(raw)) {
-            setNsec(raw)
-            return@withPrefs raw
-        }
-        return@withPrefs null
-    }
+    /** The relay app's secret key, relay list and unsent changes. This app reads none of them. */
+    fun hasOldFiles(): Boolean = withPrefs(false) { p -> OLD_KEYS.any(p::contains) } || oldOutbox.exists()
 
-    fun setNsec(nsec: String) {
-        val trimmed = nsec.trim().take(512)
-        if (trimmed.isEmpty()) return
-        try {
-            val encrypted = NsecKeystore.encrypt(appContext, trimmed)
-            val toStore = if (encrypted != null) {
-                android.util.Base64.encodeToString(encrypted, android.util.Base64.NO_WRAP)
-            } else {
-                trimmed
-            }
-            prefs?.edit()?.also { edit ->
-                edit.putString(KEY_NSEC, toStore)
-                edit.remove(KEY_SIGNER_PUBKEY)
-                edit.remove(KEY_SIGNER_PACKAGE)
-                edit.apply()
-            }
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    fun clearNsec() {
-        try {
-            prefs?.edit()?.remove(KEY_NSEC)?.apply()
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    private fun isLegacyNsecFormat(s: String): Boolean {
-        return s.startsWith("nsec1", ignoreCase = true) ||
-            (s.length == 64 && s.all { c -> c in '0'..'9' || c in 'a'..'f' || c in 'A'..'F' })
-    }
-
-    fun hasAmberSession(): Boolean = withPrefs(false) {
-        it.getString(KEY_SIGNER_PUBKEY, null)?.isNotBlank() == true &&
-            it.getString(KEY_SIGNER_PACKAGE, null)?.isNotBlank() == true
-    }
-
-    fun getAmberPubkey(): String? = withPrefs(null) {
-        it.getString(KEY_SIGNER_PUBKEY, null)?.takeIf { s -> s.isNotBlank() }
-    }
-
-    fun getSignerPackage(): String? = withPrefs(null) {
-        it.getString(KEY_SIGNER_PACKAGE, null)?.takeIf { s -> s.isNotBlank() }
-    }
-
-    fun setAmberSession(pubkey: String, signerPackage: String) {
-        val p = pubkey.trim().take(128)
-        val pkg = signerPackage.trim().take(256)
-        if (p.isEmpty() || pkg.isEmpty()) return
-        try {
-            prefs?.edit()?.also { edit ->
-                edit.remove(KEY_NSEC)
-                edit.putString(KEY_SIGNER_PUBKEY, p)
-                edit.putString(KEY_SIGNER_PACKAGE, pkg)
-                edit.apply()
-            }
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    fun clearAmberSession() {
-        try {
-            prefs?.edit()?.also { edit ->
-                edit.remove(KEY_SIGNER_PUBKEY)
-                edit.remove(KEY_SIGNER_PACKAGE)
-                edit.apply()
-            }
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    fun hasRelayUrl(): Boolean = getRelayUrls().isNotEmpty()
-
-    /** Primary relay (first in [getRelayUrls]); used for reads and display. */
-    fun getRelayUrl(): String? = getRelayUrls().firstOrNull()
-
-    /** All relays (primary first). Migrates legacy single [KEY_RELAY_URL] when [KEY_RELAY_URLS] is unset. */
-    fun getRelayUrls(): List<String> = withPrefs(emptyList()) { p ->
-        val multi = p.getString(KEY_RELAY_URLS, null)?.trim()
-        if (!multi.isNullOrEmpty()) {
-            return@withPrefs RelayUrlValidator.relayUrlsFromMultiline(multi)
-        }
-        val legacy = p.getString(KEY_RELAY_URL, null)?.trim()?.take(512)
-        if (!legacy.isNullOrEmpty() && RelayUrlValidator.isSafeRelayUrl(legacy)) {
-            return@withPrefs listOf(legacy)
-        }
-        emptyList()
-    }
-
-    /**
-     * Saves one or more wss:// relay URLs (primary = first). Drops invalid lines; caller should validate in UI first.
-     */
-    fun setRelayUrls(urls: List<String>) {
-        val normalized = RelayUrlValidator.relayUrlsFromMultiline(urls.joinToString("\n"))
-        if (normalized.isEmpty()) return
-        try {
-            prefs?.edit()?.apply {
-                putString(KEY_RELAY_URLS, normalized.joinToString("\n"))
-                remove(KEY_RELAY_URL)
-                apply()
-            }
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    fun setRelayUrl(url: String) {
-        setRelayUrls(listOf(url))
-    }
-
-    fun clearRelayUrl() {
-        try {
-            prefs?.edit()?.apply {
-                remove(KEY_RELAY_URL)
-                remove(KEY_RELAY_URLS)
-                apply()
-            }
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    /**
-     * Trust self-signed / private LAN certificates for configured wss:// relays.
-     * Only enable for relays you control (e.g. Start9 on your LAN). Default false.
-     */
-    fun getRelayInsecureTls(): Boolean = withPrefs(false) { p ->
-        p.getBoolean(KEY_RELAY_INSECURE_TLS, false)
-    }
-
-    fun setRelayInsecureTls(enabled: Boolean) {
-        try {
-            prefs?.edit()?.putBoolean(KEY_RELAY_INSECURE_TLS, enabled)?.apply()
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    /** Clear only auth credentials. Relay URL, PIN lock, and local funds/spends are preserved. */
-    fun logout() {
-        try {
-            prefs?.edit()?.also { edit ->
-                edit.remove(KEY_NSEC)
-                edit.remove(KEY_SIGNER_PUBKEY)
-                edit.remove(KEY_SIGNER_PACKAGE)
-                edit.apply()
-            }
-        } catch (_: Throwable) {
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    // --- Local funds (merged with relay when relay write not yet available) ---
-
-    private val json = Json { ignoreUnknownKeys = true }
-
-    // Decoded results are cached in memory because [io.nomoxcel.utxo.ui.MainAppScaffold]'s
-    // refreshData() calls these on every relay refresh, which previously triggered an
-    // EncryptedSharedPreferences read + JSON decode for each call. Writes invalidate via
-    // [setLocalFundsCache] / [setLocalSpendsCache].
-    @Volatile private var localFundsCache: List<Fund>? = null
-    @Volatile private var localSpendsCache: List<Spend>? = null
-
-    fun getLocalFunds(): List<Fund> {
-        localFundsCache?.let { return it }
-        val loaded = withPrefs(emptyList<Fund>()) {
-            val str = it.getString(KEY_LOCAL_FUNDS, null) ?: return@withPrefs emptyList()
-            runCatching { json.decodeFromString<List<Fund>>(str) }.getOrElse { emptyList() }
-        }
-        localFundsCache = loaded
-        return loaded
-    }
-
-    fun addLocalFund(fund: Fund) {
-        val current = getLocalFunds()
-        if (current.any { it.id == fund.id }) return
-        val updated = current + fund
-        try {
-            prefs?.edit()?.putString(KEY_LOCAL_FUNDS, json.encodeToString(updated))?.apply()
-            localFundsCache = updated
-        } catch (_: Throwable) {
-            localFundsCache = null
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    fun getLocalSpends(): List<Spend> {
-        localSpendsCache?.let { return it }
-        val loaded = withPrefs(emptyList<Spend>()) {
-            val str = it.getString(KEY_LOCAL_SPENDS, null) ?: return@withPrefs emptyList()
-            runCatching { json.decodeFromString<List<Spend>>(str) }.getOrElse { emptyList() }
-        }
-        localSpendsCache = loaded
-        return loaded
-    }
-
-    fun addLocalSpend(spend: Spend) {
-        val current = getLocalSpends()
-        if (current.any { it.id == spend.id }) return
-        val updated = current + spend
-        try {
-            prefs?.edit()?.putString(KEY_LOCAL_SPENDS, json.encodeToString(updated))?.apply()
-            localSpendsCache = updated
-        } catch (_: Throwable) {
-            localSpendsCache = null
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    fun updateLocalSpend(spend: Spend) {
-        val current = getLocalSpends()
-        if (current.none { it.id == spend.id }) return
-        val updated = current.map { if (it.id == spend.id) spend else it }
-        try {
-            prefs?.edit()?.putString(KEY_LOCAL_SPENDS, json.encodeToString(updated))?.apply()
-            localSpendsCache = updated
-        } catch (_: Throwable) {
-            localSpendsCache = null
-            deletePrefsFileOnFailure()
-        }
-    }
-
-    fun removeLocalSpend(spendId: String) {
-        val current = getLocalSpends()
-        val updated = current.filter { it.id != spendId }
-        if (updated.size == current.size) return
-        try {
-            prefs?.edit()?.putString(KEY_LOCAL_SPENDS, json.encodeToString(updated))?.apply()
-            localSpendsCache = updated
-        } catch (_: Throwable) {
-            localSpendsCache = null
-            deletePrefsFileOnFailure()
-        }
+    fun removeOldFiles() {
+        prefs?.edit()?.also { edit -> OLD_KEYS.forEach(edit::remove) }?.commit()
+        oldOutbox.delete()
     }
 
     // --- App PIN lock (separate from device PIN) ---
@@ -422,12 +158,9 @@ class SecurePrefs(context: Context) {
 
     // --- Auto-clear cached data ----------------------------------------------------------------
     //
-    // We never persist the user's purchase / UTXO / spend list to disk. The "auto-clear" feature
-    // is therefore enforced by tracking when the user last backgrounded the main UI; on the next
-    // resume, if more than [getDataRetentionMinutes] have elapsed, the in-memory state is wiped
-    // and a fresh relay fetch is triggered. Both values live in [EncryptedSharedPreferences] so
-    // they survive process death — without that, an OS-killed process would silently bypass the
-    // user's configured window.
+    // The phone keeps a sealed copy of the records, so that they can be read away from the server. A
+    // person who would rather not have it there can have it removed after some time away from the app:
+    // the time of leaving is kept here, because it has to outlive the process.
 
     /** User-chosen minutes; [DATA_RETENTION_NEVER] disables auto-clear. */
     fun getDataRetentionMinutes(): Int = withPrefs(DATA_RETENTION_DEFAULT_MINUTES) {

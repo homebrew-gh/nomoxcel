@@ -22,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.nomoxcel.utxo.data.Spend
+import io.nomoxcel.utxo.data.server.decimal
+import io.nomoxcel.utxo.ui.parseDateToInstant
 
 /** Edit sale metadata only; UTXO disposals and totals are unchanged. */
 @Composable
@@ -34,15 +36,11 @@ fun EditSpendSheet(
     key(spend.id) {
         var sellPriceUsd by remember {
             mutableStateOf(
-                if (spend.sellPriceUsd == spend.sellPriceUsd.toLong().toDouble()) {
-                    spend.sellPriceUsd.toLong().toString()
-                } else {
-                    spend.sellPriceUsd.toString()
-                },
+                decimal(spend.sellPriceUsd),
             )
         }
         var saleFeesUsd by remember {
-            mutableStateOf(spend.saleFeesUsd?.toString() ?: "")
+            mutableStateOf(spend.saleFeesUsd?.let(::decimal) ?: "")
         }
         var exchangeVendor by remember { mutableStateOf(spend.exchangeVendor) }
         var referenceNumber by remember { mutableStateOf(spend.referenceNumber ?: "") }
@@ -142,6 +140,8 @@ fun EditSpendSheet(
                     when {
                         price == null || price < 0 -> error = "Enter a valid sell price (USD per BTC)"
                         exchangeTrim.isBlank() -> error = "Enter exchange or vendor"
+                        spendDate.isNotBlank() && parseDateToInstant(spendDate) == null -> error = "Use YYYY-MM-DD for the date"
+                        saleFeesUsd.isNotBlank() && (saleFeesUsd.trim().toDoubleOrNull() ?: -1.0) < 0 -> error = "Enter valid selling fees"
                         else -> {
                             val feesUsd = saleFeesUsd.trim().toDoubleOrNull()?.takeIf { it >= 0 }
                             onSubmit(
@@ -149,7 +149,7 @@ fun EditSpendSheet(
                                     sellPriceUsd = price,
                                     exchangeVendor = exchangeTrim,
                                     referenceNumber = referenceNumber.trim().takeIf { it.isNotBlank() },
-                                    spendDate = spendDate.trim().takeIf { it.isNotBlank() }?.let { "${it}T00:00:00Z" },
+                                    spendDate = spendDate.trim().takeIf { it.isNotBlank() },
                                     saleFeesUsd = feesUsd,
                                     memo = memo.trim().takeIf { it.isNotBlank() },
                                 )

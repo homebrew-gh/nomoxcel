@@ -1,6 +1,8 @@
 # Start9 (StartOS 0.4+) package
 
-Bundles [`apps/web/`](../../apps/web/) into a `.s9pk` for **StartOS 0.4.x**.
+Packs NoMoXcel's own server ([`server/`](../../server/)) and its web app ([`apps/web/web/`](../../apps/web/web/))
+into a `.s9pk` for **StartOS 0.4.x**. Up to 0.2.4 the package held the relay
+app, whose code is no longer here.
 
 StartOS **0.4.0 deprecated** the old YAML manifest + `start-sdk` 0.3.x format
 (`manifest.yaml.deprecated`). This directory now uses the TypeScript SDK
@@ -18,7 +20,7 @@ StartOS **0.4.0 deprecated** the old YAML manifest + `start-sdk` 0.3.x format
 
 2. **Node.js 20+** and npm
 
-3. **Docker** with **BuildKit/buildx** (for `make x86`), or use the import fallback below:
+3. **Docker**. Only `make x86` and `make arm` also need **buildx**:
 
    ```bash
    sudo apt install docker-buildx-plugin
@@ -34,17 +36,20 @@ StartOS **0.4.0 deprecated** the old YAML manifest + `start-sdk` 0.3.x format
 ## Build
 
 ```bash
-sudo apt install mmdebstrap debian-archive-keyring squashfs-tools squashfs-tools-ng
 npm ci
-make x86-import              # build image + pack → nomoxcel-utxo_x86_64.s9pk
-# or, if the Docker image already exists:
-make x86-pack
-make verify                  # inspects existing .s9pk (does not rebuild)
+make x86-import     # build the image and pack nomoxcel-utxo_x86_64.s9pk. No sudo, no buildx
+make test-image     # run that image on made-up data (see below)
+make verify         # inspects the .s9pk (does not rebuild)
+npm test            # the package's own tests
 ```
 
-If `make x86` fails with `unknown shorthand flag: 'f' in -f`, install
-`docker-buildx-plugin` (see Prereqs) or stick with `make x86-import` /
-`make x86-pack`, which use a pre-built local image instead of `docker buildx`.
+`make x86-pack` packs an image that already exists. `make x86` builds through `docker buildx` instead,
+from `image/Dockerfile`.
+
+`scripts/test-image.sh` runs the image the way StartOS does: over the files of a real 0.2.4, with a change
+saved at five kinds of address, the import, the price, a backup and a restore, then back to 0.2.4 and
+forward again. The way back needs the old image, `start9/nomoxcel-utxo/main:0.2.4`, and is skipped
+without it.
 
 Install **start-cli 0.4+** (not the old `start-sdk` 0.3.x from `~/.cargo/bin`):
 
@@ -55,8 +60,6 @@ chmod +x ~/.local/bin/start-cli
 export PATH="$HOME/.local/bin:$PATH"
 start-cli init-key
 ```
-
-If `docker build` works on your machine, you can use `make x86` instead of `make x86-import`.
 
 For **aarch64** Start9 hardware: `make arm` → `nomoxcel-utxo_aarch64.s9pk`
 
@@ -76,26 +79,16 @@ host: http://your-start9.local
 make x86 install
 ```
 
-## Docker build fails on your PC?
-
-Use the import + pack path (same rootfs workaround as before):
-
-```bash
-sudo apt install mmdebstrap debian-archive-keyring squashfs-tools squashfs-tools-ng
-make x86-import
-```
-
-See `scripts/` and `manifest.yaml.deprecated` for the legacy 0.3 YAML workflow.
-
 ## Layout
 
 | Path | Purpose |
 |------|---------|
-| `startos/` | TypeScript package (manifest, main, interfaces, backups) |
+| `startos/` | TypeScript package (manifest, main, actions, interfaces, backups) |
+| `image/` | The image: `Dockerfile` (buildx), `Dockerfile.runtime` (`make x86-import`), and the wrapper around the server |
 | `instructions.md` | Shown at install time in StartOS |
 | `icon.svg` | Service icon |
 | `assets/` | Required supplementary files |
 | `s9pk.mk` | Shared Start9 build logic (from hello-world template) |
 
-The web app image is built from [`apps/web/Dockerfile`](../../apps/web/Dockerfile)
-via `dockerBuild` in `startos/manifest/index.ts`.
+The data volume holds the server's folder (`/data/server`) and `startos.json` (the chosen link address).
+Files beside them from 0.2 are left alone until **Remove Old Key**.

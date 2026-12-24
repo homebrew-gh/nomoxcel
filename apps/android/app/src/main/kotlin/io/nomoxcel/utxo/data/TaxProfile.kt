@@ -57,23 +57,6 @@ fun normalizeTaxProfile(
     )
 }
 
-fun taxProfileFromPayload(payload: TaxProfilePayload): TaxProfile? {
-    if (payload.filingStatus !in TaxFilingStatus.entries.toTypedArray()) return null
-    if (payload.state.trim().length != 2) return null
-    return TaxProfile(
-        filingStatus = payload.filingStatus,
-        taxableOrdinaryIncomeUsd = payload.taxableOrdinaryIncomeUsd,
-        state = payload.state.trim().uppercase(),
-        taxRulesYear = payload.taxRulesYear,
-        stateCapGainsRatePct = payload.stateCapGainsRatePct,
-        stateRateLabel = payload.stateRateLabel,
-        localCapGainsRatePct = payload.localCapGainsRatePct,
-        localRateLabel = payload.localRateLabel,
-        rateNotes = payload.rateNotes,
-        applyMdCapGainsSurtax = payload.applyMdCapGainsSurtax ?: (payload.state.trim().uppercase() == "MD"),
-    )
-}
-
 fun filingStatusLabel(status: TaxFilingStatus): String = when (status) {
     TaxFilingStatus.Single -> "Single"
     TaxFilingStatus.MarriedJoint -> "Married filing jointly"

@@ -1,6 +1,5 @@
 package io.nomoxcel.utxo.data
 
-import io.nomoxcel.utxo.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -8,278 +7,60 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
-/**
- * Aggregates Bitcoin price (CoinGecko), market cap, BTC/gold ratio, and network stats
- * (Mempool.space: block height, mempool count, fees, difficulty, hashrate).
- */
+/** The state of the Bitcoin network, the same for everybody. */
 data class BitcoinNetworkStats(
-    val btcPriceUsd: Double?,
-    val satsPerUsd: Double?,
-    val marketCapUsdTrillions: Double?,
-    val btcAllTimeHighUsd: Double?,
-    val btcAllTimeHighDate: String?,
-    val btcPerGoldOz: Double?,
-    val blockHeight: Long?,
-    val mempoolTxCount: Int?,
-    val feeHighPrioritySatsPerVb: Int?,
-    val feeLowPrioritySatsPerVb: Int?,
-    val difficultyRetargetProgressPercent: Double?,
-    val nextRetargetHeight: Long?,
-    val hashrateEhS: Double?,
+    val blockHeight: Long? = null,
+    val mempoolTxCount: Int? = null,
+    val feeHighPrioritySatsPerVb: Int? = null,
+    val feeLowPrioritySatsPerVb: Int? = null,
+    val difficultyRetargetProgressPercent: Double? = null,
+    val nextRetargetHeight: Long? = null,
+    val hashrateEhS: Double? = null,
 ) {
-    fun hasDisplayableData(): Boolean =
-        btcPriceUsd != null ||
-            satsPerUsd != null ||
-            marketCapUsdTrillions != null ||
-            btcAllTimeHighUsd != null ||
-            btcPerGoldOz != null ||
-            blockHeight != null ||
-            mempoolTxCount != null ||
-            feeHighPrioritySatsPerVb != null ||
-            feeLowPrioritySatsPerVb != null ||
-            difficultyRetargetProgressPercent != null ||
-            hashrateEhS != null
-
-    fun hasOnChainData(): Boolean =
-        blockHeight != null ||
-            mempoolTxCount != null ||
-            feeHighPrioritySatsPerVb != null ||
-            feeLowPrioritySatsPerVb != null ||
-            difficultyRetargetProgressPercent != null ||
-            hashrateEhS != null
+    fun hasData(): Boolean = this != BitcoinNetworkStats()
 }
 
+/** Every bitcoin mined up to and including the block at [height]. */
+fun coinsMinedBy(height: Long): Double {
+    var left = height + 1
+    var reward = 5_000_000_000L
+    var sats = 0L
+    while (left > 0 && reward > 0) {
+        val blocks = minOf(left, 210_000L)
+        sats += blocks * reward
+        left -= blocks
+        reward /= 2
+    }
+    return sats / 100_000_000.0
+}
+
+/**
+ * Block height, fees and mining figures from mempool.space. Nothing about the person or their coins is in
+ * these requests, and no price is asked for here: prices come from the person's own server.
+ */
 class BitcoinNetworkService {
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .build()
 
-    private var cachedCoinGecko: JSONObject? = null
-    private var cachedCoinGeckoAtMs: Long = 0L
-
     suspend fun fetchNetworkStats(): BitcoinNetworkStats = withContext(Dispatchers.IO) {
-        val priceData = fetchCoinGeckoBitcoin()
-        var btcUsd = priceData?.optJSONObject("market_data")?.optJSONObject("current_price")?.optDouble("usd")
-        val marketCapUsd = priceData?.optJSONObject("market_data")?.optJSONObject("market_cap")?.optDouble("usd")
-        val athUsd = priceData?.optJSONObject("market_data")?.optJSONObject("ath")?.optDouble("usd")
-        val athDate = priceData?.optJSONObject("market_data")?.optJSONObject("ath_date")?.optString("usd")
-        val btcPerGold = priceData?.optJSONObject("market_data")?.optJSONObject("current_price")?.optDouble("xau")
-
-        if (btcUsd == null || btcUsd <= 0) {
-            btcUsd = fetchSpotPriceFallback()
-        }
-
-        val mempoolData = fetchMempoolStats()
-
-        val satsPerUsd = if (btcUsd != null && btcUsd > 0) 100_000_000.0 / btcUsd else null
-        val mcapTrillions = if (marketCapUsd != null && marketCapUsd > 0) marketCapUsd / 1e12 else null
-
+        val fees = json("/v1/fees/recommended")
+        val difficulty = json("/v1/difficulty-adjustment")
         BitcoinNetworkStats(
-            btcPriceUsd = btcUsd?.takeIf { it > 0 },
-            satsPerUsd = satsPerUsd,
-            marketCapUsdTrillions = mcapTrillions,
-            btcAllTimeHighUsd = athUsd?.takeIf { it > 0 },
-            btcAllTimeHighDate = athDate?.takeIf { it.isNotBlank() },
-            btcPerGoldOz = btcPerGold?.takeIf { it > 0 },
-            blockHeight = mempoolData.blockHeight,
-            mempoolTxCount = mempoolData.mempoolCount,
-            feeHighPrioritySatsPerVb = mempoolData.fastestFee,
-            feeLowPrioritySatsPerVb = mempoolData.hourFee,
-            difficultyRetargetProgressPercent = mempoolData.progressPercent,
-            nextRetargetHeight = mempoolData.nextRetargetHeight,
-            hashrateEhS = mempoolData.hashrateEhS,
+            blockHeight = text("/blocks/tip/height")?.trim()?.toLongOrNull(),
+            mempoolTxCount = json("/mempool")?.optInt("count", -1)?.takeIf { it >= 0 },
+            feeHighPrioritySatsPerVb = fees?.optInt("fastestFee", -1)?.takeIf { it >= 0 },
+            feeLowPrioritySatsPerVb = fees?.optInt("hourFee", -1)?.takeIf { it >= 0 },
+            difficultyRetargetProgressPercent = difficulty?.optDouble("progressPercent")?.takeIf { !it.isNaN() },
+            nextRetargetHeight = difficulty?.optLong("nextRetargetHeight")?.takeIf { it > 0 },
+            hashrateEhS = json("/v1/mining/hashrate/3d")?.optDouble("currentHashrate")?.takeIf { it > 0 }?.let { it / 1e18 },
         )
     }
 
-    private fun fetchSpotPriceFallback(): Double? =
-        fetchCoinGeckoSimplePrice() ?: fetchBinanceSpotPrice()
+    private fun json(path: String): JSONObject? = text(path)?.let { runCatching { JSONObject(it) }.getOrNull() }
 
-    private fun fetchCoinGeckoSimplePrice(): Double? {
-        return try {
-            val request = Request.Builder()
-                .url("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
-                .header("User-Agent", coingeckoUserAgent())
-                .header("Accept", "application/json")
-                .get()
-                .build()
-            client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                val body = response.body?.string() ?: return null
-                JSONObject(body).optJSONObject("bitcoin")?.optDouble("usd")?.takeIf { it > 0 }
-            }
-        } catch (_: Exception) {
-            null
-        }
-    }
-
-    private fun fetchBinanceSpotPrice(): Double? {
-        return try {
-            val request = Request.Builder()
-                .url("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT")
-                .header("User-Agent", coingeckoUserAgent())
-                .header("Accept", "application/json")
-                .get()
-                .build()
-            client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                val body = response.body?.string() ?: return null
-                JSONObject(body).optString("price").toDoubleOrNull()?.takeIf { it > 0 }
-            }
-        } catch (_: Exception) {
-            null
-        }
-    }
-    private fun fetchCoinGeckoBitcoin(): JSONObject? {
-        val now = System.currentTimeMillis()
-        if (cachedCoinGecko != null && now - cachedCoinGeckoAtMs < COINGECKO_CACHE_MS) {
-            return cachedCoinGecko
-        }
-        return try {
-            val request = Request.Builder()
-                .url(
-                    "https://api.coingecko.com/api/v3/coins/bitcoin" +
-                        "?localization=false&tickers=false&market_data=true" +
-                        "&community_data=false&developer_data=false",
-                )
-                .header("User-Agent", coingeckoUserAgent())
-                .header("Accept", "application/json")
-                .get()
-                .build()
-            client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                val body = response.body?.string() ?: return null
-                JSONObject(body).also {
-                    cachedCoinGecko = it
-                    cachedCoinGeckoAtMs = now
-                }
-            }
-        } catch (_: Exception) {
-            cachedCoinGecko
-        }
-    }
-
-    private data class MempoolData(
-        val blockHeight: Long?,
-        val mempoolCount: Int?,
-        val fastestFee: Int?,
-        val hourFee: Int?,
-        val progressPercent: Double?,
-        val nextRetargetHeight: Long?,
-        val hashrateEhS: Double?,
-    )
-
-    private fun fetchMempoolStats(): MempoolData {
-        val fromMempool = fetchMempoolSpaceStats()
-        if (fromMempool.hasOnChainData()) return fromMempool
-        val fromBlockstream = fetchBlockstreamStats()
-        return mergeMempoolData(fromMempool, fromBlockstream)
-    }
-
-    private fun fetchMempoolSpaceStats(): MempoolData {
-        val base = "https://mempool.space/api"
-        val height = getPlainTextLong("$base/blocks/tip/height")
-        val mempool = getJsonObject("$base/mempool")?.optInt("count")?.takeIf { it >= 0 }
-        val fees = getJsonObject("$base/v1/fees/recommended")
-        val fastestFee = fees?.optInt("fastestFee")?.takeIf { it >= 0 }
-        val hourFee = fees?.optInt("hourFee")?.takeIf { it >= 0 }
-        val difficulty = getJsonObject("$base/v1/difficulty-adjustment")
-        val progressPercent = difficulty?.optDouble("progressPercent")?.takeIf { !it.isNaN() }
-        val nextRetargetHeight = difficulty?.optDouble("nextRetargetHeight")?.toLong()?.takeIf { it > 0 }
-        val hashrateEhS = getJsonObject("$base/v1/mining/hashrate/3d")
-            ?.optDouble("currentHashrate")
-            ?.takeIf { it > 0 }
-            ?.let { it / 1e18 }
-
-        return MempoolData(
-            blockHeight = height,
-            mempoolCount = mempool,
-            fastestFee = fastestFee,
-            hourFee = hourFee,
-            progressPercent = progressPercent,
-            nextRetargetHeight = nextRetargetHeight,
-            hashrateEhS = hashrateEhS,
-        )
-    }
-
-    private fun fetchBlockstreamStats(): MempoolData {
-        val base = "https://blockstream.info/api"
-        val height = getPlainTextLong("$base/blocks/tip/height")
-        val mempool = getJsonObject("$base/mempool")?.optInt("count")?.takeIf { it >= 0 }
-        val feeEstimates = getJsonObject("$base/fee-estimates")
-        val fastestFee = feeEstimates?.keys()?.asSequence()?.mapNotNull { it.toIntOrNull() }?.minOrNull()
-        val hourFee = feeEstimates?.optDouble("6")?.let { kotlin.math.ceil(it).toInt() }?.takeIf { it >= 0 }
-
-        return MempoolData(
-            blockHeight = height,
-            mempoolCount = mempool,
-            fastestFee = fastestFee,
-            hourFee = hourFee,
-            progressPercent = null,
-            nextRetargetHeight = null,
-            hashrateEhS = null,
-        )
-    }
-
-    private fun MempoolData.hasOnChainData(): Boolean =
-        blockHeight != null ||
-            mempoolCount != null ||
-            fastestFee != null ||
-            hourFee != null ||
-            progressPercent != null ||
-            hashrateEhS != null
-
-    private fun mergeMempoolData(primary: MempoolData, fallback: MempoolData): MempoolData =
-        MempoolData(
-            blockHeight = primary.blockHeight ?: fallback.blockHeight,
-            mempoolCount = primary.mempoolCount ?: fallback.mempoolCount,
-            fastestFee = primary.fastestFee ?: fallback.fastestFee,
-            hourFee = primary.hourFee ?: fallback.hourFee,
-            progressPercent = primary.progressPercent ?: fallback.progressPercent,
-            nextRetargetHeight = primary.nextRetargetHeight ?: fallback.nextRetargetHeight,
-            hashrateEhS = primary.hashrateEhS ?: fallback.hashrateEhS,
-        )
-
-    private fun getPlainTextLong(url: String): Long? {
-        return try {
-            val request = Request.Builder()
-                .url(url)
-                .header("User-Agent", coingeckoUserAgent())
-                .header("Accept", "text/plain, application/json")
-                .get()
-                .build()
-            client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                response.body?.string()?.trim()?.toLongOrNull()
-            }
-        } catch (_: Exception) {
-            null
-        }
-    }
-
-    private fun getJsonObject(url: String): JSONObject? {
-        return try {
-            val request = Request.Builder()
-                .url(url)
-                .header("User-Agent", coingeckoUserAgent())
-                .header("Accept", "application/json")
-                .get()
-                .build()
-            client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                val body = response.body?.string() ?: return null
-                if (body.isBlank()) return null
-                JSONObject(body)
-            }
-        } catch (_: Exception) {
-            null
-        }
-    }
-
-    private fun coingeckoUserAgent(): String =
-        "NomoxcelUtxo/${BuildConfig.VERSION_NAME} (Android; contact: app user)"
-
-    private companion object {
-        const val COINGECKO_CACHE_MS = 5 * 60 * 1000L
-    }
+    private fun text(path: String): String? = runCatching {
+        client.newCall(Request.Builder().url("https://mempool.space/api$path").build()).execute().use { r -> if (r.isSuccessful) r.body?.string() else null }
+    }.getOrNull()
 }

@@ -2,64 +2,42 @@ package io.nomoxcel.utxo
 
 import android.app.Application
 import io.nomoxcel.utxo.data.SecurePrefs
-import io.nomoxcel.utxo.data.sync.RelayOutboxFileStore
-import io.nomoxcel.utxo.data.sync.RelayPublishOutbox
+import io.nomoxcel.utxo.data.server.Changes
+import io.nomoxcel.utxo.data.server.DeviceKey
+import io.nomoxcel.utxo.data.server.EncryptedAccountShelf
+import io.nomoxcel.utxo.data.server.Prices
+import io.nomoxcel.utxo.data.server.RecordStore
+import io.nomoxcel.utxo.data.server.SealedFileShelf
+import io.nomoxcel.utxo.data.server.ServerSession
+import io.nomoxcel.utxo.data.server.Syncer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import java.io.File
-import java.util.concurrent.CountDownLatch
+import java.util.concurrent.FutureTask
+
+/** What the app keeps and talks to, one of each for as long as it runs. */
+class Parts(app: Application, val scope: CoroutineScope) {
+    val prefs = SecurePrefs(app)
+    val store = RecordStore(SealedFileShelf(File(app.filesDir, "records.sealed"), DeviceKey::get))
+    val session = ServerSession(EncryptedAccountShelf(app), store)
+    /** The connection as the signed-in person, or null. */
+    private fun signedIn() = session.http()?.takeIf { session.account.value.signedIn }
+    val changes = Changes(store, ::signedIn)
+    val prices = Prices(File(app.filesDir, "btc_prices.json"), ::signedIn)
+    val syncer = Syncer(session, store, scope)
+}
 
 class NomoxcelApplication : Application() {
+    /** Work that must outlive a screen, such as sending a change. Only the end of the process ends it. */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    lateinit var publishOutbox: RelayPublishOutbox
-        private set
-
-    /**
-     * Process-lifetime [CoroutineScope] used for background work that must outlive the current
-     * Composition / Activity (e.g. relay publish jobs after an optimistic UI insert). A
-     * [SupervisorJob] keeps unrelated jobs from cancelling each other if one fails. We do not
-     * cancel this scope at any point — the only thing that ends it is process death, after which
-     * the durable [publishOutbox] queue picks up where we left off on next start.
-     */
-    val applicationScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-
-    @Volatile private var _securePrefs: SecurePrefs? = null
-    private val securePrefsLatch = CountDownLatch(1)
-
-    /**
-     * Pre-warmed [SecurePrefs] backed by [androidx.security.crypto.EncryptedSharedPreferences].
-     *
-     * The encrypted store does real cryptographic work in its constructor (Keystore-backed master
-     * key derivation, AES-GCM/SIV setup) that can take 100–300 ms on cold start. Building it on a
-     * background thread overlapped with Activity launch eliminates that block from the UI thread.
-     * Activities that read this property after Application.onCreate will normally find it ready;
-     * if not, they wait briefly on [securePrefsLatch].
-     */
-    val securePrefs: SecurePrefs
-        get() {
-            _securePrefs?.let { return it }
-            securePrefsLatch.await()
-            return _securePrefs!!
-        }
+    /** Opening the phone's keystore takes a while, so it starts before the first screen does. */
+    private val making = FutureTask { Parts(this, scope).also { it.syncer.start() } }
+    val parts: Parts get() = making.get()
 
     override fun onCreate() {
         super.onCreate()
-        publishOutbox = RelayPublishOutbox(RelayOutboxFileStore(this), this)
-        Thread(
-            {
-                try {
-                    _securePrefs = SecurePrefs(this)
-                } finally {
-                    securePrefsLatch.countDown()
-                }
-            },
-            "SecurePrefs-init",
-        ).start()
-    }
-
-    /** Remove queued signed events (e.g. on logout). */
-    fun clearPublishOutboxFile() {
-        runCatching { File(filesDir, "relay_publish_outbox.json").delete() }
+        Thread(making, "open-parts").start()
     }
 }

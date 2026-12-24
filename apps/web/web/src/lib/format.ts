@@ -8,7 +8,7 @@ const usdFormat = new Intl.NumberFormat("en-US", {
 
 export function formatUsd(usd: number | null | undefined): string {
   if (usd === null || usd === undefined || Number.isNaN(usd)) return "—";
-  return `$${usdFormat.format(usd)}`;
+  return `${usd < 0 ? "-" : ""}$${usdFormat.format(Math.abs(usd))}`;
 }
 
 export function formatUsdPerBtc(usd: number | null | undefined): string {

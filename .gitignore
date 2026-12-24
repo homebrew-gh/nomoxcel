@@ -4,9 +4,12 @@
 !.env.example
 
 # Rust
-apps/linux/target/
-apps/linux/scripts/node_modules/
-apps/web/server/target/
+server/target/
+
+# Folders of apps that were removed. What is left in them on a computer that ran them can hold
+# keys, so nothing from here is ever committed.
+apps/linux/
+apps/web/server/
 
 # Web (frontend)
 apps/web/web/node_modules/
@@ -20,13 +23,11 @@ packages/start9/nomoxcel-utxo_*.s9pk
 packages/start9/javascript/
 packages/start9/node_modules/
 apps/web/.pack/
+packages/start9/.pack/
 
 # Android
 apps/android/.gradle/
 apps/android/build/
-apps/android/build.log
-apps/android/.build-home/
-apps/android/.kotlin/
 apps/android/app/build/
 *.apk
 *.aab
@@ -41,3 +42,6 @@ apps/android/app/debug.keystore
 .idea/
 *.swp
 .DS_Store
+apps/android/build.log
+apps/android/.build-home/
+apps/android/.kotlin/

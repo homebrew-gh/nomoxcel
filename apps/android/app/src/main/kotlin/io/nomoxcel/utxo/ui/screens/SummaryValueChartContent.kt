@@ -145,7 +145,7 @@ fun SummaryValueChartContent(
         history = null
         val h = withContext(Dispatchers.IO) { fetchBtcHistory(chartHistoryStartMillis) }
         if (h.isNullOrEmpty()) {
-            error = if (h == null) "Could not load BTC price history. Try again later." else "No price data returned."
+            error = if (h == null) "No price history on this phone yet. It comes from your server; try again when it can be reached." else "No price data returned."
         } else {
             history = h
         }
@@ -204,10 +204,8 @@ fun SummaryValueChartContent(
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Replay: each UTXO in the current fund/wallet scope adds its sats on that output's " +
-                        "acquisition time (date received, or earliest linked purchase date, or block-height estimate); " +
-                        "spends remove sats when recorded. UTXOs removed after a spend may be missing — line is best-effort. " +
-                        "Year filter on Summary does not change this replay.",
+                    text = "Sats join the line on the day they were bought and leave it on the day they were sold, " +
+                        "for the funds and wallets picked. The year filter on Summary does not change this chart.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

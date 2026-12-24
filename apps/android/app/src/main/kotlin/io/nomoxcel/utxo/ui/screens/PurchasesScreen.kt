@@ -61,7 +61,7 @@ private fun List<Purchase>.sortedByPurchaseDate(order: PurchaseDateSortOrder): L
 
 private fun normalizeDisplayDate(raw: String): String {
     val inst = parseDateToInstant(raw) ?: return raw.take(10)
-    return java.time.LocalDate.ofInstant(inst, java.time.ZoneOffset.UTC).toString()
+    return inst.atOffset(java.time.ZoneOffset.UTC).toLocalDate().toString()
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -71,7 +71,7 @@ fun PurchasesScreen(
     wallets: List<Wallet>,
     utxos: List<Utxo>,
     purchaseGroups: List<PurchaseGroup>,
-    isRelayRefreshing: Boolean,
+    isRefreshing: Boolean,
     onRefresh: () -> Unit,
     onAddPurchaseSubmit: (Purchase) -> Unit,
     onUpdatePurchase: (Purchase) -> Unit,
@@ -235,7 +235,7 @@ fun PurchasesScreen(
                 }
             }
             PullToRefreshBox(
-                isRefreshing = isRelayRefreshing,
+                isRefreshing = isRefreshing,
                 onRefresh = onRefresh,
                 modifier = Modifier
                     .fillMaxWidth()

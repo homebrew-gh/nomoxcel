@@ -1,5 +1,5 @@
 import type { Purchase } from "./appData";
-import { createPurchase, normalizePurchaseDateInput } from "./relayMutations";
+import { createPurchase, normalizePurchaseDateInput } from "./purchaseMath";
 
 const SATS_PER_BTC = 100_000_000;
 
@@ -41,7 +41,7 @@ export function purchaseCsvFormatInstructions(): string[] {
     "Amount: use sats (integer) OR btc (decimal bitcoin, e.g. 0.025). Linux-compatible header btc amount also accepts integer sats.",
     "Optional: reference (or reference_number, ref) for order or transaction IDs.",
     "Dates: YYYY-MM-DD or YYYY/MM/DD. Empty exchange/date rows are skipped.",
-    "Imported lots sync to your relay in one batch. Assign them to UTXOs on the UTXO tab afterward.",
+    "Imported lots go to your server in one batch. Assign them to UTXOs on the UTXO tab afterward.",
   ];
 }
 

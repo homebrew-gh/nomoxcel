@@ -44,15 +44,14 @@ const utxo: Utxo = {
 };
 
 describe("spend lifecycle math", () => {
-  it("blocks pending spends and validates helper payload amounts", () => {
+  it("sells a coin before its transaction id is known, and checks the amounts typed", () => {
     const pending = { ...utxo, id: "pending#op", txid: "pending" };
-    expect(() =>
-      buildRecordSpendResult([pending], [group], purchases, [], {
-        disposals: [{ utxoId: pending.id, satsDisposed: 1 }],
-        sellPriceUsd: 50_000,
-        exchangeVendor: "Vendor",
-      }),
-    ).toThrow(/cannot be spent.*finalized/i);
+    const sold = buildRecordSpendResult([pending], [group], purchases, [], {
+      disposals: [{ utxoId: pending.id, satsDisposed: 1 }],
+      sellPriceUsd: 50_000,
+      exchangeVendor: "Vendor",
+    });
+    expect(sold.nextUtxos.map((u) => u.amount_sats)).toEqual([99]);
     expect(() =>
       buildSpendDisposals([utxo], [utxo.id], { [utxo.id]: "0" }),
     ).toThrow(/between 1 and 100/);

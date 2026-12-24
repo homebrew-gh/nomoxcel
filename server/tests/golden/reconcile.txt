@@ -1,0 +1,84 @@
+Nomoxcel backup reconciliation report
+  Exported at                        2026-12-20T14:30:10Z
+  Relay events in file               18
+
+== 1. Relay events in the file =================================
+  funds                              2 funds
+  purchase_groups                    38 groups
+  purchases.s.0                      15 purchases
+  purchases.s.1                      22 purchases
+  purchases.s.2                      19 purchases
+  purchases.s.3                      13 purchases
+  savings_goals                      2 goals
+  spends.s.0                         4 spends
+  spends.s.1                         2 spends
+  spends.s.2                         2 spends
+  spends.s.3                         1 spends
+  tax_profile                        object
+  transfers                          7 transfers
+  utxos.s.0                          3 utxos
+  utxos.s.1                          9 utxos
+  utxos.s.2                          4 utxos
+  utxos.s.3                          5 utxos
+  wallets                            4 wallets
+
+== 2. Record counts ============================================
+  UTXOs                              21
+    of which not linked to a txid yet 12
+  Purchases                          69
+  Purchase groups                    38
+  Wallets                            4 (1 archived)
+  Funds                              2
+  Spends                             9
+  Transfers                          7
+  Savings goals                      2
+  Tax profile                        present
+  UTXOs with a real txid             9 of 21
+  UTXOs with an address              20 of 21
+  Pending UTXOs, txid in label/address/hint 0
+  Purchases with a reference         58 of 69
+    of which contain a txid          0
+
+== 3. Summary tab (all time, no filters) =======================
+  Total holdings (spendable)         67,770,985 sats (0.67770985 BTC)
+  Gross UTXO amount                  67,834,404 sats (0.67834404 BTC)
+  Network fees                       63,419 sats (0.00063419 BTC)
+  Invested (cost basis)              $31,472.21
+  Average cost per BTC               $46,395.64
+  Purchase lots in holdings          44
+  All purchases, total sats          129,922,201 sats (1.29922201 BTC)
+  All purchases, total USD           $64,891.78
+  Current value / P/L                pass --btc-price to include
+
+== 4a. Holdings by wallet ======================================
+  Spending                           36,757,260 sats (0.36757260 BTC), 8 UTXO(s)
+  Old phone                          15,185,385 sats (0.15185385 BTC), 6 UTXO(s)
+  Cold                               11,949,358 sats (0.11949358 BTC), 5 UTXO(s)
+  Savings                            3,878,982 sats (0.03878982 BTC), 2 UTXO(s)
+
+== 4b. Holdings by fund ========================================
+  House                              31,785,100 sats (0.31785100 BTC), 9 UTXO(s)
+  (no fund)                          20,412,473 sats (0.20412473 BTC), 8 UTXO(s)
+  Later                              15,573,412 sats (0.15573412 BTC), 4 UTXO(s)
+
+== 5. Spends tab totals ========================================
+  Sats sold                          30,260,851 sats (0.30260851 BTC)
+  Total proceeds                     $19,970.24
+  Cost basis of sales                $14,745.07
+  Total gain / loss                  $5,225.17
+  Transfer network fees              18,919 sats (0.00018919 BTC)
+
+== 6. Fingerprints (ID hash / content hash) ====================
+  utxos                              5702adfda5078c4e / c4dc9bbb90a9c68c
+  purchases                          2e9bd644af299981 / cd0e0eada4aa8609
+  purchase_groups                    62cd9d2ed6efc4da / 129730c56d938589
+  wallets                            505f47f9cf137f60 / ea77043182a8a687
+  funds                              049d1a88b7d71a83 / 4ca17dd14f68e605
+  spends                             911fca8ba85cfafa / b44a5d4032badb23
+  transfers                          cfe625acb08fd4b2 / 9151a786b1dd3632
+  savings_goals                      b15b0e17ea4c393f / 7dfcb8fd93430712
+  ID hash: same set of IDs. Content hash: every field identical.
+
+== Checks ======================================================
+  OK: all shards present, no parse errors.
+

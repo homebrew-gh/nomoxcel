@@ -1,5 +1,6 @@
 package io.nomoxcel.utxo.data
 
+import kotlin.math.floor
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -46,9 +47,12 @@ fun parseTaxDateToInstant(raw: String?): Instant? {
     return null
 }
 
+private fun utcDay(at: Instant): LocalDate = at.atOffset(ZoneOffset.UTC).toLocalDate()
+
+/** Held for more than a year: 366 whole days, counted by date and not by hour. */
 fun isLongTermOn(acquiredAt: Instant?, saleDate: Instant): Boolean {
     val acquired = acquiredAt ?: return false
-    return ChronoUnit.DAYS.between(acquired, saleDate) >= 366L
+    return ChronoUnit.DAYS.between(utcDay(acquired), utcDay(saleDate)) >= 366L
 }
 
 fun buildTaxLotsForUtxo(
@@ -75,20 +79,26 @@ fun buildTaxLotsForUtxo(
                 val sats = if (index == groupSlices.lastIndex) {
                     backedSats - allocatedSats
                 } else {
-                    kotlin.math.floor(backedSats.toDouble() * slice.receivedSats.toDouble() / totalPurchasedSats.toDouble())
+                    // In doubles, as the server and the web app do it: on a very large coin that can put one
+                    // sat in the next lot, and it has to be the same lot everywhere (rule N6).
+                    floor(backedSats.toDouble() * slice.receivedSats.toDouble() / totalPurchasedSats.toDouble())
                         .toLong()
                         .also { allocatedSats += it }
                 }
                 if (sats <= 0L) continue
-                val basis = sats * (slice.purchase.btcPriceUsd / SATS_PER_BTC)
+                val basis = if (slice.isFallback && slice.basisUsdTotal != null) {
+                    slice.basisUsdTotal * (sats.toDouble() / slice.receivedSats.toDouble())
+                } else {
+                    sats * (slice.purchase.btcPriceUsd / SATS_PER_BTC)
+                }
                 lots.add(
                     TaxLotSlice(
                         utxoId = utxo.id,
-                        purchaseId = slice.purchase.id,
+                        purchaseId = if (slice.isFallback) null else slice.purchase.id,
                         acquiredAt = parseTaxDateToInstant(slice.purchase.purchaseDate),
                         sats = sats,
                         basisUsd = basis,
-                        isFallbackEstimate = false,
+                        isFallbackEstimate = slice.isFallback,
                     ),
                 )
             }

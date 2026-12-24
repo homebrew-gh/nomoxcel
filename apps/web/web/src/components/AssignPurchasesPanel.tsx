@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { activeWallets, type Fund, type Purchase, type Wallet } from "../lib/appData";
-import type { AssignPurchasesInput } from "../lib/relayMutations";
+import type { AssignPurchasesInput } from "../lib/purchaseMath";
 import { useBtcUnit } from "../lib/btcUnit";
 
 export type AssignPurchaseRow = {

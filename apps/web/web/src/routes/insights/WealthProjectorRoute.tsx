@@ -18,7 +18,7 @@ import {
   type WealthProjectorResult,
 } from "../../lib/wealthProjector";
 import { unspentUtxos } from "../../lib/taxImpactCalculator";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 const HORIZON_OPTIONS = [10, 20, 30] as const;
 
@@ -42,7 +42,7 @@ function formatHoldYears(days: number | null): string {
 }
 
 export function WealthProjectorRoute() {
-  const { funds, utxos, purchases, spends, loading } = useRelayData();
+  const { funds, utxos, purchases, purchaseGroups, spends, loading } = useHouseholdData();
   const { usd: spotUsd } = useBtcPrice();
   const { formatAmount } = useBtcUnit();
 
@@ -86,10 +86,11 @@ export function WealthProjectorRoute() {
       utxos,
       spends,
       purchases,
+      purchaseGroups,
       fundId: activeFundId,
       spotUsd,
     });
-  }, [activeFundId, purchases, spends, spotUsd, utxos]);
+  }, [activeFundId, purchases, purchaseGroups, spends, spotUsd, utxos]);
 
   const floorCagrHint = useMemo(() => {
     if (spotUsd == null) return null;
@@ -107,6 +108,7 @@ export function WealthProjectorRoute() {
       utxos,
       spends,
       purchases,
+      purchaseGroups,
       fundId: activeFundId,
       spotUsd,
     });

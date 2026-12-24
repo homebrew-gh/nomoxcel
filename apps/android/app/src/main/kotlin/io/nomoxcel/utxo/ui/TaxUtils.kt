@@ -4,6 +4,8 @@ import io.nomoxcel.utxo.data.GroupPurchaseSlice
 import io.nomoxcel.utxo.data.Purchase
 import io.nomoxcel.utxo.data.PurchaseGroup
 import io.nomoxcel.utxo.data.Utxo
+import io.nomoxcel.utxo.data.buildTaxLotsForUtxo
+import io.nomoxcel.utxo.data.isLongTermOn
 import io.nomoxcel.utxo.data.purchasesByGroupId
 import io.nomoxcel.utxo.data.utxoCostBasisUsdTotal
 import java.time.Instant
@@ -84,28 +86,9 @@ typealias PurchasesByGroupId = Map<String, List<GroupPurchaseSlice>>
 fun List<Purchase>.byGroupId(groups: List<PurchaseGroup> = emptyList()): PurchasesByGroupId =
     purchasesByGroupId(this, groups)
 
-/** Acquisition date for holding period: earliest of UTXO received_at and earliest purchase date in its group. */
-fun acquisitionInstant(utxo: Utxo, purchases: List<Purchase>, groups: List<PurchaseGroup> = emptyList()): Instant? =
-    acquisitionInstant(utxo, purchases.byGroupId(groups))
-
-fun acquisitionInstant(utxo: Utxo, purchasesByGroupId: PurchasesByGroupId): Instant? {
-    val fromReceived = parseDateToInstant(utxo.receivedAt)
-    val gid = utxo.groupId
-    val fromGroup = if (gid == null) null else purchasesByGroupId[gid]
-        ?.asSequence()
-        ?.mapNotNull { parseDateToInstant(it.purchase.purchaseDate) }
-        ?.minOrNull()
-    return when {
-        fromReceived != null && fromGroup != null -> minOf(fromReceived, fromGroup)
-        fromReceived != null -> fromReceived
-        fromGroup != null -> fromGroup
-        else -> null
-    }
-}
-
 /**
  * Rough confirmation time for [height] on Bitcoin mainnet (genesis time + height × long-run average interval).
- * Biased slightly early so charts request enough history. **Not** for tax holding period — use [acquisitionInstant] there.
+ * For charts only, never for how long something was held.
  */
 fun approximateMainnetBlockInstant(height: Int?): Instant? {
     val h = height ?: return null
@@ -115,36 +98,21 @@ fun approximateMainnetBlockInstant(height: Int?): Instant? {
     return Instant.ofEpochSecond(genesisUnixSec + h.toLong() * avgSecPerBlock)
 }
 
-/**
- * Earliest instant to anchor chart history for this UTXO: [acquisitionInstant] if known, else block-height estimate.
- */
-fun chartHistoryAcquisitionInstant(utxo: Utxo, purchases: List<Purchase>, groups: List<PurchaseGroup> = emptyList()): Instant? =
-    chartHistoryAcquisitionInstant(utxo, purchases.byGroupId(groups))
-
-fun chartHistoryAcquisitionInstant(utxo: Utxo, purchasesByGroupId: PurchasesByGroupId): Instant? {
-    acquisitionInstant(utxo, purchasesByGroupId)?.let { return it }
-    return approximateMainnetBlockInstant(utxo.blockHeight)
+/** How much of a coin has been held for more than a year, by the lots in it. */
+data class HoldingPeriod(val longSats: Long, val totalSats: Long, /** Days until all of it has; null when a lot has no date. */ val daysUntilAll: Long?) {
+    val isLong get() = totalSats > 0 && longSats == totalSats
+    val isMixed get() = longSats in 1 until totalSats
 }
 
-/** True if UTXO was acquired more than 1 year ago (IRS: "more than 12 months" = at least 366 days). */
-fun isLongTerm(utxo: Utxo, purchases: List<Purchase>, groups: List<PurchaseGroup> = emptyList()): Boolean =
-    isLongTerm(utxo, purchases.byGroupId(groups))
-
-fun isLongTerm(utxo: Utxo, purchasesByGroupId: PurchasesByGroupId): Boolean {
-    val acquired = acquisitionInstant(utxo, purchasesByGroupId) ?: return false
-    val oneYearAgo = Instant.now().minusSeconds(366L * 24 * 60 * 60)
-    return !acquired.isAfter(oneYearAgo)
-}
-
-/** Days remaining until this UTXO qualifies for LTCG (366-day threshold). Returns 0 if already LTCG, or null if no acquisition date. */
-fun daysUntilLtcg(utxo: Utxo, purchases: List<Purchase>, groups: List<PurchaseGroup> = emptyList()): Long? =
-    daysUntilLtcg(utxo, purchases.byGroupId(groups))
-
-fun daysUntilLtcg(utxo: Utxo, purchasesByGroupId: PurchasesByGroupId): Long? {
-    val acquired = acquisitionInstant(utxo, purchasesByGroupId) ?: return null
-    val ltcgDate = acquired.plusSeconds(366L * 24 * 60 * 60)
-    val now = Instant.now()
-    return if (!ltcgDate.isAfter(now)) 0L else ChronoUnit.DAYS.between(now, ltcgDate)
+fun holdingPeriod(utxo: Utxo, purchasesByGroupId: PurchasesByGroupId, today: LocalDate = LocalDate.now(ZoneOffset.UTC)): HoldingPeriod {
+    val now = today.atStartOfDay(ZoneOffset.UTC).toInstant()
+    val lots = buildTaxLotsForUtxo(utxo, purchasesByGroupId)
+    val days = lots.map { l -> l.acquiredAt?.let { 366L - ChronoUnit.DAYS.between(it.atOffset(ZoneOffset.UTC).toLocalDate(), today) } }
+    return HoldingPeriod(
+        longSats = lots.filter { isLongTermOn(it.acquiredAt, now) }.sumOf { it.sats },
+        totalSats = lots.sumOf { it.sats },
+        daysUntilAll = if (days.any { it == null }) null else days.filterNotNull().maxOrNull()?.coerceAtLeast(0L),
+    )
 }
 
 /**

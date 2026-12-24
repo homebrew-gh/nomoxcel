@@ -13,9 +13,7 @@ import {
   canReverseTransfer,
   mergeLots,
   previewTransferLots,
-  reconcileTransferProjection,
   resolveSourceLots,
-  reverseTransfer,
   type TransferLot,
 } from "./transferMath";
 import { buildTaxLotsForUtxo } from "./taxLotMath";
@@ -186,7 +184,7 @@ describe("buildTransferResult", () => {
     expect(result.removedUtxoIds).toEqual([pendingA.id, pendingB.id]);
   });
 
-  it("blocks an unfinalized transfer destination from another hop", () => {
+  it("moves a coin on before its transaction id is known", () => {
     const first = buildTransferResult(utxos, groups, purchases, {
       sourceUtxoIds: ["txidA#0"],
       networkFeesSats: 0,
@@ -194,22 +192,22 @@ describe("buildTransferResult", () => {
       walletId: "cold",
       transferDate: "2025-03-01T00:00:00Z",
     });
-    expect(() =>
-      buildTransferResult(
-        first.nextUtxos,
-        first.nextGroups,
-        first.nextPurchases,
-        {
-          sourceUtxoIds: [first.destinationUtxo.id],
-          networkFeesSats: 0,
-          address: "bc1qnext",
-          walletId: "cold",
-          transferDate: "2025-03-02T00:00:00Z",
-        },
-        [],
-        [first.transfer],
-      ),
-    ).toThrow(/cannot be transferred.*finalized/i);
+    const second = buildTransferResult(
+      first.nextUtxos,
+      first.nextGroups,
+      first.nextPurchases,
+      {
+        sourceUtxoIds: [first.destinationUtxo.id],
+        networkFeesSats: 0,
+        address: "bc1qnext",
+        walletId: "cold",
+        transferDate: "2025-03-02T00:00:00Z",
+      },
+    );
+    expect(second.removedUtxoIds).toEqual([first.destinationUtxo.id]);
+    expect(second.destinationUtxo.amount_sats).toBe(
+      first.destinationUtxo.amount_sats,
+    );
   });
 
   it("sends a test amount and keeps leftover sats as change", () => {
@@ -451,17 +449,6 @@ describe("buildTransferResult", () => {
     );
     expect(unassignedSatsForPurchase(second.nextPurchases[0], second.nextGroups)).toBe(600);
     expect(second.nextGroups).toHaveLength(1);
-
-    const reversed = reverseTransfer(
-      second.transfer,
-      second.nextUtxos,
-      second.nextGroups,
-      second.nextPurchases,
-      [first.transfer, second.transfer],
-      [],
-    );
-    expect(reversed.nextGroups).toContainEqual(first.destinationGroup);
-    expect(unassignedSatsForPurchase(reversed.nextPurchases[0], reversed.nextGroups)).toBe(600);
   });
 
   it("preserves mixed purchase and fallback lots through two hops", () => {
@@ -568,7 +555,7 @@ describe("buildTransferResult", () => {
     expect(fallback[1].basis_usd_total).toBeCloseTo(0.04);
   });
 
-  it("round-trips reverse when destination is still active", () => {
+  it("can be undone while what it made is still there, and not after", () => {
     const applied = buildTransferResult(utxos, groups, purchases, {
       sourceUtxoIds: ["txidA#0", "txidB#0"],
       networkFeesSats: 500,
@@ -576,60 +563,10 @@ describe("buildTransferResult", () => {
       walletId: "hot",
       transferDate: "2025-03-01T00:00:00Z",
     });
-
-    const transfers = [applied.transfer];
-    const guard = canReverseTransfer(
-      applied.transfer,
-      applied.nextUtxos,
-      transfers,
-      [],
-    );
-    expect(guard.ok).toBe(true);
-
-    const reversed = reverseTransfer(
-      applied.transfer,
-      applied.nextUtxos,
-      applied.nextGroups,
-      applied.nextPurchases,
-      transfers,
-      [],
-    );
-    expect(reversed.nextUtxos.map((u) => u.id).sort()).toEqual([
-      "txidA#0",
-      "txidB#0",
-    ]);
-    expect(reversed.nextTransfers).toHaveLength(0);
-    expect(
-      reversed.nextGroups.some((g) => g.id === applied.destinationGroup.id),
-    ).toBe(false);
-  });
-
-  it("reconciles an intent idempotently after a partial projection publish", () => {
-    const applied = buildTransferResult(utxos, groups, purchases, {
-      sourceUtxoIds: ["txidA#0"],
-      networkFeesSats: 100,
-      address: "bc1qrecover",
-      walletId: "cold",
-      transferDate: "2025-03-01T00:00:00Z",
-    });
-    const intent = { ...applied.transfer, status: "intent" as const };
-    const recovered = reconcileTransferProjection(
-      intent,
-      applied.nextUtxos,
-      groups,
-      purchases,
-    );
-    expect(recovered.nextUtxos).toEqual(applied.nextUtxos);
-    expect(recovered.nextGroups).toEqual(applied.nextGroups);
-    expect(recovered.transfer.status).toBe("committed");
-    expect(
-      reconcileTransferProjection(
-        recovered.transfer,
-        recovered.nextUtxos,
-        recovered.nextGroups,
-        recovered.nextPurchases,
-      ).nextGroups,
-    ).toEqual(recovered.nextGroups);
+    const undoable = (active: Utxo[]) =>
+      canReverseTransfer(applied.transfer, active, [applied.transfer], []).ok;
+    expect(undoable(applied.nextUtxos)).toBe(true);
+    expect(undoable([])).toBe(false);
   });
 });
 

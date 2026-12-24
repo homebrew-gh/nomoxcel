@@ -1,0 +1,50 @@
+[package]
+name = "nomoxcel"
+version = "1.7.1"
+edition = "2021"
+description = "NoMoXcel's server: bitcoin purchases, UTXOs and cost basis on homebrew-server (SCHEMA.md)."
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "nomoxcel"
+path = "src/main.rs"
+
+[features]
+# Slow drills (B §16 rules 17 and 18): `cargo test --features drills`.
+drills = ["homebrew-server/drills"]
+
+[dependencies]
+homebrew-server = { git = "https://github.com/homebrew-gh/homebrew-server.git", rev = "e6c6fdb6ff16cdb5b0b2f23066a13887bdde0693" }
+axum = { version = "0.7", features = ["json", "macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+uuid = "1"
+# The lookups on the person's own Mempool: the crate's client follows redirects, which these must not.
+reqwest = { version = "0.12", default-features = false }
+tracing = "0.1"
+# Only to check the signatures in an export; nothing here talks to a relay.
+nostr = { version = "0.44", default-features = false, features = ["std"] }
+# A wallet's addresses from its public setup. Public keys only: nothing here signs.
+bitcoin = { version = "0.32", default-features = false, features = ["std"] }
+miniscript = { version = "13", default-features = false, features = ["std"] }
+zeroize = "1"
+# Exact dollar sums. Every value here is a ratio of whole numbers, never floating point.
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+
+[dev-dependencies]
+homebrew-server = { git = "https://github.com/homebrew-gh/homebrew-server.git", rev = "e6c6fdb6ff16cdb5b0b2f23066a13887bdde0693", features = ["testkit"] }
+tracing-subscriber = "0.3"
+
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3

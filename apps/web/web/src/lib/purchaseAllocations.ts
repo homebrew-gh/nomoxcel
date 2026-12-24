@@ -206,7 +206,10 @@ export function unassignedSatsForPurchase(
   if (consumed === 0 && purchase.group_id) {
     return 0;
   }
-  return Math.max(0, purchase.btc_amount_sats - consumed);
+  return Math.max(
+    0,
+    purchase.btc_amount_sats - consumed - (purchase.used_elsewhere_sats ?? 0),
+  );
 }
 
 export function unassignedPurchases(

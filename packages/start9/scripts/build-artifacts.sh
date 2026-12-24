@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
-# Build the web frontend and Rust server on the host (no Docker RUN steps).
+# Build the Vite site on the host and stage a runtime image context
+# (the server itself is compiled inside the image, against Debian bookworm).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-WEB="$ROOT/apps/web/web"
-SERVER="$ROOT/apps/web/server"
-OUT="$ROOT/apps/web/.pack"
+IMAGE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../image" && pwd)"
+OUT="$ROOT/packages/start9/.pack"
 
-echo ">> npm run build (web)"
-(cd "$WEB" && npm run build)
-
-echo ">> cargo build --release (server)"
-(cd "$SERVER" && cargo build --release)
+echo ">> vite build"
+(cd "$ROOT/apps/web/web" && npm ci && npm run build)
 
 mkdir -p "$OUT"
-cp "$SERVER/target/release/nomoxcel-utxo-web" "$OUT/nomoxcel-utxo-web"
 rm -rf "$OUT/dist"
-cp -a "$WEB/dist" "$OUT/dist"
+cp -a "$ROOT/apps/web/web/dist" "$OUT/dist"
+rm -rf "$OUT/server"
+mkdir -p "$OUT/server"
+cp -a "$ROOT/server/Cargo.toml" "$ROOT/server/Cargo.lock" "$ROOT/server/src" "$ROOT/server/assets" "$OUT/server/"
+cp "$IMAGE/entrypoint.sh" "$IMAGE/Dockerfile.runtime" "$OUT/"
+mv "$OUT/Dockerfile.runtime" "$OUT/Dockerfile"
+chmod 755 "$OUT/entrypoint.sh"
 echo ">> wrote $OUT"
