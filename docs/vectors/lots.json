@@ -1,0 +1,3604 @@
+{
+ "shares": [
+  {
+   "capacities": [
+    1,
+    1,
+    1
+   ],
+   "total": 2,
+   "keys": [
+    "b",
+    "a",
+    "c"
+   ],
+   "shares": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "capacities": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "total": 10,
+   "keys": [
+    "d",
+    "c",
+    "b",
+    "a"
+   ],
+   "shares": [
+    2,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "capacities": [
+    0,
+    3,
+    0
+   ],
+   "total": 3,
+   "keys": [
+    "a",
+    "b",
+    "c"
+   ],
+   "shares": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "capacities": [],
+   "total": 0,
+   "keys": [],
+   "shares": []
+  },
+  {
+   "capacities": [
+    7,
+    11,
+    13
+   ],
+   "total": 0,
+   "keys": [
+    "a",
+    "b",
+    "c"
+   ],
+   "shares": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "capacities": [
+    2099999999999999,
+    1
+   ],
+   "total": 2099999999999999,
+   "keys": [
+    "a",
+    "b"
+   ],
+   "shares": [
+    2099999999999998,
+    1
+   ]
+  },
+  {
+   "capacities": [
+    1,
+    28,
+    19,
+    4
+   ],
+   "total": 43,
+   "keys": [
+    "k-0300",
+    "k-0301",
+    "k-0002",
+    "k-0003"
+   ],
+   "shares": [
+    1,
+    23,
+    16,
+    3
+   ]
+  },
+  {
+   "capacities": [
+    23,
+    20,
+    28,
+    17,
+    2,
+    5,
+    3,
+    17,
+    20
+   ],
+   "total": 132,
+   "keys": [
+    "k-0000",
+    "k-0101",
+    "k-0002",
+    "k-0003",
+    "k-0004",
+    "k-0005",
+    "k-0006",
+    "k-0307",
+    "k-0208"
+   ],
+   "shares": [
+    22,
+    20,
+    27,
+    17,
+    2,
+    5,
+    3,
+    17,
+    19
+   ]
+  },
+  {
+   "capacities": [
+    24,
+    12,
+    10,
+    24,
+    11
+   ],
+   "total": 58,
+   "keys": [
+    "k-0100",
+    "k-0201",
+    "k-0202",
+    "k-0103",
+    "k-0004"
+   ],
+   "shares": [
+    17,
+    9,
+    7,
+    17,
+    8
+   ]
+  },
+  {
+   "capacities": [
+    23,
+    0,
+    38
+   ],
+   "total": 7,
+   "keys": [
+    "k-0300",
+    "k-0101",
+    "k-0302"
+   ],
+   "shares": [
+    3,
+    0,
+    4
+   ]
+  },
+  {
+   "capacities": [
+    15,
+    11,
+    26
+   ],
+   "total": 44,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0202"
+   ],
+   "shares": [
+    13,
+    9,
+    22
+   ]
+  },
+  {
+   "capacities": [
+    31,
+    15,
+    16
+   ],
+   "total": 21,
+   "keys": [
+    "k-0100",
+    "k-0201",
+    "k-0202"
+   ],
+   "shares": [
+    11,
+    5,
+    5
+   ]
+  },
+  {
+   "capacities": [
+    20,
+    21,
+    21,
+    14,
+    19,
+    24,
+    24,
+    14
+   ],
+   "total": 71,
+   "keys": [
+    "k-0000",
+    "k-0001",
+    "k-0002",
+    "k-0103",
+    "k-0104",
+    "k-0105",
+    "k-0006",
+    "k-0107"
+   ],
+   "shares": [
+    9,
+    10,
+    9,
+    6,
+    9,
+    11,
+    11,
+    6
+   ]
+  },
+  {
+   "capacities": [
+    2,
+    18,
+    33,
+    27,
+    22,
+    24
+   ],
+   "total": 40,
+   "keys": [
+    "k-0300",
+    "k-0201",
+    "k-0302",
+    "k-0103",
+    "k-0004",
+    "k-0305"
+   ],
+   "shares": [
+    1,
+    6,
+    10,
+    8,
+    7,
+    8
+   ]
+  },
+  {
+   "capacities": [
+    1,
+    16
+   ],
+   "total": 0,
+   "keys": [
+    "k-0300",
+    "k-0101"
+   ],
+   "shares": [
+    0,
+    0
+   ]
+  },
+  {
+   "capacities": [
+    27
+   ],
+   "total": 10,
+   "keys": [
+    "k-0000"
+   ],
+   "shares": [
+    10
+   ]
+  },
+  {
+   "capacities": [
+    3,
+    10
+   ],
+   "total": 11,
+   "keys": [
+    "k-0300",
+    "k-0001"
+   ],
+   "shares": [
+    3,
+    8
+   ]
+  },
+  {
+   "capacities": [
+    39,
+    21,
+    33,
+    24,
+    21
+   ],
+   "total": 32,
+   "keys": [
+    "k-0000",
+    "k-0001",
+    "k-0002",
+    "k-0103",
+    "k-0204"
+   ],
+   "shares": [
+    9,
+    5,
+    8,
+    5,
+    5
+   ]
+  },
+  {
+   "capacities": [
+    31,
+    3,
+    7,
+    32,
+    14,
+    22,
+    19
+   ],
+   "total": 2,
+   "keys": [
+    "k-0300",
+    "k-0001",
+    "k-0102",
+    "k-0303",
+    "k-0004",
+    "k-0305",
+    "k-0306"
+   ],
+   "shares": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "capacities": [
+    15,
+    11,
+    26,
+    38,
+    29,
+    0,
+    23,
+    3
+   ],
+   "total": 57,
+   "keys": [
+    "k-0300",
+    "k-0101",
+    "k-0202",
+    "k-0103",
+    "k-0204",
+    "k-0105",
+    "k-0306",
+    "k-0307"
+   ],
+   "shares": [
+    6,
+    4,
+    10,
+    15,
+    12,
+    0,
+    9,
+    1
+   ]
+  },
+  {
+   "capacities": [
+    24,
+    12,
+    17,
+    19,
+    23,
+    36,
+    29,
+    25
+   ],
+   "total": 104,
+   "keys": [
+    "k-0000",
+    "k-0201",
+    "k-0002",
+    "k-0203",
+    "k-0104",
+    "k-0005",
+    "k-0206",
+    "k-0307"
+   ],
+   "shares": [
+    13,
+    7,
+    10,
+    11,
+    13,
+    20,
+    16,
+    14
+   ]
+  },
+  {
+   "capacities": [
+    19,
+    20,
+    32,
+    18,
+    18
+   ],
+   "total": 70,
+   "keys": [
+    "k-0000",
+    "k-0301",
+    "k-0102",
+    "k-0303",
+    "k-0004"
+   ],
+   "shares": [
+    12,
+    13,
+    21,
+    12,
+    12
+   ]
+  },
+  {
+   "capacities": [
+    8
+   ],
+   "total": 4,
+   "keys": [
+    "k-0100"
+   ],
+   "shares": [
+    4
+   ]
+  },
+  {
+   "capacities": [
+    11,
+    18,
+    33,
+    25,
+    25,
+    8
+   ],
+   "total": 5,
+   "keys": [
+    "k-0100",
+    "k-0301",
+    "k-0002",
+    "k-0003",
+    "k-0004",
+    "k-0105"
+   ],
+   "shares": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "capacities": [
+    0,
+    37,
+    2,
+    5,
+    38,
+    23,
+    12
+   ],
+   "total": 86,
+   "keys": [
+    "k-0300",
+    "k-0101",
+    "k-0302",
+    "k-0103",
+    "k-0204",
+    "k-0205",
+    "k-0306"
+   ],
+   "shares": [
+    0,
+    27,
+    1,
+    4,
+    28,
+    17,
+    9
+   ]
+  },
+  {
+   "capacities": [
+    7,
+    19
+   ],
+   "total": 24,
+   "keys": [
+    "k-0200",
+    "k-0201"
+   ],
+   "shares": [
+    6,
+    18
+   ]
+  },
+  {
+   "capacities": [
+    34,
+    30,
+    20,
+    38,
+    28,
+    9
+   ],
+   "total": 30,
+   "keys": [
+    "k-0000",
+    "k-0001",
+    "k-0202",
+    "k-0003",
+    "k-0204",
+    "k-0205"
+   ],
+   "shares": [
+    6,
+    6,
+    4,
+    7,
+    5,
+    2
+   ]
+  },
+  {
+   "capacities": [
+    23,
+    10,
+    30,
+    10,
+    36,
+    16,
+    30
+   ],
+   "total": 59,
+   "keys": [
+    "k-0200",
+    "k-0001",
+    "k-0002",
+    "k-0203",
+    "k-0104",
+    "k-0205",
+    "k-0006"
+   ],
+   "shares": [
+    9,
+    4,
+    11,
+    4,
+    14,
+    6,
+    11
+   ]
+  },
+  {
+   "capacities": [
+    22,
+    6,
+    27,
+    32,
+    32,
+    32
+   ],
+   "total": 99,
+   "keys": [
+    "k-0300",
+    "k-0101",
+    "k-0002",
+    "k-0303",
+    "k-0304",
+    "k-0305"
+   ],
+   "shares": [
+    14,
+    4,
+    18,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "capacities": [
+    21,
+    18,
+    10,
+    15,
+    9,
+    33
+   ],
+   "total": 19,
+   "keys": [
+    "k-0300",
+    "k-0201",
+    "k-0102",
+    "k-0003",
+    "k-0004",
+    "k-0305"
+   ],
+   "shares": [
+    4,
+    3,
+    2,
+    3,
+    1,
+    6
+   ]
+  },
+  {
+   "capacities": [
+    25,
+    17,
+    10,
+    5,
+    25,
+    38,
+    4,
+    14,
+    7
+   ],
+   "total": 73,
+   "keys": [
+    "k-0100",
+    "k-0301",
+    "k-0102",
+    "k-0203",
+    "k-0104",
+    "k-0305",
+    "k-0206",
+    "k-0107",
+    "k-0008"
+   ],
+   "shares": [
+    13,
+    9,
+    5,
+    2,
+    13,
+    19,
+    2,
+    7,
+    3
+   ]
+  },
+  {
+   "capacities": [
+    28,
+    21,
+    7,
+    13,
+    30,
+    1,
+    38,
+    39,
+    9
+   ],
+   "total": 48,
+   "keys": [
+    "k-0300",
+    "k-0101",
+    "k-0102",
+    "k-0203",
+    "k-0204",
+    "k-0205",
+    "k-0006",
+    "k-0307",
+    "k-0208"
+   ],
+   "shares": [
+    7,
+    6,
+    2,
+    3,
+    8,
+    0,
+    10,
+    10,
+    2
+   ]
+  },
+  {
+   "capacities": [
+    33,
+    28,
+    16,
+    36,
+    23,
+    38,
+    32
+   ],
+   "total": 175,
+   "keys": [
+    "k-0300",
+    "k-0301",
+    "k-0302",
+    "k-0103",
+    "k-0004",
+    "k-0005",
+    "k-0306"
+   ],
+   "shares": [
+    28,
+    24,
+    14,
+    31,
+    19,
+    32,
+    27
+   ]
+  },
+  {
+   "capacities": [
+    23,
+    38,
+    26,
+    19,
+    31,
+    38,
+    32
+   ],
+   "total": 122,
+   "keys": [
+    "k-0300",
+    "k-0001",
+    "k-0102",
+    "k-0203",
+    "k-0104",
+    "k-0305",
+    "k-0006"
+   ],
+   "shares": [
+    14,
+    23,
+    15,
+    11,
+    18,
+    22,
+    19
+   ]
+  },
+  {
+   "capacities": [
+    2,
+    2,
+    10
+   ],
+   "total": 10,
+   "keys": [
+    "k-0000",
+    "k-0001",
+    "k-0002"
+   ],
+   "shares": [
+    2,
+    1,
+    7
+   ]
+  },
+  {
+   "capacities": [
+    3,
+    34
+   ],
+   "total": 6,
+   "keys": [
+    "k-0100",
+    "k-0201"
+   ],
+   "shares": [
+    0,
+    6
+   ]
+  },
+  {
+   "capacities": [
+    843282309,
+    633870210
+   ],
+   "total": 235169007,
+   "keys": [
+    "k-0300",
+    "k-0301"
+   ],
+   "shares": [
+    134254155,
+    100914852
+   ]
+  },
+  {
+   "capacities": [
+    2488820193,
+    2174475593,
+    3963285205,
+    986397776,
+    2492534334
+   ],
+   "total": 4883267531,
+   "keys": [
+    "k-0200",
+    "k-0101",
+    "k-0302",
+    "k-0203",
+    "k-0204"
+   ],
+   "shares": [
+    1003970236,
+    877166129,
+    1598757673,
+    397905003,
+    1005468490
+   ]
+  },
+  {
+   "capacities": [
+    1445661872,
+    2550054799,
+    524258668,
+    1278583712,
+    3927891253
+   ],
+   "total": 2285745980,
+   "keys": [
+    "k-0200",
+    "k-0101",
+    "k-0102",
+    "k-0003",
+    "k-0004"
+   ],
+   "shares": [
+    339735022,
+    599270785,
+    123202412,
+    300471137,
+    923066624
+   ]
+  },
+  {
+   "capacities": [
+    1502406182,
+    2286219985
+   ],
+   "total": 2703609134,
+   "keys": [
+    "k-0000",
+    "k-0201"
+   ],
+   "shares": [
+    1072135095,
+    1631474039
+   ]
+  },
+  {
+   "capacities": [
+    2863634294,
+    2717610505,
+    2247291189,
+    1679101924,
+    2601336742,
+    1371971927
+   ],
+   "total": 10732181949,
+   "keys": [
+    "k-0100",
+    "k-0301",
+    "k-0202",
+    "k-0003",
+    "k-0304",
+    "k-0205"
+   ],
+   "shares": [
+    2279739341,
+    2163489799,
+    1789068578,
+    1336733089,
+    2070924253,
+    1092226889
+   ]
+  },
+  {
+   "capacities": [
+    3951030873,
+    904350636,
+    1594887352,
+    2918812243,
+    2067689708,
+    3801198248,
+    1664709069,
+    3300612798,
+    1083872938
+   ],
+   "total": 945797542,
+   "keys": [
+    "k-0200",
+    "k-0001",
+    "k-0202",
+    "k-0103",
+    "k-0004",
+    "k-0005",
+    "k-0206",
+    "k-0007",
+    "k-0008"
+   ],
+   "shares": [
+    175545945,
+    40180675,
+    70861508,
+    129684042,
+    91868313,
+    168888819,
+    73963716,
+    146647599,
+    48156925
+   ]
+  },
+  {
+   "capacities": [
+    1142246857,
+    1551001644,
+    3606439070,
+    59305254,
+    2100378911,
+    1431032610
+   ],
+   "total": 6752456952,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0302",
+    "k-0103",
+    "k-0304",
+    "k-0105"
+   ],
+   "shares": [
+    779844025,
+    1058912403,
+    2462217288,
+    40489363,
+    1433987700,
+    977006173
+   ]
+  },
+  {
+   "capacities": [
+    1980603482,
+    2539946999,
+    3964930076,
+    1788170218,
+    2324660402,
+    1414675130,
+    1804639563,
+    1193347944
+   ],
+   "total": 8226859982,
+   "keys": [
+    "k-0200",
+    "k-0301",
+    "k-0202",
+    "k-0303",
+    "k-0304",
+    "k-0305",
+    "k-0306",
+    "k-0007"
+   ],
+   "shares": [
+    957860949,
+    1228371083,
+    1917522473,
+    864796229,
+    1124254016,
+    684166253,
+    872761146,
+    577127833
+   ]
+  },
+  {
+   "capacities": [
+    1188121524,
+    3074911393,
+    1854347769,
+    1588373473,
+    3580222046
+   ],
+   "total": 5131609219,
+   "keys": [
+    "k-0100",
+    "k-0001",
+    "k-0302",
+    "k-0303",
+    "k-0204"
+   ],
+   "shares": [
+    540225786,
+    1398128382,
+    843151530,
+    722215944,
+    1627887577
+   ]
+  },
+  {
+   "capacities": [
+    3126937425,
+    1584437505
+   ],
+   "total": 2947315361,
+   "keys": [
+    "k-0300",
+    "k-0301"
+   ],
+   "shares": [
+    1956131881,
+    991183480
+   ]
+  },
+  {
+   "capacities": [
+    533304111,
+    1909643398,
+    306052801,
+    1443983714,
+    92394055,
+    2056551130,
+    3893457668
+   ],
+   "total": 7878968959,
+   "keys": [
+    "k-0000",
+    "k-0001",
+    "k-0002",
+    "k-0303",
+    "k-0304",
+    "k-0205",
+    "k-0106"
+   ],
+   "shares": [
+    410525424,
+    1470000229,
+    235592513,
+    1111545953,
+    71122851,
+    1583086473,
+    2997095516
+   ]
+  },
+  {
+   "capacities": [
+    232994164,
+    2922139062,
+    1914466813
+   ],
+   "total": 4518170795,
+   "keys": [
+    "k-0000",
+    "k-0001",
+    "k-0302"
+   ],
+   "shares": [
+    207650982,
+    2604292896,
+    1706226917
+   ]
+  },
+  {
+   "capacities": [
+    4394853,
+    1111077884,
+    1982002839,
+    2473034981,
+    1293291107,
+    6175780
+   ],
+   "total": 192968925,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0002",
+    "k-0303",
+    "k-0004",
+    "k-0205"
+   ],
+   "shares": [
+    123446,
+    31208764,
+    55671938,
+    69464406,
+    36326901,
+    173470
+   ]
+  },
+  {
+   "capacities": [
+    1447335674,
+    3759802944,
+    1957958467,
+    214884959
+   ],
+   "total": 992206208,
+   "keys": [
+    "k-0200",
+    "k-0201",
+    "k-0302",
+    "k-0203"
+   ],
+   "shares": [
+    194587931,
+    505489011,
+    263238926,
+    28890340
+   ]
+  },
+  {
+   "capacities": [
+    230228781,
+    3378596566
+   ],
+   "total": 1636866484,
+   "keys": [
+    "k-0000",
+    "k-0101"
+   ],
+   "shares": [
+    104425606,
+    1532440878
+   ]
+  },
+  {
+   "capacities": [
+    3868600604,
+    3750261134,
+    1749679260,
+    3872797864
+   ],
+   "total": 10290725155,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0202",
+    "k-0203"
+   ],
+   "shares": [
+    3006546843,
+    2914577369,
+    1359792130,
+    3009808813
+   ]
+  },
+  {
+   "capacities": [
+    315434703,
+    1747348274,
+    313716293,
+    3056808030,
+    3385599874,
+    3436098976,
+    1934422581,
+    2461401078,
+    104269263
+   ],
+   "total": 7388539404,
+   "keys": [
+    "k-0000",
+    "k-0301",
+    "k-0302",
+    "k-0303",
+    "k-0304",
+    "k-0105",
+    "k-0206",
+    "k-0107",
+    "k-0208"
+   ],
+   "shares": [
+    139098057,
+    770532691,
+    138340286,
+    1347968549,
+    1492956739,
+    1515225459,
+    853027332,
+    1085410404,
+    45979887
+   ]
+  },
+  {
+   "capacities": [
+    697268128,
+    2428463436,
+    3377672469,
+    1779046552,
+    105656834,
+    1078570396,
+    3354036234
+   ],
+   "total": 487077205,
+   "keys": [
+    "k-0000",
+    "k-0001",
+    "k-0102",
+    "k-0103",
+    "k-0104",
+    "k-0305",
+    "k-0206"
+   ],
+   "shares": [
+    26490210,
+    92260788,
+    128322593,
+    67588515,
+    4014054,
+    40976427,
+    127424618
+   ]
+  },
+  {
+   "capacities": [
+    905765160,
+    271438715,
+    528662813,
+    3920844089,
+    1849190038,
+    3514603409,
+    1553157980,
+    2304069296,
+    1740451490
+   ],
+   "total": 8027239701,
+   "keys": [
+    "k-0000",
+    "k-0301",
+    "k-0202",
+    "k-0103",
+    "k-0104",
+    "k-0305",
+    "k-0206",
+    "k-0207",
+    "k-0208"
+   ],
+   "shares": [
+    438311662,
+    131352761,
+    255826881,
+    1897347971,
+    894847356,
+    1700762768,
+    751593553,
+    1114969405,
+    842227344
+   ]
+  },
+  {
+   "capacities": [
+    1276717248,
+    2758879542,
+    60222681,
+    3176959606
+   ],
+   "total": 6281136822,
+   "keys": [
+    "k-0200",
+    "k-0001",
+    "k-0202",
+    "k-0303"
+   ],
+   "shares": [
+    1102637057,
+    2382706761,
+    52011328,
+    2743781676
+   ]
+  },
+  {
+   "capacities": [
+    3679761113,
+    542192675,
+    2666263681,
+    2122682700,
+    3246723139,
+    1458457386,
+    1982247991,
+    2820643049,
+    3247024814
+   ],
+   "total": 2991669372,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0102",
+    "k-0203",
+    "k-0204",
+    "k-0105",
+    "k-0106",
+    "k-0307",
+    "k-0108"
+   ],
+   "shares": [
+    505771863,
+    74522718,
+    366469754,
+    291756217,
+    446252123,
+    200460488,
+    272453898,
+    387688724,
+    446293587
+   ]
+  },
+  {
+   "capacities": [
+    998425247,
+    3944650555,
+    2209815249,
+    1161766387,
+    246413510,
+    1206774719
+   ],
+   "total": 7353594639,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0302",
+    "k-0003",
+    "k-0104",
+    "k-0105"
+   ],
+   "shares": [
+    751651366,
+    2969678490,
+    1663630459,
+    874620604,
+    185509183,
+    908504537
+   ]
+  },
+  {
+   "capacities": [
+    334220097,
+    625722993,
+    2383798766,
+    2793051111,
+    244426672
+   ],
+   "total": 3751779044,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0302",
+    "k-0103",
+    "k-0104"
+   ],
+   "shares": [
+    196501614,
+    367888044,
+    1401532428,
+    1642148558,
+    143708400
+   ]
+  },
+  {
+   "capacities": [
+    3561768017,
+    420826632,
+    1053239188,
+    3952207717
+   ],
+   "total": 8761456883,
+   "keys": [
+    "k-0200",
+    "k-0101",
+    "k-0102",
+    "k-0003"
+   ],
+   "shares": [
+    3471977374,
+    410217773,
+    1026687480,
+    3852574256
+   ]
+  },
+  {
+   "capacities": [
+    3378898676,
+    94079419,
+    1667184090,
+    796375712,
+    1666661007,
+    2831890446
+   ],
+   "total": 8485851711,
+   "keys": [
+    "k-0200",
+    "k-0201",
+    "k-0102",
+    "k-0203",
+    "k-0004",
+    "k-0105"
+   ],
+   "shares": [
+    2747732401,
+    76505717,
+    1355760021,
+    647615557,
+    1355334649,
+    2302903366
+   ]
+  },
+  {
+   "capacities": [
+    2636045508,
+    3729336204,
+    2700572561,
+    1170290577
+   ],
+   "total": 1455728957,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0002",
+    "k-0103"
+   ],
+   "shares": [
+    374880421,
+    530360770,
+    384057019,
+    166430747
+   ]
+  },
+  {
+   "capacities": [
+    1787746891,
+    3560861694
+   ],
+   "total": 1992317428,
+   "keys": [
+    "k-0200",
+    "k-0001"
+   ],
+   "shares": [
+    665922591,
+    1326394837
+   ]
+  },
+  {
+   "capacities": [
+    1416940353,
+    2955914242,
+    2287255082,
+    1014837324,
+    1584306495,
+    1708406879
+   ],
+   "total": 81887469,
+   "keys": [
+    "k-0100",
+    "k-0101",
+    "k-0202",
+    "k-0103",
+    "k-0104",
+    "k-0305"
+   ],
+   "shares": [
+    10579253,
+    22069642,
+    17077255,
+    7577045,
+    11828854,
+    12755420
+   ]
+  },
+  {
+   "capacities": [
+    2554427135,
+    2074452400,
+    2429744702,
+    209847696,
+    363195047,
+    2885376565
+   ],
+   "total": 7922217198,
+   "keys": [
+    "k-0300",
+    "k-0001",
+    "k-0202",
+    "k-0203",
+    "k-0304",
+    "k-0205"
+   ],
+   "shares": [
+    1924183968,
+    1562631400,
+    1830263912,
+    158072848,
+    273585446,
+    2173479624
+   ]
+  },
+  {
+   "capacities": [
+    528094671,
+    295970422
+   ],
+   "total": 487230354,
+   "keys": [
+    "k-0300",
+    "k-0301"
+   ],
+   "shares": [
+    312237171,
+    174993183
+   ]
+  }
+ ],
+ "splits": [
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 450184
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2039848
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 619871
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 482661
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 2908234
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 833444
+    }
+   ],
+   "fees": 28515,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 448434,
+     "fees_sats": 1750
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2031917,
+     "fees_sats": 7931
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 617461,
+     "fees_sats": 2410
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 480784,
+     "fees_sats": 1877
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 2896927,
+     "fees_sats": 11307
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 830204,
+     "fees_sats": 3240
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 831985
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1257522
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2755089
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 5477
+    }
+   ],
+   "fees": 921,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 831827,
+     "fees_sats": 158
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1257283,
+     "fees_sats": 239
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2754566,
+     "fees_sats": 523
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 5476,
+     "fees_sats": 1
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2500164
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2751083
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1679736
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2817755
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1508958
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 1009622
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 1220171
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 2343198
+    }
+   ],
+   "fees": 20660,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2496901,
+     "fees_sats": 3263
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2747493,
+     "fees_sats": 3590
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1677544,
+     "fees_sats": 2192
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2814078,
+     "fees_sats": 3677
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1506989,
+     "fees_sats": 1969
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 1008304,
+     "fees_sats": 1318
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 1218578,
+     "fees_sats": 1593
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 2340140,
+     "fees_sats": 3058
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2082387
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2183877
+    }
+   ],
+   "fees": 22896,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2071211,
+     "fees_sats": 11176
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2172157,
+     "fees_sats": 11720
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 915665
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2190677
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2957220
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2584989
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1054810
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 1290854
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 624150
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 1930671
+    }
+   ],
+   "fees": 14983,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 914652,
+     "fees_sats": 1013
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2188254,
+     "fees_sats": 2423
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2953950,
+     "fees_sats": 3270
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2582130,
+     "fees_sats": 2859
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1053644,
+     "fees_sats": 1166
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 1289427,
+     "fees_sats": 1427
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 623460,
+     "fees_sats": 690
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 1928536,
+     "fees_sats": 2135
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2205233
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2371033
+    }
+   ],
+   "fees": 24028,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2193654,
+     "fees_sats": 11579
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2358584,
+     "fees_sats": 12449
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1727864
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2663902
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 498632
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2919258
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 389418
+    }
+   ],
+   "fees": 29413,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1721665,
+     "fees_sats": 6199
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2654346,
+     "fees_sats": 9556
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 496843,
+     "fees_sats": 1789
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2908786,
+     "fees_sats": 10472
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 388021,
+     "fees_sats": 1397
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 37491
+    }
+   ],
+   "fees": 29846,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 7645,
+     "fees_sats": 29846
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2369773
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2252546
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 968946
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2655393
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 600394
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 2867319
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 2786485
+    }
+   ],
+   "fees": 24559,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2365759,
+     "fees_sats": 4014
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2248731,
+     "fees_sats": 3815
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 967305,
+     "fees_sats": 1641
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2650896,
+     "fees_sats": 4497
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 599377,
+     "fees_sats": 1017
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 2862463,
+     "fees_sats": 4856
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 2781766,
+     "fees_sats": 4719
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1817780
+    }
+   ],
+   "fees": 18275,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1799505,
+     "fees_sats": 18275
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2195760
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1085326
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2979869
+    }
+   ],
+   "fees": 19915,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2188776,
+     "fees_sats": 6984
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1081874,
+     "fees_sats": 3452
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2970390,
+     "fees_sats": 9479
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2990004
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2946219
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 28154
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2914448
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1531738
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 952533
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 2713976
+    }
+   ],
+   "fees": 12998,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2987243,
+     "fees_sats": 2761
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2943499,
+     "fees_sats": 2720
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 28128,
+     "fees_sats": 26
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2911757,
+     "fees_sats": 2691
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1530324,
+     "fees_sats": 1414
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 951653,
+     "fees_sats": 880
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 2711470,
+     "fees_sats": 2506
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 89664
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 133560
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2411506
+    }
+   ],
+   "fees": 2106,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 89592,
+     "fees_sats": 72
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 133453,
+     "fees_sats": 107
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2409579,
+     "fees_sats": 1927
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1151115
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1552077
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1580606
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 94956
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1857894
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 1033005
+    }
+   ],
+   "fees": 28418,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1146615,
+     "fees_sats": 4500
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1546010,
+     "fees_sats": 6067
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1574427,
+     "fees_sats": 6179
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 94585,
+     "fees_sats": 371
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1850631,
+     "fees_sats": 7263
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 1028967,
+     "fees_sats": 4038
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 981510
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2443198
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2741649
+    }
+   ],
+   "fees": 19973,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 978331,
+     "fees_sats": 3179
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2435284,
+     "fees_sats": 7914
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2732769,
+     "fees_sats": 8880
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 975618
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1019167
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 783704
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 1225333
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1338122
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 2129401
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 1619793
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 1655375
+    }
+   ],
+   "fees": 8224,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 974871,
+     "fees_sats": 747
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1018387,
+     "fees_sats": 780
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 783104,
+     "fees_sats": 600
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 1224395,
+     "fees_sats": 938
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1337098,
+     "fees_sats": 1024
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 2127772,
+     "fees_sats": 1629
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 1618554,
+     "fees_sats": 1239
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 1654108,
+     "fees_sats": 1267
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 980649
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2273516
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2201807
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2490144
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1227330
+    }
+   ],
+   "fees": 17879,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 978738,
+     "fees_sats": 1911
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2269085,
+     "fees_sats": 4431
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2197515,
+     "fees_sats": 4292
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2485291,
+     "fees_sats": 4853
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1224938,
+     "fees_sats": 2392
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 102336
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 582631
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 39528
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 1326922
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 646034
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 2080781
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 2573737
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 292612
+    }
+   ],
+   "fees": 4648,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 102274,
+     "fees_sats": 62
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 582277,
+     "fees_sats": 354
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 39504,
+     "fees_sats": 24
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 1326115,
+     "fees_sats": 807
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 645641,
+     "fees_sats": 393
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 2079516,
+     "fees_sats": 1265
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 2572172,
+     "fees_sats": 1565
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 292434,
+     "fees_sats": 178
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1382011
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1964781
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 9762
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 1458765
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 332637
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 2709953
+    }
+   ],
+   "fees": 18402,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1378774,
+     "fees_sats": 3237
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1960180,
+     "fees_sats": 4601
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 9739,
+     "fees_sats": 23
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 1455349,
+     "fees_sats": 3416
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 331858,
+     "fees_sats": 779
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 2703607,
+     "fees_sats": 6346
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2735326
+    }
+   ],
+   "fees": 562,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2734764,
+     "fees_sats": 562
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1400656
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 894972
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2671866
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 1585046
+    }
+   ],
+   "fees": 1408,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1400355,
+     "fees_sats": 301
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 894780,
+     "fees_sats": 192
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2671292,
+     "fees_sats": 574
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 1584705,
+     "fees_sats": 341
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 435647
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 25080
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2134704
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 121877
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 2827283
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 490417
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 642939
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 700608
+    }
+   ],
+   "fees": 16688,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 434662,
+     "fees_sats": 985
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 25023,
+     "fees_sats": 57
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2129876,
+     "fees_sats": 4828
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 121601,
+     "fees_sats": 276
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 2820889,
+     "fees_sats": 6394
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 489308,
+     "fees_sats": 1109
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 641485,
+     "fees_sats": 1454
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 699023,
+     "fees_sats": 1585
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 632131
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2975453
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2583720
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2562332
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 2059344
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 572486
+    }
+   ],
+   "fees": 441,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 632106,
+     "fees_sats": 25
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2975338,
+     "fees_sats": 115
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2583620,
+     "fees_sats": 100
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2562233,
+     "fees_sats": 99
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 2059264,
+     "fees_sats": 80
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 572464,
+     "fees_sats": 22
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1399012
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1409534
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1406354
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 1603169
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1487558
+    }
+   ],
+   "fees": 16754,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1395804,
+     "fees_sats": 3208
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1406301,
+     "fees_sats": 3233
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1403129,
+     "fees_sats": 3225
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 1599492,
+     "fees_sats": 3677
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1484147,
+     "fees_sats": 3411
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2185569
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1958444
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 726968
+    }
+   ],
+   "fees": 19742,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2176711,
+     "fees_sats": 8858
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1950506,
+     "fees_sats": 7938
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 724022,
+     "fees_sats": 2946
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 813798
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2343386
+    }
+   ],
+   "fees": 3070,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 813007,
+     "fees_sats": 791
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2341107,
+     "fees_sats": 2279
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2077062
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 945284
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2539606
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 754324
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 94517
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 1407345
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 2621306
+    }
+   ],
+   "fees": 17615,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2073557,
+     "fees_sats": 3505
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 943689,
+     "fees_sats": 1595
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2535321,
+     "fees_sats": 4285
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 753051,
+     "fees_sats": 1273
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 94358,
+     "fees_sats": 159
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 1404970,
+     "fees_sats": 2375
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 2616883,
+     "fees_sats": 4423
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1357771
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1911689
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2372459
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 867970
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 875373
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 327470
+    }
+   ],
+   "fees": 20910,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1354090,
+     "fees_sats": 3681
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1906506,
+     "fees_sats": 5183
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2366027,
+     "fees_sats": 6432
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 865617,
+     "fees_sats": 2353
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 873000,
+     "fees_sats": 2373
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 326582,
+     "fees_sats": 888
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2486971
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2610940
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1413247
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2638214
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 2310203
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 2814809
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 2477265
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 1264964
+    }
+   ],
+   "fees": 16533,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2484689,
+     "fees_sats": 2282
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2608544,
+     "fees_sats": 2396
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1411950,
+     "fees_sats": 1297
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2635793,
+     "fees_sats": 2421
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 2308083,
+     "fees_sats": 2120
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 2812226,
+     "fees_sats": 2583
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 2474992,
+     "fees_sats": 2273
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 1263803,
+     "fees_sats": 1161
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2368195
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1183005
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2952677
+    }
+   ],
+   "fees": 9705,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2364661,
+     "fees_sats": 3534
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1181240,
+     "fees_sats": 1765
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2948271,
+     "fees_sats": 4406
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2016456
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2641549
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2028836
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 1286149
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 2370362
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 2954680
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 1679416
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 2756524
+    }
+   ],
+   "fees": 1973,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2016232,
+     "fees_sats": 224
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2641255,
+     "fees_sats": 294
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2028610,
+     "fees_sats": 226
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 1286006,
+     "fees_sats": 143
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 2370098,
+     "fees_sats": 264
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 2954351,
+     "fees_sats": 329
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 1679229,
+     "fees_sats": 187
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 2756218,
+     "fees_sats": 306
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 965659
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 855111
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1073637
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 780433
+    }
+   ],
+   "fees": 9368,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 963197,
+     "fees_sats": 2462
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 852931,
+     "fees_sats": 2180
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1070900,
+     "fees_sats": 2737
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 778444,
+     "fees_sats": 1989
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 489689
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2693935
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1294878
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2375177
+    }
+   ],
+   "fees": 4338,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 489379,
+     "fees_sats": 310
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2692230,
+     "fees_sats": 1705
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1294058,
+     "fees_sats": 820
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2373674,
+     "fees_sats": 1503
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2810133
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2615476
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1233046
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 40316
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 2097873
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 1248010
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 2782655
+    }
+   ],
+   "fees": 24517,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2804762,
+     "fees_sats": 5371
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2610477,
+     "fees_sats": 4999
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1230689,
+     "fees_sats": 2357
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 40239,
+     "fees_sats": 77
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 2093863,
+     "fees_sats": 4010
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 1245625,
+     "fees_sats": 2385
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 2777337,
+     "fees_sats": 5318
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1624799
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1102044
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 1218550
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 2711250
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 685813
+    }
+   ],
+   "fees": 20495,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1620264,
+     "fees_sats": 4535
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1098968,
+     "fees_sats": 3076
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 1215148,
+     "fees_sats": 3402
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 2703682,
+     "fees_sats": 7568
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 683899,
+     "fees_sats": 1914
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1166466
+    }
+   ],
+   "fees": 22439,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1144027,
+     "fees_sats": 22439
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 1952754
+    }
+   ],
+   "fees": 3411,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 1949343,
+     "fees_sats": 3411
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 880089
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2700428
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 2938344
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 875673
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 99506
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 1929017
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 1205358
+    }
+   ],
+   "fees": 11006,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 879178,
+     "fees_sats": 911
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2697632,
+     "fees_sats": 2796
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 2935301,
+     "fees_sats": 3043
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 874766,
+     "fees_sats": 907
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 99403,
+     "fees_sats": 103
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 1927019,
+     "fees_sats": 1998
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 1204110,
+     "fees_sats": 1248
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 129188
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 2547047
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 875431
+    }
+   ],
+   "fees": 9934,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 128827,
+     "fees_sats": 361
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 2539923,
+     "fees_sats": 7124
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 872982,
+     "fees_sats": 2449
+    }
+   ]
+  },
+  {
+   "gross": [
+    {
+     "purchaseId": "purchase-0000",
+     "grossSats": 2274172
+    },
+    {
+     "purchaseId": "purchase-0001",
+     "grossSats": 1067165
+    },
+    {
+     "purchaseId": "purchase-0002",
+     "grossSats": 613265
+    },
+    {
+     "purchaseId": "purchase-0003",
+     "grossSats": 791090
+    },
+    {
+     "purchaseId": "purchase-0004",
+     "grossSats": 1468780
+    },
+    {
+     "purchaseId": "purchase-0005",
+     "grossSats": 425816
+    },
+    {
+     "purchaseId": "purchase-0006",
+     "grossSats": 1011951
+    },
+    {
+     "purchaseId": "purchase-0007",
+     "grossSats": 1690447
+    }
+   ],
+   "fees": 10799,
+   "allocations": [
+    {
+     "purchase_id": "purchase-0000",
+     "sats": 2271543,
+     "fees_sats": 2629
+    },
+    {
+     "purchase_id": "purchase-0001",
+     "sats": 1065932,
+     "fees_sats": 1233
+    },
+    {
+     "purchase_id": "purchase-0002",
+     "sats": 612556,
+     "fees_sats": 709
+    },
+    {
+     "purchase_id": "purchase-0003",
+     "sats": 790176,
+     "fees_sats": 914
+    },
+    {
+     "purchase_id": "purchase-0004",
+     "sats": 1467082,
+     "fees_sats": 1698
+    },
+    {
+     "purchase_id": "purchase-0005",
+     "sats": 425324,
+     "fees_sats": 492
+    },
+    {
+     "purchase_id": "purchase-0006",
+     "sats": 1010781,
+     "fees_sats": 1170
+    },
+    {
+     "purchase_id": "purchase-0007",
+     "sats": 1688493,
+     "fees_sats": 1954
+    }
+   ]
+  }
+ ]
+}

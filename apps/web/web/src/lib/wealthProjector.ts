@@ -1,4 +1,4 @@
-import type { Purchase, Utxo } from "./appData";
+import type { Purchase, PurchaseGroup, Utxo } from "./appData";
 import {
   addMonthsUtc,
   cagrProjectedPriceUsd,
@@ -7,7 +7,9 @@ import {
   powerLawBandPriceUsd,
   type PowerLawBand,
 } from "./bitcoinPowerLaw";
-import { spendableSatsFromUtxos, computeCagrPct } from "./summaryFilters";
+import { investedUsdFromUtxos, purchasesByGroupId } from "./costBasis";
+import { computeCagrPct, costFlows, spendableSatsFromUtxos } from "./summaryFilters";
+import { buildTaxLotsForUtxo } from "./taxLotMath";
 import { unspentUtxos, unspentUtxosInFund } from "./taxImpactCalculator";
 
 const MS_PER_DAY = 86_400_000;
@@ -353,6 +355,7 @@ export function wealthScopeMetrics(input: {
   utxos: Utxo[];
   spends: Parameters<typeof unspentUtxos>[1];
   purchases: Purchase[];
+  purchaseGroups: PurchaseGroup[];
   fundId: string | null;
   spotUsd: number;
 }): {
@@ -366,28 +369,12 @@ export function wealthScopeMetrics(input: {
     ? unspentUtxosInFund(input.fundId, input.utxos, input.spends)
     : unspentUtxos(input.utxos, input.spends);
   const startingSats = spendableSatsFromUtxos(pool);
-  const groupIds = new Set(
-    pool
-      .map((utxo) => utxo.group_id?.trim())
-      .filter((id): id is string => !!id),
-  );
-  const scopedPurchases =
-    groupIds.size > 0
-      ? input.purchases.filter(
-          (purchase) =>
-            purchase.group_id != null && groupIds.has(purchase.group_id.trim()),
-        )
-      : input.purchases;
-  const investedUsd = scopedPurchases.reduce(
-    (sum, purchase) =>
-      sum + purchase.btc_amount_sats * (purchase.btc_price_usd / SATS_PER_BTC),
-    0,
-  );
+  const byGroup = purchasesByGroupId(input.purchases, input.purchaseGroups);
+  const investedUsd = investedUsdFromUtxos(pool, byGroup);
   const currentValueUsd = (startingSats / SATS_PER_BTC) * input.spotUsd;
   const { cagrPct, cagrSpanDays } = computeCagrPct(
     currentValueUsd,
-    investedUsd,
-    scopedPurchases,
+    costFlows(pool.flatMap((utxo) => buildTaxLotsForUtxo(utxo, byGroup))),
   );
   return {
     startingSats,

@@ -20,7 +20,7 @@ import {
 import { unspentUtxos } from "../../lib/taxImpactCalculator";
 import { spendableSatsFromUtxos } from "../../lib/summaryFilters";
 import { wealthScopeMetrics } from "../../lib/wealthProjector";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 function parseTargetInput(raw: string): number | null {
   const value = raw.replace(/,/g, "").replace(/%/g, "").trim();
@@ -45,7 +45,7 @@ export function SavingsGoalRoute() {
     loading,
     syncing,
     syncError,
-  } = useRelayData();
+  } = useHouseholdData();
   const { usd: spotUsd } = useBtcPrice();
   const { formatAmount } = useBtcUnit();
 
@@ -66,6 +66,7 @@ export function SavingsGoalRoute() {
       utxos,
       spends,
       purchases: [],
+      purchaseGroups: [],
       fundId: null,
       spotUsd,
     });
@@ -142,7 +143,7 @@ export function SavingsGoalRoute() {
       await saveSavingsGoals([...savingsGoals, goal]);
       setName("");
       setTargetStr("");
-      setSavedMessage("Goal saved to relay.");
+      setSavedMessage("Goal saved.");
     } catch {
       setFormError("Could not save goal.");
     }
@@ -202,7 +203,7 @@ export function SavingsGoalRoute() {
               detail={
                 goalProgress.filter((row) => row.isComplete).length > 0
                   ? `${goalProgress.filter((row) => row.isComplete).length} complete`
-                  : "Relay-synced across devices"
+                  : "Kept on your server"
               }
             />
             <MetricCard
@@ -369,9 +370,9 @@ export function SavingsGoalRoute() {
           </section>
 
           <p className="text-xs text-onSurfaceVariant">
-            Progress uses spendable sats from unspent UTXOs (amount minus on-chain fees).
-            USD targets mark to market at the current spot price. Goals sync via your relay —
-            not financial advice.
+            Progress uses{" "}
+            every sat held in unspent UTXOs.
+            {" "}USD targets mark to market at the current spot price. Not financial advice.
           </p>
         </div>
       )}

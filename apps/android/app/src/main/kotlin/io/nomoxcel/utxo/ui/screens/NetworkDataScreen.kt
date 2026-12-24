@@ -37,13 +37,15 @@ import io.nomoxcel.utxo.data.BitcoinNetworkService
 import io.nomoxcel.utxo.data.BitcoinNetworkStats
 import io.nomoxcel.utxo.data.BtcUsdHistoryPoint
 import io.nomoxcel.utxo.data.Purchase
+import io.nomoxcel.utxo.data.PurchaseGroup
+import io.nomoxcel.utxo.data.coinsMinedBy
+import io.nomoxcel.utxo.data.server.HighestPrice
 import io.nomoxcel.utxo.data.Utxo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
-import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -57,18 +59,13 @@ private val athDateFormat = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US
 fun NetworkDataScreen(
     utxos: List<Utxo>,
     purchases: List<Purchase>,
+    purchaseGroups: List<PurchaseGroup>,
     fetchBtcHistory: suspend (minStartTimeMillis: Long) -> List<BtcUsdHistoryPoint>?,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    /**
-     * The same price the top bar is showing, sourced from [io.nomoxcel.utxo.data.BtcPriceService]
-     * (CoinGecko -> Binance -> on-disk cache). Used as the primary source on this screen so that
-     * "tap top-bar price -> see price on detail page" is consistent. The freshly-fetched
-     * [BitcoinNetworkStats.btcPriceUsd] from [BitcoinNetworkService] (single, un-cached
-     * CoinGecko call) is only used as a fallback for users that opened this screen before any
-     * top-bar price had loaded.
-     */
-    headerBtcPriceUsd: Double? = null,
+    /** The price in the top bar, which comes from the person's own server. */
+    priceUsd: Double? = null,
+    highest: suspend () -> HighestPrice? = { null },
 ) {
     val service = remember { BitcoinNetworkService() }
     var stats by remember { mutableStateOf<BitcoinNetworkStats?>(null) }
@@ -76,19 +73,21 @@ fun NetworkDataScreen(
     var statsError by remember { mutableStateOf<String?>(null) }
     var statsRefreshKey by remember { mutableStateOf(0) }
 
-    val historyStartMs = remember(utxos, purchases) { globalUtxoHistoryStartMillis(utxos, purchases) }
+    val historyStartMs = remember(utxos, purchases, purchaseGroups) { chartHistoryStartMillis(SummaryChartFilterContext(null, emptySet(), emptySet(), purchases, utxos, emptyList(), purchaseGroups)) }
     var priceHistoryLoading by remember { mutableStateOf(true) }
     var priceHistoryError by remember { mutableStateOf<String?>(null) }
     var priceHistory by remember { mutableStateOf<List<BtcUsdHistoryPoint>?>(null) }
+    var top by remember { mutableStateOf<HighestPrice?>(null) }
+    LaunchedEffect(priceUsd) { top = highest() }
     var showAthDaysSince by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(statsRefreshKey, headerBtcPriceUsd) {
+    LaunchedEffect(statsRefreshKey) {
         while (true) {
             val fetched = withContext(Dispatchers.IO) { service.fetchNetworkStats() }
             stats = fetched
             statsLoading = false
-            statsError = networkStatsErrorMessage(fetched, headerBtcPriceUsd)
-            delay(30_000)
+            statsError = if (fetched.hasData()) null else "Block height, fees and hashrate could not be loaded. They come from mempool.space, so this phone needs the internet for them."
+            delay(60_000)
         }
     }
 
@@ -99,7 +98,7 @@ fun NetworkDataScreen(
         val h = withContext(Dispatchers.IO) { fetchBtcHistory(historyStartMs) }
         if (h.isNullOrEmpty()) {
             priceHistoryError = if (h == null) {
-                "Could not load BTC price history. Try again later."
+                "No price history on this phone yet. It comes from your server; try again when it can be reached."
             } else {
                 "No price data returned."
             }
@@ -136,15 +135,11 @@ fun NetworkDataScreen(
         }
         Spacer(modifier = Modifier.height(16.dp))
 
-        val displayedPrice = headerBtcPriceUsd ?: stats?.btcPriceUsd
-        val displayedSatsPerUsd = displayedPrice?.takeIf { it > 0 }?.let { 100_000_000.0 / it }
-            ?: stats?.satsPerUsd
-        val athDate = remember(stats?.btcAllTimeHighDate) { stats?.btcAllTimeHighDate?.let(::parseAthDate) }
-        val athDaysSince = remember(athDate) {
-            athDate?.let { ChronoUnit.DAYS.between(it, LocalDate.now(ZoneOffset.UTC)).coerceAtLeast(0) }
-        }
+        // Today can be higher than any whole day kept so far.
+        val record = priceUsd?.takeIf { it > (top?.usd ?: 0.0) }?.let { HighestPrice(it, LocalDate.now(ZoneOffset.UTC)) } ?: top
+        val athDaysSince = record?.let { ChronoUnit.DAYS.between(it.day, LocalDate.now(ZoneOffset.UTC)).coerceAtLeast(0) }
         Text(
-            text = displayedPrice?.let { "$${btcPriceFormat.format(it)}" } ?: "—",
+            text = priceUsd?.let { "$${btcPriceFormat.format(it)}" } ?: "—",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
@@ -180,19 +175,18 @@ fun NetworkDataScreen(
             }
         }
 
-        NetworkStatRow("Sats / USD", displayedSatsPerUsd?.let { String.format(Locale.US, "%,.0f", it) } ?: "—")
-        NetworkStatRow("Market cap (USD)", stats?.marketCapUsdTrillions?.let { String.format(Locale.US, "%.2f T", it) } ?: "—")
-        NetworkStatRow("All time high price", stats?.btcAllTimeHighUsd?.let { "$${btcPriceFormat.format(it)}" } ?: "—")
+        NetworkStatRow("Sats / USD", priceUsd?.takeIf { it > 0 }?.let { 100_000_000.0 / it }?.let { String.format(Locale.US, "%,.0f", it) } ?: "—")
+        NetworkStatRow("Market cap (USD)", stats?.blockHeight?.let { h -> priceUsd?.let { it * coinsMinedBy(h) / 1e12 } }?.let { String.format(Locale.US, "%.2f T", it) } ?: "—")
+        NetworkStatRow("Highest daily price", record?.let { "$${btcPriceFormat.format(it.usd)}" } ?: "—")
         NetworkStatRow(
-            label = if (showAthDaysSince) "Days since ATH" else "All time high date",
+            label = if (showAthDaysSince) "Days since highest price" else "Date of highest price",
             value = if (showAthDaysSince) {
                 athDaysSince?.let { String.format(Locale.US, "%,d days", it) } ?: "—"
             } else {
-                athDate?.format(athDateFormat) ?: "—"
+                record?.day?.format(athDateFormat) ?: "—"
             },
-            onClick = athDate?.let { { showAthDaysSince = !showAthDaysSince } }
+            onClick = record?.let { { showAthDaysSince = !showAthDaysSince } }
         )
-        NetworkStatRow("Bitcoin in gold (oz/BTC)", stats?.btcPerGoldOz?.let { String.format(Locale.US, "%.4f", it) } ?: "—")
         NetworkStatRow("Block height", stats?.blockHeight?.let { String.format(Locale.US, "%,d", it) } ?: "—")
         NetworkStatRow("Mempool tx count", stats?.mempoolTxCount?.let { String.format(Locale.US, "%,d", it) } ?: "—")
         NetworkStatRow("Fee (high priority)", stats?.feeHighPrioritySatsPerVb?.let { String.format(Locale.US, "%d sats/vB", it) } ?: "—")
@@ -215,7 +209,7 @@ fun NetworkDataScreen(
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "Spot price from cached and network data. Window starts from your oldest UTXO (received date, purchase group, or block height estimate), up to ~5 years back. Tap or drag the chart to inspect a date.",
+            text = "Daily prices from your server, since your oldest coin was bought. Tap or drag the chart to inspect a date.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -297,25 +291,4 @@ private fun NetworkStatRow(
             )
         }
     }
-}
-
-private fun parseAthDate(raw: String): LocalDate? {
-    runCatching { LocalDate.ofInstant(Instant.parse(raw), ZoneOffset.UTC) }.getOrNull()?.let { return it }
-    return runCatching { LocalDate.parse(raw.take(10)) }.getOrNull()
-}
-
-private fun networkStatsErrorMessage(stats: BitcoinNetworkStats, headerBtcPriceUsd: Double?): String? {
-    if (stats.hasOnChainData()) return null
-    val hasPrice = headerBtcPriceUsd != null || stats.btcPriceUsd != null
-    if (hasPrice) {
-        return "On-chain stats (block height, fees, hashrate) could not be reached. " +
-            "These come from the public internet (mempool.space / blockstream.info), not your Nostr relay. " +
-            "If WireGuard sends all traffic through home, check that VPN clients can reach the public internet."
-    }
-    if (!stats.hasDisplayableData()) {
-        return "Could not load network stats. These use public APIs (CoinGecko, mempool.space), " +
-            "not your Start9 relay. If WireGuard routes all traffic through home, try split tunneling " +
-            "or confirm VPN clients have outbound internet access."
-    }
-    return null
 }

@@ -71,7 +71,7 @@ fun ToolsHubScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "Plan, project, and estimate — synced with your relay data.",
+                "Plan, project, and estimate — worked out from your own records.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

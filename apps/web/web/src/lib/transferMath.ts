@@ -65,14 +65,6 @@ export type ApplyTransferResult = {
   nextPurchases: Purchase[];
 };
 
-export type ReverseTransferResult = {
-  restoredUtxos: Utxo[];
-  nextUtxos: Utxo[];
-  nextGroups: PurchaseGroup[];
-  nextPurchases: Purchase[];
-  nextTransfers: Transfer[];
-};
-
 export function assertUniqueActiveGroupOwnership(utxos: Utxo[]): void {
   const ownerByGroup = new Map<string, string>();
   for (const utxo of utxos) {
@@ -461,23 +453,6 @@ function snapshotSource(
   };
 }
 
-function restoreUtxoFromSource(source: TransferSource): Utxo {
-  return {
-    id: source.utxo_id,
-    txid: source.txid,
-    vout: source.vout,
-    amount_sats: source.amount_sats,
-    address: source.address ?? null,
-    wallet_id: source.wallet_id ?? null,
-    group_id: source.group_id ?? null,
-    cost_basis_usd: source.cost_basis_usd ?? null,
-    received_at: source.received_at ?? null,
-    fund_id: source.fund_id ?? null,
-    label: source.label ?? null,
-    fees_sats: null,
-  };
-}
-
 function groupFromDestinationAllocations(
   groupId: string,
   allocations: TransferAllocation[],
@@ -516,7 +491,6 @@ export function buildTransferResult(
   purchases: Purchase[],
   input: ApplyTransferInput,
   wallets: Wallet[] = [],
-  transfers: Transfer[] = [],
 ): ApplyTransferResult {
   assertUniqueActiveGroupOwnership(utxos);
   if (new Set(input.sourceUtxoIds).size !== input.sourceUtxoIds.length) {
@@ -533,7 +507,6 @@ export function buildTransferResult(
     if (!utxo) {
       throw new Error(`UTXO ${id} not found in active list`);
     }
-    assertCanTransferUtxo(utxo, transfers);
     assertSafeSats(utxo.amount_sats, `UTXO ${id} amount`);
     sources.push(utxo);
   }
@@ -816,176 +789,6 @@ export function isPendingUtxo(utxo: Pick<Utxo, "id" | "txid">): boolean {
     utxo.id.trim().toLowerCase().startsWith("pending#");
 }
 
-/** True when this coin is the still-unlinked output of a recorded transfer. */
-export function isUnfinalizedTransferDestination(
-  utxo: Pick<Utxo, "id" | "txid">,
-  transfers: Transfer[],
-): boolean {
-  return transfers.some(
-    (transfer) =>
-      transfer.destination.utxo_id === utxo.id &&
-      (transfer.destination.txid.trim().toLowerCase() === "pending" ||
-        isPendingUtxo(utxo)),
-  );
-}
-
-export function canSelectUtxoForTransfer(
-  utxo: Pick<Utxo, "id" | "txid">,
-  transfers: Transfer[],
-): boolean {
-  return !isUnfinalizedTransferDestination(utxo, transfers);
-}
-
-export function assertCanTransferUtxo(
-  utxo: Pick<Utxo, "id" | "txid">,
-  transfers: Transfer[],
-): void {
-  if (!isUnfinalizedTransferDestination(utxo, transfers)) return;
-  throw new Error(
-    `Pending UTXO ${utxo.id} cannot be transferred until its original transfer destination is finalized.`,
-  );
-}
-
-export function assertFinalizedUtxo(
-  utxo: Utxo,
-  action: "transfer" | "spend",
-  transfers: Transfer[] = [],
-): void {
-  if (action === "transfer") {
-    assertCanTransferUtxo(utxo, transfers);
-    return;
-  }
-  if (!isPendingUtxo(utxo)) return;
-  throw new Error(
-    `Pending UTXO ${utxo.id} cannot be spent until its original transfer destination is finalized.`,
-  );
-}
-
-function utxoFromTransferOutput(
-  output: TransferDestination,
-  purchases: Purchase[],
-  receivedAt: string,
-  feesSats: number,
-): Utxo {
-  return {
-    id: output.utxo_id,
-    txid: output.txid,
-    vout: output.vout,
-    amount_sats: output.amount_sats,
-    label: output.label ?? null,
-    wallet_id: output.wallet_id ?? null,
-    address: output.address ?? null,
-    cost_basis_usd: costBasisUsdPerBtcFromLots(
-      output.allocations
-        .filter((allocation) => allocation.sats > 0)
-        .map((allocation) => ({
-          purchaseId: allocation.purchase_id,
-          sats: allocation.sats,
-          priceUsdPerBtc:
-            allocation.purchase_id == null
-              ? null
-              : purchases.find(
-                  (purchase) => purchase.id === allocation.purchase_id,
-                )?.btc_price_usd ?? null,
-          acquiredAt: allocation.acquired_at ?? null,
-          basisUsdTotal: allocation.basis_usd_total ?? null,
-          isFallback: Boolean(allocation.is_fallback),
-        })),
-    ),
-    fees_sats: feesSats,
-    group_id: output.group_id,
-    received_at: receivedAt,
-    fund_id: output.fund_id ?? null,
-  };
-}
-
-export function reconcileTransferProjection(
-  transfer: Transfer,
-  utxos: Utxo[],
-  groups: PurchaseGroup[],
-  purchases: Purchase[],
-): ApplyTransferResult {
-  assertUniqueActiveGroupOwnership(utxos);
-  const sourceIds = new Set(transfer.sources.map((source) => source.utxo_id));
-  const outputIds = new Set(transferOutputIds(transfer));
-  const destFees = transfer.destination.allocations.reduce(
-    (sum, allocation) => sum + (allocation.fees_sats ?? 0),
-    0,
-  );
-  const changeFees =
-    transfer.change?.allocations.reduce(
-      (sum, allocation) => sum + (allocation.fees_sats ?? 0),
-      0,
-    ) ?? 0;
-  const destinationUtxo = utxoFromTransferOutput(
-    transfer.destination,
-    purchases,
-    transfer.transfer_date,
-    destFees,
-  );
-  const changeUtxo = transfer.change
-    ? utxoFromTransferOutput(
-        transfer.change,
-        purchases,
-        transfer.sources[0]?.received_at ?? transfer.transfer_date,
-        changeFees,
-      )
-    : null;
-  const nextUtxos = [
-    ...utxos.filter(
-      (utxo) => !sourceIds.has(utxo.id) && !outputIds.has(utxo.id),
-    ),
-    destinationUtxo,
-    ...(changeUtxo ? [changeUtxo] : []),
-  ];
-  assertUniqueActiveGroupOwnership(nextUtxos);
-  const activeGroupIds = new Set(
-    nextUtxos.map((utxo) => utxo.group_id).filter((id): id is string => !!id),
-  );
-  const sourceGroupIds = new Set(
-    transfer.sources
-      .map((source) => source.group_id)
-      .filter((id): id is string => !!id),
-  );
-  const destinationGroup = groupFromDestinationAllocations(
-    transfer.destination.group_id,
-    transfer.destination.allocations,
-    transfer.transfer_date,
-  );
-  const changeGroup = transfer.change
-    ? groupFromDestinationAllocations(
-        transfer.change.group_id,
-        transfer.change.allocations,
-        transfer.sources[0]?.received_at ?? transfer.transfer_date,
-      )
-    : null;
-  const outputGroupIds = new Set(
-    [transfer.destination.group_id, transfer.change?.group_id].filter(
-      (id): id is string => !!id,
-    ),
-  );
-  const nextGroups = [
-    ...groups.filter(
-      (group) =>
-        !outputGroupIds.has(group.id) &&
-        (!sourceGroupIds.has(group.id) || activeGroupIds.has(group.id)),
-    ),
-    destinationGroup,
-    ...(changeGroup ? [changeGroup] : []),
-  ];
-  return {
-    transfer: { ...transfer, status: "committed" },
-    destinationUtxo,
-    destinationGroup,
-    changeUtxo,
-    changeGroup,
-    removedUtxoIds: [...sourceIds],
-    nextUtxos,
-    nextGroups,
-    nextPurchases: syncAllPurchaseGroupIds(purchases, nextGroups),
-  };
-}
-
 export function canReverseTransfer(
   transfer: Transfer,
   utxos: Utxo[],
@@ -1037,95 +840,6 @@ export function canReverseTransfer(
   }
 
   return { ok: true };
-}
-
-export function reverseTransfer(
-  transfer: Transfer,
-  utxos: Utxo[],
-  groups: PurchaseGroup[],
-  purchases: Purchase[],
-  transfers: Transfer[],
-  spends: Spend[],
-): ReverseTransferResult {
-  const guard = canReverseTransfer(transfer, utxos, transfers, spends);
-  if (!guard.ok) {
-    throw new Error(guard.reason);
-  }
-
-  const outputIds = new Set(transferOutputIds(transfer));
-  const outputGroupIds = new Set(
-    [transfer.destination.group_id, transfer.change?.group_id].filter(
-      (id): id is string => !!id,
-    ),
-  );
-  const restoredUtxos = transfer.sources.map(restoreUtxoFromSource);
-  const nextUtxos = [
-    ...utxos.filter((utxo) => !outputIds.has(utxo.id)),
-    ...restoredUtxos,
-  ];
-  const restoredSnapshots = new Map<string, PurchaseGroup>();
-  for (const source of transfer.sources) {
-    if (source.group_snapshot) {
-      restoredSnapshots.set(source.group_snapshot.id, structuredClone(source.group_snapshot));
-    }
-  }
-  const nextGroups = [
-    ...groups.filter(
-      (group) =>
-        !outputGroupIds.has(group.id) && !restoredSnapshots.has(group.id),
-    ),
-    ...restoredSnapshots.values(),
-  ];
-  const nextPurchases = syncAllPurchaseGroupIds(purchases, nextGroups);
-  const nextTransfers = transfers.filter((item) => item.id !== transfer.id);
-
-  return {
-    restoredUtxos,
-    nextUtxos,
-    nextGroups,
-    nextPurchases,
-    nextTransfers,
-  };
-}
-
-export function reconcileReverseProjection(
-  transfer: Transfer,
-  utxos: Utxo[],
-  groups: PurchaseGroup[],
-  purchases: Purchase[],
-  transfers: Transfer[],
-): ReverseTransferResult {
-  const restoredUtxos = transfer.sources.map(restoreUtxoFromSource);
-  const restoredIds = new Set(restoredUtxos.map((utxo) => utxo.id));
-  const outputIds = new Set(transferOutputIds(transfer));
-  const nextUtxos = [
-    ...utxos.filter(
-      (utxo) => !outputIds.has(utxo.id) && !restoredIds.has(utxo.id),
-    ),
-    ...restoredUtxos,
-  ];
-  const snapshots = new Map<string, PurchaseGroup>();
-  transfer.sources.forEach((source) => {
-    if (source.group_snapshot) snapshots.set(source.group_snapshot.id, source.group_snapshot);
-  });
-  const outputGroupIds = new Set(
-    [transfer.destination.group_id, transfer.change?.group_id].filter(
-      (id): id is string => !!id,
-    ),
-  );
-  const nextGroups = [
-    ...groups.filter(
-      (group) => !outputGroupIds.has(group.id) && !snapshots.has(group.id),
-    ),
-    ...snapshots.values(),
-  ];
-  return {
-    restoredUtxos,
-    nextUtxos,
-    nextGroups,
-    nextPurchases: syncAllPurchaseGroupIds(purchases, nextGroups),
-    nextTransfers: transfers.filter((item) => item.id !== transfer.id),
-  };
 }
 
 function assertSafeSats(value: number, label: string): void {

@@ -1,28 +1,7 @@
-import { api } from "./api";
-import { D_TAG_TAX_PROFILE, type TaxProfile } from "./appData";
+import type { TaxProfile } from "./appData";
 
-const PAYLOAD_VERSION = 3;
 const CURRENT_TAX_RULES_YEAR = 2026;
 const MAX_RATE_PCT = 100;
-
-type TaxProfilePayload = {
-  v: number;
-  updated_at: string;
-  filing_status: TaxProfile["filing_status"];
-  taxable_ordinary_income_usd: number;
-  state: string;
-  tax_rules_year: number;
-  state_cap_gains_rate_pct: number | null;
-  state_rate_label: string | null;
-  local_cap_gains_rate_pct: number | null;
-  local_rate_label: string | null;
-  rate_notes: string | null;
-  apply_md_cap_gains_surtax: boolean;
-};
-
-function nowIso(): string {
-  return new Date().toISOString();
-}
 
 export function parseOptionalRateInput(raw: string): number | null {
   const value = raw.replace(/%/g, "").replace(/,/g, "").trim();
@@ -84,25 +63,4 @@ export function normalizeTaxProfile(input: {
     apply_md_cap_gains_surtax:
       state === "MD" ? input.applyMdCapGainsSurtax : false,
   };
-}
-
-export async function publishTaxProfile(profile: TaxProfile): Promise<void> {
-  const payload: TaxProfilePayload = {
-    v: PAYLOAD_VERSION,
-    updated_at: nowIso(),
-    filing_status: profile.filing_status,
-    taxable_ordinary_income_usd: profile.taxable_ordinary_income_usd,
-    state: profile.state,
-    tax_rules_year: profile.tax_rules_year,
-    state_cap_gains_rate_pct: profile.state_cap_gains_rate_pct,
-    state_rate_label: profile.state_rate_label,
-    local_cap_gains_rate_pct: profile.local_cap_gains_rate_pct,
-    local_rate_label: profile.local_rate_label,
-    rate_notes: profile.rate_notes,
-    apply_md_cap_gains_surtax: profile.apply_md_cap_gains_surtax,
-  };
-  await api.publishAppData({
-    d_tag: D_TAG_TAX_PROFILE,
-    plaintext: JSON.stringify(payload),
-  });
 }

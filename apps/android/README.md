@@ -1,21 +1,15 @@
-# nomoxcel-utxo (Android)
+# NoMoXcel for Android
 
-Android app to manage Bitcoin UTXO metadata synced to your NIP-42 authenticated Nostr relay (NIP-44 encrypted). App flow: login (Amber signer or paste nsec) → relay setup → Summary and Purchases tabs with BTC price and Settings; relay sync (Nostr + NIP-44) is next step.
+The phone app for your NoMoXcel server. It shows the same purchases, coins, sales and figures as the web app,
+and keeps a sealed copy to read away from your server.
 
-**This app is a frontend for Nostr kind-30078 events.** All data is read from and written to the user-defined relay(s). No app-specific backend; the relay is the single source of truth.
-
-## Platform alignment and feature parity
-
-**Reference these docs when implementing or changing features** so Android stays in sync with the Linux app:
-
-| Doc | Purpose |
-|-----|--------|
-| [../docs/PLATFORM_SPLIT.md](../docs/PLATFORM_SPLIT.md) | Ownership, compatibility rules, single source of truth. **Check periodically for feature parity.** |
-| [../docs/APPLICATION_DESIGN.md](../docs/APPLICATION_DESIGN.md) | Flows and UX: login/relay, purchases, groups, wallets, UTXOs, summary, by-year/by-wallet. |
-| [../docs/DATA_MODEL.md](../docs/DATA_MODEL.md) | Event kind, d-tags, payload shapes, schema versions. |
-| [../packages/spec/](../packages/spec/) | JSON schemas and `d-tags.md` — validate payloads here. |
-
-Same replaceable events (kind 30078, NIP-44 encrypt-to-self) on both platforms; no platform-specific event shapes.
+- **Signing in:** the server's address (any **Web UI** address StartOS lists), then Amber, a signer link
+  (`bunker://`) or a username and password. The phone must trust your Start9's certificate; the address
+  screen gives the steps if it doesn't.
+- **Offline:** everything can be read. Adding or editing a purchase, coin or wallet waits and is sent later.
+  If the same thing was changed elsewhere, the app shows both versions and asks. Assigning purchases and
+  recording or undoing a sale need the server.
+- **Web app only:** finding transaction ids, catching up after moves, splitting a coin, recording moves.
 
 ## Build and run
 
@@ -35,13 +29,9 @@ By default, debug builds use the system debug keystore, which can differ between
 
 1. **One-time**: From `apps/android` run `./create-debug-keystore.sh` to create `app/debug.keystore` (ignored by git).
 2. From then on, every `./gradlew assembleDebug` or `installDebug` is signed with that keystore, so you can install over the previous build without uninstalling.
-- Run unit tests (JVM):
+- Run unit tests (JVM). They start a real server, so run `cargo build --locked` in `server/` first:
   ```bash
   ./gradlew test
-  ```
-- Run instrumented tests (device/emulator):
-  ```bash
-  ./gradlew connectedAndroidTest
   ```
 
 ## Testing on your laptop (no phone needed)
@@ -96,7 +86,6 @@ On Linux the emulator usually needs **KVM** (hardware acceleration). If the emul
 
 4. **Emulator “just spinning” after build**
    - **AVD still booting**: The first boot (or cold boot) of the virtual device can take 2–5 minutes. Wait for the home screen to appear, then run the app again.
-   - **App stuck on “Connecting…” (Relay setup)**: If you don’t have a real relay, use a URL that fails quickly (e.g. `wss://invalid.example.com`) so you get an error and can tap **Cancel** to go back, or enter a valid wss:// relay. The connection now times out after 20 seconds so it won’t spin forever.
 
 5. **See why it failed**
    - In Android Studio: **Help → Show Log in Explorer/Finder** and check the log file, or run the emulator from a terminal to see errors:
@@ -131,24 +120,4 @@ If it still won’t start, [Android’s official emulator troubleshooting](https
 
 ## Security
 
-- **Relay URL: wss:// only.** The app rejects ws:// (see [RelayUrlValidator](app/src/main/kotlin/io/nomoxcel/utxo/data/RelayUrlValidator.kt)). ws:// would send private data unencrypted in transit; only wss:// is allowed, matching the Linux app.
-- **All data NIP-44 encrypted.** All payloads (purchases, UTXOs, etc.) are encrypted to the user’s pubkey before being sent to the relay. When relay sync is implemented, use NIP-44 for every kind-30078 event.
-- **NIP-42 AUTH:** Implemented for **nsec login**. When the relay sends an AUTH challenge, the app signs a kind-22242 auth event with the user’s key and sends it. Both **nsec** and **Amber** (via NIP-55 `sign_event`) support NIP-42 so private relays work.
-- **Nostr key**: Prefer [Android Keystore](https://developer.android.com/training/articles/keystore) for the Nostr secret key when you implement auth. Do not store the nsec in SharedPreferences in plaintext.
-- **Backup**: `android:allowBackup="false"` in the manifest to avoid backing up sensitive data to the cloud.
-- **Cleartext**: `usesCleartextTraffic="false"`; use WSS only for the relay.
-- See [../docs/SECURITY.md](../docs/SECURITY.md).
-
-## Current behavior
-
-- **Flow**: Login (Amber signer [NIP-55] or paste nsec) → Relay setup (wss:// only, with connect check) → Main app with **Summary** and **Purchases** tabs, BTC price in the top bar, Settings in the overflow menu.
-- **Summary**: Metrics from APPLICATION_DESIGN.md (invested USD, total sats, fees, current value, P/L, return %) derived from purchases and UTXOs; BTC price from CoinGecko/Binance (same as Linux GUI).
-- **Purchases**: List of purchases; FAB "+" opens a bottom sheet to add a purchase (exchange, date, amount sats, price USD, optional reference). Submit writes through `RelayRepository` and refreshes the UI (and summary) immediately.
-- **RelayRepository**: Currently `StubRelayRepository` (in-memory). Data matches Linux payloads (`Purchase`, `PurchaseListPayload`); same d-tag and replaceable-event semantics when real sync is used.
-
-## Relay sync (nsec and Amber)
-
-- **nsec login:** `NostrRelayRepository` fetches kind 30078 from the relay, decrypts with NIP-44 in-app, and shows purchases/UTXOs/wallets/groups.
-- **Amber login:** `AmberRelayRepository` fetches the same events from the relay but decrypts via NIP-55 `nip44_decrypt` (Amber holds the key; the app never sees it). NIP-42 AUTH uses NIP-55 `sign_event` so private relays work. Grant “remember my choice” in Amber for fewer prompts.
-- Write operations (add/update/delete) to the relay are not yet implemented; fetch-only sync for both login types.
-- Next: implement publish (encrypt/sign via nsec or Amber, send replaceable events) so adds/edits sync to the relay.
+See [../../docs/ANDROID_SECURITY_ANALYSIS.md](../../docs/ANDROID_SECURITY_ANALYSIS.md).

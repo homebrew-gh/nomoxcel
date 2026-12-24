@@ -12,8 +12,8 @@ Brief description of the change.
 - [ ] New dependencies (if any) are minimal and from trusted sources
 
 ## Testing
-- [ ] Build passes (Linux and/or Android as relevant)
-- [ ] Tested against a local/dev relay (describe in comments if needed)
+- [ ] Tests pass for the parts changed (see docs/TESTING.md)
+- [ ] Tried on made-up data (describe in comments if needed)
 
 ## Checklist
 - [ ] Code follows project style (rustfmt / ktlint as applicable)

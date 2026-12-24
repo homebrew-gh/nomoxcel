@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { Logo } from "./Logo";
 
-// Shared shell for the Setup, Unlock, and Relay-setup screens. Keeps the
-// branding and centered card layout consistent across the pre-app flows.
+/** The card around signing in, joining and the like. */
 export function AuthCard({
   title,
   subtitle,
@@ -26,7 +25,7 @@ export function AuthCard({
           <div className="mt-5">{children}</div>
         </div>
         <p className="text-onSurfaceVariant text-xs text-center mt-6">
-          Self-custodial UTXO &amp; cost-basis tracker over your own Nostr relay.
+          Self-custodial UTXO &amp; cost-basis tracker on your own server.
         </p>
       </div>
     </div>

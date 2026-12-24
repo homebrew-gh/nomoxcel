@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # Pack using a pre-built local Docker image (after `make image-import`).
-# Use when `docker build` fails on the host (veth/bridge errors).
 set -euo pipefail
 
 ARCH="${1:-x86_64}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="$ROOT/startos/manifest/index.ts"
 BACKUP="$ROOT/startos/manifest/index.ts.bak-local"
-TAG="start9/nomoxcel-utxo/main:0.2.3"
+TAG="start9/nomoxcel-utxo/main:local"
 
 cd "$ROOT"
 export PATH="${HOME}/.local/bin:${PATH:-}"
@@ -17,7 +16,7 @@ if ! command -v start-cli >/dev/null; then
   exit 1
 fi
 
-if ! sg docker -c "docker image inspect '$TAG'" >/dev/null 2>&1; then
+if ! "$(dirname "$0")/docker.sh" image inspect "$TAG" >/dev/null 2>&1; then
   echo "Local image $TAG not found. Run: make image-import" >&2
   exit 1
 fi
@@ -33,21 +32,20 @@ text = p.read_text()
 new = """      source: {
         dockerTag: '$TAG',
       },"""
-if "dockerTag:" in text and "dockerBuild:" not in text:
-    pass  # already patched
-else:
-    patched, n = re.subn(
-        r"source:\s*\{\s*dockerBuild:\s*\{\s*workdir:\s*'../../apps/web',\s*\},\s*\},",
-        new.strip(),
-        text,
-        count=1,
-    )
-    if n != 1:
-        raise SystemExit("manifest/index.ts layout changed; update pack-local-image.sh")
-    p.write_text(patched)
+patched, n = re.subn(
+    r"source:\s*\{\s*dockerBuild:\s*\{\s*dockerfile:\s*'packages/start9/image/Dockerfile',\s*workdir:\s*'\.\./\.\.',\s*\},\s*\},",
+    new.strip(),
+    text,
+    count=1,
+)
+if n != 1:
+    raise SystemExit("manifest/index.ts layout changed; update pack-local-image.sh")
+p.write_text(patched)
 PY
 
 npm run build
+# make can't see that the image changed, and would leave an older package in place: age it first.
+[ ! -f "nomoxcel-utxo_${ARCH}.s9pk" ] || touch -d @0 "nomoxcel-utxo_${ARCH}.s9pk"
 make "arch/$ARCH"
 
 mv -f "$BACKUP" "$MANIFEST"

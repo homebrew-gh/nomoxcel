@@ -1,8 +1,10 @@
 # Data model (Nostr events)
 
+> **History.** This describes the old relay apps. NoMoXcel now has its own server ([ARCHITECTURE.md](ARCHITECTURE.md)), and only the importer still reads this data, from an export.
+
 All data is stored as **Nostr events** on your relay. For a concise reference of **kind and all payload fields**, see [KIND_EVENTS.md](KIND_EVENTS.md). Content is **NIP-44 encrypted** to your own pubkey so the relay cannot read it.
 
-**Linux and Android must both read and write these payloads identically** (same d-tags, same JSON shapes, same replaceable-event semantics). The Linux app is the reference; see [APPLICATION_DESIGN.md](APPLICATION_DESIGN.md) for sync logic that Android must follow.
+See [APPLICATION_DESIGN.md](APPLICATION_DESIGN.md) for the sync logic.
 
 ## Event kind and tags
 
@@ -350,4 +352,4 @@ Archived wallets are excluded from new assignment/destination selectors, but rem
 
 ## Schema (machine-readable)
 
-See `packages/spec/schemas/` for JSON Schema for each payload. Linux and Android apps use these for validation and types.
+See `packages/spec/schemas/` for JSON Schema for each payload. The Android app uses these for validation and types.

@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { activeWallets, type Fund, type Utxo, type Wallet } from "../lib/appData";
-import { normalizePurchaseDateInput } from "../lib/relayMutations";
+import { normalizePurchaseDateInput } from "../lib/purchaseMath";
 import { formatUtxoPrimaryLabel } from "../lib/format";
 
 export type EditUtxoInput = {
@@ -30,7 +30,9 @@ export function EditUtxoPanel({
   const [address, setAddress] = useState(utxo.address ?? "");
   const [label, setLabel] = useState(utxo.label ?? "");
   const [amountSats, setAmountSats] = useState(String(utxo.amount_sats));
-  const [receivedAt, setReceivedAt] = useState(utxo.received_at ?? "");
+  const [receivedAt, setReceivedAt] = useState(
+    utxo.received_at?.slice(0, 10) ?? "",
+  );
   const [walletId, setWalletId] = useState(utxo.wallet_id ?? "");
   const [fundId, setFundId] = useState(utxo.fund_id ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -97,10 +99,11 @@ export function EditUtxoPanel({
         <input className="input mt-1" value={label} onChange={(event) => setLabel(event.target.value)} />
       </label>
       <label className="block text-sm text-onSurfaceVariant">
-        Amount (sats)
+        Amount (sats), set by its purchases
         <input
-          className="input mt-1"
+          className="input mt-1 disabled:opacity-60"
           inputMode="numeric"
+          disabled
           value={amountSats}
           onChange={(event) => {
             setAmountSats(event.target.value);

@@ -6,20 +6,18 @@ import io.nomoxcel.utxo.data.PurchaseGroup
 import io.nomoxcel.utxo.data.Spend
 import io.nomoxcel.utxo.data.Utxo
 import io.nomoxcel.utxo.data.filterUtxosForSummary
-import io.nomoxcel.utxo.data.noUtxoScopeFilter
-import io.nomoxcel.utxo.data.spendChartSatsDelta
+import io.nomoxcel.utxo.data.SummaryFilter
+import io.nomoxcel.utxo.data.buildTaxLotsForUtxo
+import io.nomoxcel.utxo.data.spendParts
 import io.nomoxcel.utxo.ui.byGroupId
-import io.nomoxcel.utxo.ui.chartHistoryAcquisitionInstant
+import io.nomoxcel.utxo.ui.approximateMainnetBlockInstant
 import io.nomoxcel.utxo.ui.parseDateToInstant
 
 /** How USD value over time is derived from BTC price samples. */
 enum class SummaryChartValueMode {
     /** Same sats at every date × BTC/USD (what you hold now for this filter). */
     ConstantStack,
-    /**
-     * Replay scoped UTXOs (add each output's sats on its acquisition time: received_at, purchase group date,
-     * or block-height estimate) and spends touching scoped UTXOs (remove on spend date), then × BTC/USD.
-     */
+    /** What was held on each date × BTC/USD on it: see [buildScopedSatsEvents]. */
     HistoricalHoldings,
 }
 
@@ -72,36 +70,31 @@ fun buildChartPlotPoints(
 private data class SatsEvent(val tMillis: Long, val deltaSats: Long)
 
 /**
- * Each UTXO in fund/wallet scope adds its [Utxo.amountSats] at [chartHistoryAcquisitionInstant]
- * (earliest of received_at and linked purchase dates, else block-height estimate).
- * Spends that reference scoped UTXOs subtract those outputs on the spend date.
- * Fund/wallet filtering matches Summary metrics ([Utxo.fundId] / [Utxo.walletId]).
- *
- * Spent UTXOs removed from relay data won't subtract here — replay is best-effort from current UTXO list + spends.
+ * Sats arrive on the day each lot of them was bought, whichever coin they are in by now, and leave on the
+ * day they were sold. A coin that was sold is known from its sale, so nothing is missing once it's gone.
+ * A coin is in a fund or wallet by where it is now, or where it was when it was sold.
  */
 private fun buildScopedSatsEvents(ctx: SummaryChartFilterContext): List<SatsEvent> {
-    val utxosForMetrics = filterUtxosForSummary(
-        ctx.utxos,
-        ctx.selectedFundIds,
-        ctx.selectedWalletIds,
-    )
-    val utxoById = utxosForMetrics.associateBy { it.id }
     val purchasesByGroupId = ctx.purchases.byGroupId(ctx.purchaseGroups)
-
-    val events = ArrayList<SatsEvent>(utxosForMetrics.size + ctx.spends.size)
-
-    for (u in utxosForMetrics) {
-        val t = chartHistoryAcquisitionInstant(u, purchasesByGroupId)?.toEpochMilli() ?: continue
-        events.add(SatsEvent(t, u.amountSats))
+    val events = ArrayList<SatsEvent>()
+    for (u in filterUtxosForSummary(ctx.utxos, ctx.selectedFundIds, ctx.selectedWalletIds)) {
+        for (lot in buildTaxLotsForUtxo(u, purchasesByGroupId)) {
+            val t = lot.acquiredAt ?: approximateMainnetBlockInstant(u.blockHeight) ?: continue
+            events.add(SatsEvent(t.toEpochMilli(), lot.sats))
+        }
     }
-
+    val filter = SummaryFilter(ctx.selectedFundIds, ctx.selectedWalletIds)
     for (s in ctx.spends) {
-        val delta = spendChartSatsDelta(s, utxoById)
-        if (delta <= 0L) continue
-        val t = parseDateToInstant(s.spendDate)?.toEpochMilli() ?: continue
-        events.add(SatsEvent(t, -delta))
+        val sold = parseDateToInstant(s.spendDate)?.toEpochMilli() ?: continue
+        for (part in spendParts(s)) {
+            if (!part.isIn(filter)) continue
+            for (lot in part.lots) {
+                val bought = parseDateToInstant(lot.acquiredAt)?.toEpochMilli() ?: continue
+                events.add(SatsEvent(minOf(bought, sold), lot.sats))
+                events.add(SatsEvent(sold, -lot.sats))
+            }
+        }
     }
-
     return events.sortedBy { it.tMillis }
 }
 
@@ -124,78 +117,8 @@ private fun mergeEventsToPlot(
     return out
 }
 
-/** Do not load price history before this instant (~5 years; wall-clock millis, no calendar edge cases). */
-private fun chartHistoryFloorMillis(): Long =
-    System.currentTimeMillis() - 5L * 365L * 86_400_000L
+/** The day before the first sats of a filter arrived, or five years ago when none have a date. */
+fun chartHistoryStartMillis(ctx: SummaryChartFilterContext): Long =
+    (buildScopedSatsEvents(ctx).firstOrNull()?.tMillis ?: (System.currentTimeMillis() - 5L * 365L * DAY_MILLIS)) - DAY_MILLIS
 
-/**
- * Earliest time to load BTC/USD history for the active chart scope: min of scoped purchase dates,
- * [chartHistoryAcquisitionInstant] for each scoped UTXO (received_at vs linked purchases vs block height), and spend dates, minus one day.
- * Capped so we never request more than ~5 years of history. If nothing parses, falls back to that same floor.
- * UTXOs without received_at / purchase group still contribute via [chartHistoryAcquisitionInstant] (block height estimate).
- */
-fun chartHistoryStartMillis(ctx: SummaryChartFilterContext): Long {
-    return runCatching {
-        val utxosForMetrics = filterUtxosForSummary(
-            ctx.utxos,
-            ctx.selectedFundIds,
-            ctx.selectedWalletIds,
-        )
-        val noUtxoScopeFilter = noUtxoScopeFilter(ctx.selectedFundIds, ctx.selectedWalletIds)
-        val groupIdsInScope = utxosForMetrics.mapNotNull { it.groupId }.toSet()
-        val utxoById = utxosForMetrics.associateBy { it.id }
-        val purchasesByGroupId = ctx.purchases.byGroupId(ctx.purchaseGroups)
-
-        val purchasesScoped = if (noUtxoScopeFilter) {
-            ctx.purchases
-        } else {
-            ctx.purchases.filter { it.groupId != null && it.groupId in groupIdsInScope }
-        }
-
-        var minT = Long.MAX_VALUE
-        for (p in purchasesScoped) {
-            parseDateToInstant(p.purchaseDate)?.toEpochMilli()?.let { t -> minT = minOf(minT, t) }
-        }
-        for (u in utxosForMetrics) {
-            chartHistoryAcquisitionInstant(u, purchasesByGroupId)?.toEpochMilli()?.let { t -> minT = minOf(minT, t) }
-        }
-        for (s in ctx.spends) {
-            val utxosInSpend = s.utxoIds.mapNotNull { utxoById[it] }
-            if (utxosInSpend.isEmpty()) continue
-            parseDateToInstant(s.spendDate)?.toEpochMilli()?.let { t -> minT = minOf(minT, t) }
-        }
-        val floor = chartHistoryFloorMillis()
-        val raw = if (minT == Long.MAX_VALUE) {
-            floor
-        } else {
-            minT - 86_400_000L
-        }
-        maxOf(raw, floor)
-    }.getOrElse {
-        chartHistoryFloorMillis()
-    }
-}
-
-/** Global BTC/USD history start: oldest UTXO time among [utxos] (dates or block-height estimate), capped at ~5 years. */
-fun globalUtxoHistoryStartMillis(
-    utxos: List<Utxo>,
-    purchases: List<Purchase>,
-    purchaseGroups: List<PurchaseGroup> = emptyList(),
-): Long {
-    return runCatching {
-        val purchasesByGroupId = purchases.byGroupId(purchaseGroups)
-        var minT = Long.MAX_VALUE
-        for (u in utxos) {
-            chartHistoryAcquisitionInstant(u, purchasesByGroupId)?.toEpochMilli()?.let { t -> minT = minOf(minT, t) }
-        }
-        val floor = chartHistoryFloorMillis()
-        val raw = if (minT == Long.MAX_VALUE) {
-            floor
-        } else {
-            minT - 86_400_000L
-        }
-        maxOf(raw, floor)
-    }.getOrElse {
-        chartHistoryFloorMillis()
-    }
-}
+private const val DAY_MILLIS = 86_400_000L

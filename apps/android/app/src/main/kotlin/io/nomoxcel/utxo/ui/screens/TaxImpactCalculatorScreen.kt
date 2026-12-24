@@ -135,7 +135,7 @@ fun TaxImpactCalculatorScreen(
             if (!profileReady) {
                 OutlinedCard(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.outlinedCardColors()) {
                     Column(Modifier.padding(12.dp)) {
-                        Text("Set up your Tax Profile first — filing status, income, and state sync to your relay.")
+                        Text("Set up your Tax Profile first — filing status, income, and state.")
                         TextButton(onClick = onOpenTaxProfile) { Text("Open Tax Profile") }
                     }
                 }
@@ -215,7 +215,7 @@ fun TaxImpactCalculatorScreen(
                                     },
                                 )
                                 Text(
-                                    utxo.label?.takeIf { it.isNotBlank() } ?: utxo.id.take(8) + "…",
+                                    utxo.shownName,
                                     modifier = Modifier.weight(1f),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
@@ -391,7 +391,7 @@ private fun TaxImpactResults(r: TaxImpactCalculatorResult) {
             Spacer(Modifier.height(12.dp))
             Text("Selected UTXOs (tax-advantageous order)", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             r.selectedUtxos.forEach { row ->
-                val label = row.utxo.label?.takeIf { it.isNotBlank() } ?: row.utxo.id.take(8) + "…"
+                val label = row.utxo.shownName
                 Text("$label · ${formatSatsString(row.usedSats)} · ${row.termLabel}", style = mono.bodySmall)
                 val gainSign = if (row.gainUsd >= 0) "+" else "-"
                 Text("Basis: ${formatUsd(row.costBasisPerBtcUsd)}/BTC · $gainSign${formatUsd(kotlin.math.abs(row.gainUsd))}", style = mono.bodySmall)

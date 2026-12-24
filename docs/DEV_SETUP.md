@@ -1,46 +1,35 @@
 # Development setup
 
-## Use a separate Nostr keypair for development
+Use made-up data only. **Don't use your main Nostr key** for development: make a separate one in a browser
+extension, or sign in with a password.
 
-**Do not use your main Nostr identity for local testing.** Generate a dedicated dev keypair and use it only with your dev relay (e.g. nostr-rs-relay with NIP-42).
+## The server and the web app
 
-Benefits:
-
-- Your real key never touches the dev environment or test configs.
-- You can reuse the same test key across machines and in CI later.
-- If the test key is ever exposed, it doesn’t affect your production identity.
-
-## Generate a dev keypair
-
-From the repo root:
+You need Rust (the version is pinned in `server/rust-toolchain.toml`) and Node 22.
 
 ```bash
-cd apps/linux
-cargo run -- keygen
+# 1. The server
+cd server
+cargo build --locked
+export NOMOXCEL_DATA=$(mktemp -d)
+KEY=$(unzip -p tests/golden/export.zip manifest.json | jq -r .pubkey)   # the made-up export's own key
+echo 'a made-up password' | ./target/debug/nomoxcel bootstrap --username owner --npub $KEY --password-stdin --household home --title Home
+./target/debug/nomoxcel import --household home --user owner --zip tests/golden/export.zip   # made-up records
+./target/debug/nomoxcel serve --public-url http://localhost:5173
+
+# 2. The web app, in another terminal: http://localhost:5173, with /api sent to the server on :8080
+cd apps/web/web
+npm install
+npm run dev
 ```
 
-Back up the **nsec** somewhere safe (e.g. a password manager or encrypted note). Use this keypair only for development.
+To run it as one program, `npm run build`, then `nomoxcel serve --web-root ../apps/web/web/dist`.
 
-## Configure your dev environment
+## The Start9 package
 
-Set (or export) in your shell, or use a local env file that is **not** committed (see `.gitignore`):
+See [packages/start9](../packages/start9/).
 
-```bash
-export NOSTR_SECRET_KEY="nsec1..."   # your dev nsec from keygen
-export NOMOXCEL_RELAY_URL="wss://your-nostr-rs-relay.example.com"
-```
+## The Android app
 
-Optional: create a file like `.env.dev` with the above (no `export`), then run:
-
-```bash
-set -a && source .env.dev && set +a
-cargo run -- config
-```
-
-Never commit `.env.dev` or any file containing `NOSTR_SECRET_KEY` or `NOMOXCEL_RELAY_URL` if they point at real keys or production relays.
-
-## Relay (nostr-rs-relay with NIP-42)
-
-Ensure your relay has NIP-42 authentication enabled. The Linux app will authenticate with the same keypair you use for encryption (NIP-44); once the relay client is implemented, it will send the AUTH message when the relay requests it.
-
-You can use the same dev keypair for both NIP-42 auth and NIP-44 encrypt-to-self.
+See [apps/android](../apps/android/). Its tests start the real server, so run `cargo build --locked` in
+`server/` first. Use made-up data and a test key, never your own.

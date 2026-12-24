@@ -24,7 +24,7 @@ import {
 } from "../../lib/taxImpactTax";
 import { parseTaxDateToInstant } from "../../lib/taxLotMath";
 import { usStateName } from "../../lib/usStates";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 type SourceMode = "fund" | "custom";
 
@@ -53,7 +53,7 @@ function effectiveRate(tax: number, base: number): string {
 
 export function TaxImpactCalculatorRoute() {
   const { funds, utxos, purchases, purchaseGroups, spends, taxProfile, loading } =
-    useRelayData();
+    useHouseholdData();
   const { usd: spotUsd } = useBtcPrice();
   const { formatAmount } = useBtcUnit();
 
@@ -222,7 +222,7 @@ export function TaxImpactCalculatorRoute() {
             <Link to="/app/home/insights/tax-profile" className="text-primary hover:underline">
               Tax Profile
             </Link>{" "}
-            first — filing status, income, and state sync to your relay for use on any device.
+            first — filing status, income, and state are kept on your server for use on any device.
           </p>
         </div>
       ) : (

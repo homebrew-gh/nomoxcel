@@ -81,7 +81,7 @@ export function ImportPurchasesPanel({
           referenceNumber: row.referenceNumber,
         })),
       );
-      setSuccessMessage(`Imported ${parsedRows.length} purchase lot(s) to your relay.`);
+      setSuccessMessage(`Imported ${parsedRows.length} purchase lot(s) to your server.`);
       setParsedRows(null);
       setFileName(null);
     } catch {

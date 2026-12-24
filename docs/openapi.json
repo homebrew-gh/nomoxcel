@@ -1,0 +1,3167 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "nomoxcel API",
+    "version": "1.7.1"
+  },
+  "paths": {
+    "/api/v1/admin/credentials": {
+      "get": {
+        "operationId": "get_admin_credentials",
+        "summary": "Server credentials (admin)",
+        "x-access": "admin"
+      },
+      "post": {
+        "operationId": "post_admin_credentials",
+        "summary": "Add a server credential (admin)",
+        "x-access": "admin"
+      }
+    },
+    "/api/v1/admin/credentials/{id}": {
+      "delete": {
+        "operationId": "delete_admin_credentials_id",
+        "summary": "Remove a server credential (admin)",
+        "x-access": "admin",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_admin_credentials_id",
+        "summary": "Replace a server credential (admin)",
+        "x-access": "admin",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/device/approve": {
+      "post": {
+        "operationId": "post_auth_device_approve",
+        "summary": "Approve a device pairing (signed in)",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/auth/device/authorize": {
+      "post": {
+        "operationId": "post_auth_device_authorize",
+        "summary": "Start pairing a device",
+        "x-access": "public"
+      }
+    },
+    "/api/v1/auth/device/token": {
+      "post": {
+        "operationId": "post_auth_device_token",
+        "summary": "A paired device collects its token",
+        "x-access": "public"
+      }
+    },
+    "/api/v1/auth/email-verify/confirm": {
+      "post": {
+        "operationId": "post_auth_email_verify_confirm",
+        "summary": "Confirm an email address",
+        "x-access": "public, sets cookies"
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "post_auth_login",
+        "summary": "Sign in with a password",
+        "x-access": "public, sets cookies"
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "post_auth_logout",
+        "summary": "Sign out",
+        "x-access": "public, sets cookies"
+      }
+    },
+    "/api/v1/auth/nostr/challenge": {
+      "post": {
+        "operationId": "post_auth_nostr_challenge",
+        "summary": "A sign-in challenge for a Nostr key",
+        "x-access": "public"
+      }
+    },
+    "/api/v1/auth/nostr/verify": {
+      "post": {
+        "operationId": "post_auth_nostr_verify",
+        "summary": "Sign in with a signed Nostr challenge",
+        "x-access": "public, sets cookies"
+      }
+    },
+    "/api/v1/auth/password-reset": {
+      "post": {
+        "operationId": "post_auth_password_reset",
+        "summary": "Ask for a password reset email (always the same answer)",
+        "x-access": "public"
+      }
+    },
+    "/api/v1/auth/password-reset/confirm": {
+      "post": {
+        "operationId": "post_auth_password_reset_confirm",
+        "summary": "Set a new password from a reset link",
+        "x-access": "public, sets cookies"
+      }
+    },
+    "/api/v1/auth/tokens": {
+      "get": {
+        "operationId": "get_auth_tokens",
+        "summary": "The caller's API, MCP and peer tokens",
+        "x-access": "session"
+      },
+      "post": {
+        "operationId": "post_auth_tokens",
+        "summary": "Mint a token",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/auth/tokens/{id}": {
+      "delete": {
+        "operationId": "delete_auth_tokens_id",
+        "summary": "Revoke a token",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_auth_tokens_id",
+        "summary": "Rename or narrow a token",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/backlinks": {
+      "post": {
+        "operationId": "post_backlinks",
+        "summary": "Another suite app says one of its records links here",
+        "x-access": "token:backlink"
+      }
+    },
+    "/api/v1/btc/history": {
+      "get": {
+        "operationId": "get_btc_history",
+        "summary": "The bitcoin price each past day closed at, in USD",
+        "x-access": "token:read"
+      }
+    },
+    "/api/v1/btc/mempool": {
+      "get": {
+        "operationId": "get_btc_mempool",
+        "summary": "Whether lookups can be asked for, and where a browser opens the household's own Mempool",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/btc/price": {
+      "get": {
+        "operationId": "get_btc_price",
+        "summary": "The last bitcoin price in USD, with its time and source",
+        "x-access": "token:read"
+      }
+    },
+    "/api/v1/cards": {
+      "post": {
+        "operationId": "post_cards",
+        "summary": "Cards for many refs; hidden ones are left out",
+        "x-access": "token:read"
+      }
+    },
+    "/api/v1/cards/{ref}": {
+      "get": {
+        "operationId": "get_cards_ref",
+        "summary": "A record's card",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "get_health",
+        "summary": "Liveness",
+        "x-access": "public"
+      }
+    },
+    "/api/v1/households": {
+      "get": {
+        "operationId": "get_households",
+        "summary": "The caller's households",
+        "x-access": "token:read"
+      },
+      "post": {
+        "operationId": "post_households",
+        "summary": "Create a household",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/households/{slug}/allocations": {
+      "get": {
+        "operationId": "get_households_slug_allocations",
+        "summary": "List allocations, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/allocations/{id}": {
+      "get": {
+        "operationId": "get_households_slug_allocations_id",
+        "summary": "Read a allocation",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/allocations/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_allocations_id_links",
+        "summary": "Remove a link from a allocation",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_allocations_id_links",
+        "summary": "Link a allocation to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/catch-up": {
+      "post": {
+        "operationId": "post_households_slug_catch_up",
+        "summary": "Moves of recorded coins that aren't recorded yet, from the household's own Mempool only; saves nothing (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/catch-up/{txid}": {
+      "post": {
+        "operationId": "post_households_slug_catch_up_txid",
+        "summary": "Record one of those moves as a transfer, with the transaction's own amounts, fee and date (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "txid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/changes": {
+      "get": {
+        "operationId": "get_households_slug_changes",
+        "summary": "The change feed for sync, from a cursor (410 means resync)",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/drafts": {
+      "get": {
+        "operationId": "get_households_slug_drafts",
+        "summary": "The caller's drafts",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_drafts",
+        "summary": "Propose a create or an edit (agents only draft)",
+        "x-access": "token:draft",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/drafts/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_drafts_id",
+        "summary": "Discard a draft",
+        "x-access": "token:draft",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_households_slug_drafts_id",
+        "summary": "Change a draft",
+        "x-access": "token:draft",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/drafts/{id}/done": {
+      "post": {
+        "operationId": "post_households_slug_drafts_id_done",
+        "summary": "Approve a draft: a person applies it",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/files": {
+      "post": {
+        "operationId": "post_households_slug_files",
+        "summary": "Upload a file (the shared crate's; no NoMoXcel record takes one)",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/funds": {
+      "get": {
+        "operationId": "get_households_slug_funds",
+        "summary": "List funds, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_funds",
+        "summary": "Create a fund (a repeated external_id returns the existing one)",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/funds/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_funds_id",
+        "summary": "Delete a fund: soft by default, ?hard=true removes it for good (people only); 409 while something uses it",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_households_slug_funds_id",
+        "summary": "Read a fund",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_funds_id",
+        "summary": "Edit a fund; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/funds/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_funds_id_links",
+        "summary": "Remove a link from a fund",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_funds_id_links",
+        "summary": "Link a fund to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/funds/{id}/restore": {
+      "post": {
+        "operationId": "post_households_slug_funds_id_restore",
+        "summary": "Restore a soft-deleted fund",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/import/export-zip": {
+      "post": {
+        "operationId": "post_households_slug_import_export_zip",
+        "summary": "Import the old app's Export everything zip (household owner, signed in): ?dry_run=true writes nothing; ?accept_missing=<d tag>, repeated, goes on without a missing part",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/import/runs": {
+      "get": {
+        "operationId": "get_households_slug_import_runs",
+        "summary": "The caller's own imports, newest first",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/import/runs/{id}": {
+      "get": {
+        "operationId": "get_households_slug_import_runs_id",
+        "summary": "One of the caller's own imports, with its report",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/invitations": {
+      "get": {
+        "operationId": "get_households_slug_invitations",
+        "summary": "Open invitations (owner only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_invitations",
+        "summary": "Invite someone (owner only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/invitations/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_invitations_id",
+        "summary": "Withdraw an invitation",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/members": {
+      "get": {
+        "operationId": "get_households_slug_members",
+        "summary": "A household's members and roles",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/members/{user_id}": {
+      "delete": {
+        "operationId": "delete_households_slug_members_user_id",
+        "summary": "Remove a member, or leave",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_members_user_id",
+        "summary": "Change a member's role (owner only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/portfolio": {
+      "get": {
+        "operationId": "get_households_slug_portfolio",
+        "summary": "Held sats, coins, cost and coins without a txid: in total, by wallet, fund and person (?wallet_id, ?fund_id or none, ?year, ?owner)",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/preferences": {
+      "get": {
+        "operationId": "get_households_slug_preferences",
+        "summary": "The household's shared settings",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_households_slug_preferences",
+        "summary": "Replace the household's shared settings",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchase-groups": {
+      "get": {
+        "operationId": "get_households_slug_purchase_groups",
+        "summary": "List purchase groups, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchase-groups/{id}": {
+      "get": {
+        "operationId": "get_households_slug_purchase_groups_id",
+        "summary": "Read a purchase group",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchase-groups/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_purchase_groups_id_links",
+        "summary": "Remove a link from a purchase group",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_purchase_groups_id_links",
+        "summary": "Link a purchase group to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchases": {
+      "get": {
+        "operationId": "get_households_slug_purchases",
+        "summary": "List purchases, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_purchases",
+        "summary": "Create a purchase (a repeated external_id returns the existing one)",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchases/batch": {
+      "post": {
+        "operationId": "post_households_slug_purchases_batch",
+        "summary": "Create up to 1,000 purchases, all or none",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchases/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_purchases_id",
+        "summary": "Delete a purchase: soft by default, ?hard=true removes it for good (people only); 409 while something uses it",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_households_slug_purchases_id",
+        "summary": "Read a purchase",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_purchases_id",
+        "summary": "Edit a purchase; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchases/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_purchases_id_links",
+        "summary": "Remove a link from a purchase",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_purchases_id_links",
+        "summary": "Link a purchase to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/purchases/{id}/restore": {
+      "post": {
+        "operationId": "post_households_slug_purchases_id_restore",
+        "summary": "Restore a soft-deleted purchase",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/savings-goals": {
+      "get": {
+        "operationId": "get_households_slug_savings_goals",
+        "summary": "List savings goals, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_savings_goals",
+        "summary": "Create a savings goal (a repeated external_id returns the existing one)",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/savings-goals/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_savings_goals_id",
+        "summary": "Delete a savings goal: soft by default, ?hard=true removes it for good (people only); 409 while something uses it",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_households_slug_savings_goals_id",
+        "summary": "Read a savings goal",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_savings_goals_id",
+        "summary": "Edit a savings goal; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/savings-goals/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_savings_goals_id_links",
+        "summary": "Remove a link from a savings goal",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_savings_goals_id_links",
+        "summary": "Link a savings goal to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/savings-goals/{id}/restore": {
+      "post": {
+        "operationId": "post_households_slug_savings_goals_id_restore",
+        "summary": "Restore a soft-deleted savings goal",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/search": {
+      "get": {
+        "operationId": "get_households_slug_search",
+        "summary": "Search the records the caller can see",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/share": {
+      "post": {
+        "operationId": "post_households_slug_share",
+        "summary": "Share or unshare many of the caller's own records at once",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spend-inputs": {
+      "get": {
+        "operationId": "get_households_slug_spend_inputs",
+        "summary": "List spend inputs, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spend-inputs/{id}": {
+      "get": {
+        "operationId": "get_households_slug_spend_inputs_id",
+        "summary": "Read a spend input",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spend-inputs/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_spend_inputs_id_links",
+        "summary": "Remove a link from a spend input",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_spend_inputs_id_links",
+        "summary": "Link a spend input to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spend-lots": {
+      "get": {
+        "operationId": "get_households_slug_spend_lots",
+        "summary": "List spend lots, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spend-lots/{id}": {
+      "get": {
+        "operationId": "get_households_slug_spend_lots_id",
+        "summary": "Read a spend lot",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spend-lots/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_spend_lots_id_links",
+        "summary": "Remove a link from a spend lot",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_spend_lots_id_links",
+        "summary": "Link a spend lot to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spends": {
+      "get": {
+        "operationId": "get_households_slug_spends",
+        "summary": "List spends, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_spends",
+        "summary": "Sell coins, whole or in part: records the sale, its lots and their cost",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spends/{id}": {
+      "get": {
+        "operationId": "get_households_slug_spends_id",
+        "summary": "Read a spend",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_spends_id",
+        "summary": "Edit a spend; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spends/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_spends_id_links",
+        "summary": "Remove a link from a spend",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_spends_id_links",
+        "summary": "Link a spend to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/spends/{id}/undo": {
+      "post": {
+        "operationId": "post_households_slug_spends_id_undo",
+        "summary": "Undo a spend: everything as it was, or 409 when something happened to its coins since",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/tax-profiles": {
+      "get": {
+        "operationId": "get_households_slug_tax_profiles",
+        "summary": "List tax profiles, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_tax_profiles",
+        "summary": "Create a tax profile (a repeated external_id returns the existing one)",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/tax-profiles/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_tax_profiles_id",
+        "summary": "Delete a tax profile: soft by default, ?hard=true removes it for good (people only); 409 while something uses it",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_households_slug_tax_profiles_id",
+        "summary": "Read a tax profile",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_tax_profiles_id",
+        "summary": "Edit a tax profile; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/tax-profiles/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_tax_profiles_id_links",
+        "summary": "Remove a link from a tax profile",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_tax_profiles_id_links",
+        "summary": "Link a tax profile to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/tax-profiles/{id}/restore": {
+      "post": {
+        "operationId": "post_households_slug_tax_profiles_id_restore",
+        "summary": "Restore a soft-deleted tax profile",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfer-inputs": {
+      "get": {
+        "operationId": "get_households_slug_transfer_inputs",
+        "summary": "List transfer inputs, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfer-inputs/{id}": {
+      "get": {
+        "operationId": "get_households_slug_transfer_inputs_id",
+        "summary": "Read a transfer input",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfer-inputs/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_transfer_inputs_id_links",
+        "summary": "Remove a link from a transfer input",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_transfer_inputs_id_links",
+        "summary": "Link a transfer input to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfer-outputs": {
+      "get": {
+        "operationId": "get_households_slug_transfer_outputs",
+        "summary": "List transfer outputs, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfer-outputs/{id}": {
+      "get": {
+        "operationId": "get_households_slug_transfer_outputs_id",
+        "summary": "Read a transfer output",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfer-outputs/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_transfer_outputs_id_links",
+        "summary": "Remove a link from a transfer output",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_transfer_outputs_id_links",
+        "summary": "Link a transfer output to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfers": {
+      "get": {
+        "operationId": "get_households_slug_transfers",
+        "summary": "List transfers, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_transfers",
+        "summary": "Move coins between the person's own wallets, with change and a network fee",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfers/{id}": {
+      "get": {
+        "operationId": "get_households_slug_transfers_id",
+        "summary": "Read a transfer",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_transfers_id",
+        "summary": "Edit a transfer; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfers/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_transfers_id_links",
+        "summary": "Remove a link from a transfer",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_transfers_id_links",
+        "summary": "Link a transfer to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/transfers/{id}/undo": {
+      "post": {
+        "operationId": "post_households_slug_transfers_id_undo",
+        "summary": "Undo a transfer: everything as it was, or 409 when something happened to its coins since",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos": {
+      "get": {
+        "operationId": "get_households_slug_utxos",
+        "summary": "List utxos, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/assign": {
+      "post": {
+        "operationId": "post_households_slug_utxos_assign",
+        "summary": "Assign sats of one or more purchases to a new coin",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_utxos_id",
+        "summary": "Delete a utxo: soft by default, ?hard=true removes it for good (people only); 409 while something uses it",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_households_slug_utxos_id",
+        "summary": "Read a utxo",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_utxos_id",
+        "summary": "Edit a utxo; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}/correct-amount": {
+      "post": {
+        "operationId": "post_households_slug_utxos_id_correct_amount",
+        "summary": "Put a coin's amount right by changing the fee its purchases paid; 409 once it was in a sale or transfer",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}/link": {
+      "post": {
+        "operationId": "post_households_slug_utxos_id_link",
+        "summary": "Set, correct or clear a coin's txid and output number",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_utxos_id_links",
+        "summary": "Remove a link from a utxo",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_utxos_id_links",
+        "summary": "Link a utxo to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}/restore": {
+      "post": {
+        "operationId": "post_households_slug_utxos_id_restore",
+        "summary": "Restore a soft-deleted utxo",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}/split": {
+      "post": {
+        "operationId": "post_households_slug_utxos_id_split",
+        "summary": "Replace a coin that is really several with those, each taking a share of every purchase; 409 once it was in a sale or transfer, or has a txid",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}/txid-check": {
+      "get": {
+        "operationId": "get_households_slug_utxos_id_txid_check",
+        "summary": "Look up the coin's saved txid on the household's own Mempool only (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/utxos/{id}/txid-suggestions": {
+      "get": {
+        "operationId": "get_households_slug_utxos_id_txid_suggestions",
+        "summary": "Payments to the coin's address, from the household's own Mempool only; saves nothing (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/wallet-setups": {
+      "get": {
+        "operationId": "get_households_slug_wallet_setups",
+        "summary": "Which wallets the caller has kept a setup for, never what it says (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/wallets": {
+      "get": {
+        "operationId": "get_households_slug_wallets",
+        "summary": "List wallets, with the type's filters and paging",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_wallets",
+        "summary": "Create a wallet (a repeated external_id returns the existing one)",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/wallets/{id}": {
+      "delete": {
+        "operationId": "delete_households_slug_wallets_id",
+        "summary": "Delete a wallet: soft by default, ?hard=true removes it for good (people only); 409 while something uses it",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_households_slug_wallets_id",
+        "summary": "Read a wallet",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_households_slug_wallets_id",
+        "summary": "Edit a wallet; expected_version must match, else 409",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/wallets/{id}/links": {
+      "delete": {
+        "operationId": "delete_households_slug_wallets_id_links",
+        "summary": "Remove a link from a wallet",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_households_slug_wallets_id_links",
+        "summary": "Link a wallet to another record",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/wallets/{id}/restore": {
+      "post": {
+        "operationId": "post_households_slug_wallets_id_restore",
+        "summary": "Restore a soft-deleted wallet",
+        "x-access": "token:write",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/wallets/{id}/setup": {
+      "delete": {
+        "operationId": "delete_households_slug_wallets_id_setup",
+        "summary": "Forget the wallet's setup (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_households_slug_wallets_id_setup",
+        "summary": "Keep the wallet's public setup, sealed; no route ever answers it (people only, with current_password)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/wallets/{id}/setup/preview": {
+      "post": {
+        "operationId": "post_households_slug_wallets_id_setup_preview",
+        "summary": "Read a wallet configuration, descriptor or extended public key and answer its first addresses; saves nothing (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/watch": {
+      "get": {
+        "operationId": "get_households_slug_watch",
+        "summary": "Whether the caller has watching on, when it last checked, the marks on coins they can see and new payments (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_households_slug_watch",
+        "summary": "Turn watching the addresses of the caller's own held coins on or off; off forgets what was found (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/watch/check": {
+      "post": {
+        "operationId": "post_households_slug_watch_check",
+        "summary": "Check now instead of at the next ten minutes (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/watch/moves/{txid}": {
+      "get": {
+        "operationId": "get_households_slug_watch_moves_txid",
+        "summary": "The transaction that spent a watched coin, matched to the records as catch-up does, from the household's own Mempool only; saves nothing (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "txid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/watch/payments/{txid}/{vout}": {
+      "delete": {
+        "operationId": "delete_households_slug_watch_payments_txid_vout",
+        "summary": "Take a new payment off the list; changes no record (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "txid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vout",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/households/{slug}/watch/reviewed": {
+      "post": {
+        "operationId": "post_households_slug_watch_reviewed",
+        "summary": "The first check was gone through: notices start; 409 before there was one (people only)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/invitations/accept": {
+      "post": {
+        "operationId": "post_invitations_accept",
+        "summary": "Accept an invitation",
+        "x-access": "public, sets cookies"
+      }
+    },
+    "/api/v1/links": {
+      "get": {
+        "operationId": "get_links",
+        "summary": "A record's links and the records that link to it",
+        "x-access": "token:read"
+      }
+    },
+    "/api/v1/me/devices": {
+      "get": {
+        "operationId": "get_me_devices",
+        "summary": "Trusted devices",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/me/devices/{id}": {
+      "delete": {
+        "operationId": "delete_me_devices_id",
+        "summary": "Forget a trusted device",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/me/nostr-keys": {
+      "get": {
+        "operationId": "get_me_nostr_keys",
+        "summary": "The caller's Nostr keys",
+        "x-access": "session"
+      },
+      "post": {
+        "operationId": "post_me_nostr_keys",
+        "summary": "Add a Nostr key (step-up)",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/me/nostr-keys/{pubkey}": {
+      "delete": {
+        "operationId": "delete_me_nostr_keys_pubkey",
+        "summary": "Remove a Nostr key (step-up)",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "pubkey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/me/notifications/channels": {
+      "get": {
+        "operationId": "get_me_notifications_channels",
+        "summary": "Notification channels",
+        "x-access": "session"
+      },
+      "post": {
+        "operationId": "post_me_notifications_channels",
+        "summary": "Add a notification channel",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/me/notifications/channels/{id}": {
+      "delete": {
+        "operationId": "delete_me_notifications_channels_id",
+        "summary": "Remove a channel",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_me_notifications_channels_id",
+        "summary": "Change a channel's events or label",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/me/notifications/channels/{id}/test": {
+      "post": {
+        "operationId": "post_me_notifications_channels_id_test",
+        "summary": "Send a test notice",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/me/notifications/channels/{id}/verify": {
+      "post": {
+        "operationId": "post_me_notifications_channels_id_verify",
+        "summary": "Confirm a channel with its test code",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/me/peer-tokens": {
+      "get": {
+        "operationId": "get_me_peer_tokens",
+        "summary": "Tokens for reaching the suite's other apps",
+        "x-access": "session"
+      },
+      "post": {
+        "operationId": "post_me_peer_tokens",
+        "summary": "Store a token for another suite app",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/me/peer-tokens/{id}": {
+      "delete": {
+        "operationId": "delete_me_peer_tokens_id",
+        "summary": "Forget a peer token",
+        "x-access": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/me/profile": {
+      "get": {
+        "operationId": "get_me_profile",
+        "summary": "The caller's profile",
+        "x-access": "session"
+      },
+      "patch": {
+        "operationId": "patch_me_profile",
+        "summary": "Edit the caller's profile (credential changes need step-up)",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/notifications/nostr-sender": {
+      "get": {
+        "operationId": "get_notifications_nostr_sender",
+        "summary": "The server's notification key",
+        "x-access": "session"
+      }
+    },
+    "/api/v1/peer-cards": {
+      "get": {
+        "operationId": "get_peer_cards",
+        "summary": "Cards from the suite's other apps",
+        "x-access": "token:read"
+      }
+    },
+    "/api/v1/records/{ref}": {
+      "get": {
+        "operationId": "get_records_ref",
+        "summary": "Read any record by its ref",
+        "x-access": "token:read",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "post_mcp",
+        "summary": "MCP over HTTP (JSON-RPC), for MCP tokens only",
+        "x-access": "token:read"
+      }
+    }
+  }
+}

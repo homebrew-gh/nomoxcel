@@ -1,52 +1,56 @@
-# nomoxcel-utxo
+# NoMoXcel
 
-**Bitcoin UTXO manager** that syncs metadata (never keys) to a **personal NIP-42 authenticated Nostr relay**, with **NIP-44** end-to-end encryption. Use the same Nostr keypair on Linux and Android to keep one encrypted UTXO list in sync.
+**A Bitcoin UTXO and cost-basis manager you host yourself.** It keeps track of what you bought, which
+coins it became, where they moved and what you sold, and makes the tax files for the year you sell. It
+runs on your own server, such as a Start9.
 
-## Why this exists
+It holds *metadata* only: transaction ids, amounts, purchases, labels. It never holds Bitcoin private
+keys or seeds, and it can't spend anything.
 
-- **Self-custody**: Your relay, your keys. No third-party backend.
-- **Privacy**: Relay sees only encrypted blobs; NIP-42 limits access to your identity.
-- **Cross-device**: One list, encrypted to your pubkey, readable on Linux CLI and Android.
+## How it works
 
-## What it does (and doesn’t)
+- **The server** ([`server/`](server/)) keeps the records in an SQLite database, does the lot
+  arithmetic, and serves the web app and `/api/v1`. It is built on the suite's shared
+  [homebrew-server](https://github.com/homebrew-gh/homebrew-server) crate.
+- **The web app** ([`apps/web/web`](apps/web/web/)) is the screens, the insights and the tax files.
+- **Signing in** is with a Nostr key held in a browser extension or a signer app, or with a username and
+  password. The server never holds your Nostr key.
+- **The Bitcoin price** comes from your own Mempool when you have one, then mempool.space.
 
-- **Does**: Store and sync UTXO *metadata* (outpoint, amount, labels, optional derivation hint). Encrypt with NIP-44, authenticate with NIP-42.
-- **Does not**: Store or transmit Bitcoin private keys or seeds. Key handling and signing are outside this project.
+NoMoXcel used to keep its data on a personal Nostr relay. **Export everything** in version 0.2.4 makes a
+zip, and the server imports it.
+
+**The Android app** ([`apps/android`](apps/android/)) shows the same records from the server and keeps a sealed
+copy to read away from home. Finding transaction ids, watching coins, catching up after moves and splitting a coin are in the
+web app only.
 
 ## Project structure
 
 | Path | Description |
 |------|-------------|
-| [apps/linux](apps/linux/) | Rust CLI (Nostr client, NIP-42, NIP-44, add/list UTXOs). |
-| [apps/android](apps/android/) | Kotlin/Compose app (prototype UI; sync TODO). |
-| [apps/web](apps/web/) | Web app (Rust/Axum backend + React/Vite SPA). Skeleton release; runs as a Start9 package. See [docs/WEB_APP.md](docs/WEB_APP.md). |
-| [packages/spec](packages/spec/) | Event kind, `d` tags, JSON schemas for payloads. |
-| [packages/start9](packages/start9/) | Start9 (StartOS) `.s9pk` manifest, instructions, icon, and `start-sdk pack` Makefile. |
-| [docs/](docs/) | [Architecture](docs/ARCHITECTURE.md), [Security](docs/SECURITY.md), [Data model](docs/DATA_MODEL.md), [Testing](docs/TESTING.md), [Web app](docs/WEB_APP.md). **Future plans:** [docs/plans/](docs/plans/) (xpub / derived addresses, UTXO Transfer). |
+| [server](server/) | The server: records, operations, importer, prices, API (Rust, SQLite) |
+| [apps/web/web](apps/web/web/) | The web app (React, Vite, TypeScript) |
+| [apps/android](apps/android/) | The Android app (Kotlin, Compose) |
+| [packages/start9](packages/start9/) | The StartOS package |
+| [packages/spec](packages/spec/) | The old relay apps' payloads, which the importer reads |
+| [docs/](docs/) | [Architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [development](docs/DEV_SETUP.md), [testing](docs/TESTING.md), [the API](docs/openapi.json) |
+
+What it is meant to do is in [SCHEMA.md](SCHEMA.md) and [INVARIANTS.md](INVARIANTS.md).
 
 ## Quick start
 
-1. **Relay**: Run a Nostr relay that supports [NIP-42](https://nips.nostr.com/42) (e.g. [strfry](https://github.com/hoytech/strfry), [nostr-rs-relay](https://github.com/rust-nostr/nostr-rs-relay)).
-2. **Keypair**: Generate a Nostr keypair (Linux: `cd apps/linux && cargo run -- keygen`). Back up the secret key securely.
-3. **Linux**: Set `NOSTR_SECRET_KEY` and `NOMOXCEL_RELAY_URL`, then `cargo run -- list` / `add`.
-4. **Android**: Open `apps/android` in Android Studio, build and run (sync to be implemented).
+On a Start9: build the package ([packages/start9](packages/start9/)) and sideload it. On a computer, see
+[docs/DEV_SETUP.md](docs/DEV_SETUP.md).
 
 ## Security
 
-- All UTXO content is **NIP-44 encrypted** before being sent to the relay.
-- **NIP-42** authenticates your client to the relay.
-- No telemetry; minimal dependencies; documented threat model in [docs/SECURITY.md](docs/SECURITY.md).
-- **Vulnerability reporting**: See [SECURITY.md](SECURITY.md).
-
-## Testing
-
-- **Linux**: `cd apps/linux && cargo test`
-- **Android**: `cd apps/android && ./gradlew test` (and optionally `connectedAndroidTest` with device/emulator)
-- See [docs/TESTING.md](docs/TESTING.md) for local relay and CI notes.
+No telemetry, few dependencies, and a written threat model in [docs/SECURITY.md](docs/SECURITY.md). To
+report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Part of the homebrew suite
 
-This app is one of a set of self-hosted, Nostr-based apps that share one identity and one personal relay. The suite-level plan — end goal, architecture, how each app fits — is kept separately.
+This app is one of a set of self-hosted apps. They share the
+[homebrew-server](https://github.com/homebrew-gh/homebrew-server) crate.
 
 ## License
 

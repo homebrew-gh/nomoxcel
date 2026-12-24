@@ -1,6 +1,4 @@
-import { api } from "./api";
 import {
-  D_TAG_SAVINGS_GOALS,
   fundDisplayName,
   walletDisplayName,
   type Fund,
@@ -13,14 +11,7 @@ import { satsToUsd } from "./btcPrice";
 import { unspentUtxos } from "./taxImpactCalculator";
 import { spendableSatsFromUtxos } from "./summaryFilters";
 
-const PAYLOAD_VERSION = 1;
 const SATS_PER_BTC = 100_000_000;
-
-type SavingsGoalsPayload = {
-  v: number;
-  updated_at: string;
-  goals: SavingsGoal[];
-};
 
 function nowIso(): string {
   return new Date().toISOString();
@@ -44,23 +35,6 @@ export function createSavingsGoal(input: {
     target_value: input.targetValue,
     created_at: nowIso(),
   };
-}
-
-export function normalizeSavingsGoal(input: {
-  name: string;
-  scope: SavingsGoal["scope"];
-  fundId: string | null;
-  walletId: string | null;
-  targetUnit: SavingsGoal["target_unit"];
-  targetValue: number;
-}): SavingsGoal | null {
-  const name = input.name.trim();
-  if (!name) return null;
-  if (!Number.isFinite(input.targetValue) || input.targetValue <= 0) return null;
-  if (input.scope === "fund" && !input.fundId?.trim()) return null;
-  if (input.scope === "wallet" && !input.walletId?.trim()) return null;
-
-  return createSavingsGoal(input);
 }
 
 export function hasSavingsGoals(goals: SavingsGoal[]): boolean {
@@ -254,39 +228,4 @@ export function computeWalletHoldingsBreakdown(
         : walletDisplayName(key, wallets),
     spotUsd,
   );
-}
-
-export async function publishSavingsGoals(goals: SavingsGoal[]): Promise<void> {
-  const payload: SavingsGoalsPayload = {
-    v: PAYLOAD_VERSION,
-    updated_at: nowIso(),
-    goals,
-  };
-  await api.publishAppData({
-    d_tag: D_TAG_SAVINGS_GOALS,
-    plaintext: JSON.stringify(payload),
-  });
-}
-
-export async function addSavingsGoal(
-  current: SavingsGoal[],
-  input: Parameters<typeof createSavingsGoal>[0],
-): Promise<void> {
-  const goal = normalizeSavingsGoal({
-    name: input.name,
-    scope: input.scope,
-    fundId: input.fundId,
-    walletId: input.walletId,
-    targetUnit: input.targetUnit,
-    targetValue: input.targetValue,
-  });
-  if (!goal) throw new Error("Invalid savings goal.");
-  await publishSavingsGoals([...current, goal]);
-}
-
-export async function deleteSavingsGoal(
-  current: SavingsGoal[],
-  goalId: string,
-): Promise<void> {
-  await publishSavingsGoals(current.filter((goal) => goal.id !== goalId));
 }

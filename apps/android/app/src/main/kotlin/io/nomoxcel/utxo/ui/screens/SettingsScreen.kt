@@ -10,8 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -25,15 +24,20 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.nomoxcel.utxo.data.Fund
-import io.nomoxcel.utxo.data.RelayUrlValidator
 import io.nomoxcel.utxo.data.SecurePrefs
 import io.nomoxcel.utxo.data.Wallet
+import java.text.DateFormat
+import java.util.Date
 
 /**
  * Choices offered for the data-retention picker. The integer is minutes, except for
@@ -52,10 +56,13 @@ private val retentionChoices: List<RetentionChoice> = listOf(
 
 @Composable
 fun SettingsScreen(
-    relayUrls: List<String>,
-    onSaveRelays: (List<String>) -> Unit,
-    relayInsecureTls: Boolean,
-    onRelayInsecureTlsChange: (Boolean) -> Unit,
+    address: String,
+    person: String,
+    npubs: List<String>,
+    lastSyncedMs: Long,
+    problem: String?,
+    /** Changes on this phone that the server doesn't have yet. */
+    waiting: Int,
     themeMode: String,
     onThemeModeChange: (String) -> Unit,
     pinLockEnabled: Boolean,
@@ -65,11 +72,12 @@ fun SettingsScreen(
     dataRetentionMinutes: Int,
     onDataRetentionMinutesChange: (Int) -> Unit,
     onClearCachedDataNow: () -> Unit,
+    hasOldFiles: Boolean,
+    onRemoveOldFiles: () -> Unit,
     wallets: List<Wallet>,
     onAddWallet: (name: String) -> Unit,
     funds: List<Fund>,
     onAddFund: (name: String) -> Unit,
-    onChangeRelay: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -77,8 +85,29 @@ fun SettingsScreen(
     var walletError by rememberSaveable { mutableStateOf<String?>(null) }
     var newFundName by rememberSaveable { mutableStateOf("") }
     var fundError by rememberSaveable { mutableStateOf<String?>(null) }
-    var newRelayInput by rememberSaveable { mutableStateOf("") }
-    var relayInputError by rememberSaveable { mutableStateOf<String?>(null) }
+    val clipboard = LocalClipboardManager.current
+    var askLogout by remember { mutableStateOf(false) }
+    var askRemoveOld by remember { mutableStateOf(false) }
+
+    if (askLogout) {
+        Ask(
+            title = "Log out?",
+            text = if (waiting > 0) "$waiting change${if (waiting == 1) "" else "s"} on this phone never reached your server and will be lost. The rest is safe on your server."
+            else "The records are taken off this phone. They stay on your server.",
+            yes = "Log out",
+            onYes = onLogout,
+            onDismiss = { askLogout = false }
+        )
+    }
+    if (askRemoveOld) {
+        Ask(
+            title = "Remove the old key?",
+            text = "The old version of this app kept a Nostr secret key, your relay addresses or changes it hadn't sent. If a key was made in that app and you never saved it anywhere else, this is its last copy.",
+            yes = "Remove",
+            onYes = { askRemoveOld = false; onRemoveOldFiles() },
+            onDismiss = { askRemoveOld = false }
+        )
+    }
 
     Column(
         modifier = modifier
@@ -181,16 +210,16 @@ fun SettingsScreen(
         )
         Text(
             text =
-                "Purchase, UTXO, and spend data is never permanently stored on this device. " +
-                    "Pick how long the in-memory copy is kept after you leave the app. When the " +
-                    "window expires the data is wiped and re-fetched from the relay on the next " +
-                    "open. Your login is unaffected.",
+                "This phone keeps a copy of your records so that you can read them away from your server. " +
+                    "The copy is encrypted with a key that can't leave this phone. If you would rather not " +
+                    "have it here, pick how long after you leave the app it is removed. It is fetched " +
+                    "again the next time the server can be reached.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Auto-clear cached data after",
+            text = "Remove the copy after",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -217,149 +246,42 @@ fun SettingsScreen(
                 contentColor = MaterialTheme.colorScheme.error
             )
         ) {
-            Text("Clear cached data now")
+            Text("Remove the copy now")
         }
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Relays",
+            text = "Server",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary
         )
+        Text(text = address, style = MaterialTheme.typography.bodyMedium)
         Text(
-            text =
-                "The first relay is your primary (used for reads). Writes are sent to all listed relays. " +
-                    "Only wss:// is allowed.",
+            text = "Signed in as $person. " + (problem ?: if (lastSyncedMs > 0) "Up to date at ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(lastSyncedMs))}." else "Not reached yet since the app opened.") +
+                (if (waiting > 0) " $waiting change${if (waiting == 1) "" else "s"} still to send." else ""),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        if (relayUrls.isEmpty()) {
-            Text(
-                text = "No relays configured.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        } else {
-            relayUrls.forEachIndexed { index, url ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f, fill = true)) {
-                        if (index == 0) {
-                            AssistChip(
-                                onClick = { },
-                                label = { Text("Primary", style = MaterialTheme.typography.labelSmall) },
-                                colors = AssistChipDefaults.assistChipColors(
-                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    labelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                )
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                        }
-                        Text(
-                            text = url,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    TextButton(
-                        onClick = {
-                            onSaveRelays(relayUrls.filterIndexed { i, _ -> i != index })
-                            relayInputError = null
-                        },
-                        enabled = relayUrls.size > 1
-                    ) {
-                        Text(
-                            text = "Remove",
-                            color = if (relayUrls.size > 1) {
-                                MaterialTheme.colorScheme.error
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
-            if (relayUrls.size == 1) {
-                Text(
-                    text = "Add another relay before removing this one.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f, fill = true)) {
-                Text(
-                    text = "Trust self-signed LAN TLS",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text =
-                        "Enable for self-hosted relays on your LAN or VPN that use a private " +
-                            "certificate (e.g. Start9). Only use with relays you control.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Switch(
-                checked = relayInsecureTls,
-                onCheckedChange = onRelayInsecureTlsChange
-            )
-        }
-        Spacer(modifier = Modifier.height(12.dp))
-        OutlinedTextField(
-            value = newRelayInput,
-            onValueChange = {
-                newRelayInput = it
-                relayInputError = null
-            },
-            label = { Text("Add a relay") },
-            placeholder = { Text("wss://relay.example.com") },
-            singleLine = true,
-            isError = relayInputError != null,
-            supportingText = relayInputError?.let { { Text(it) } },
-            modifier = Modifier.fillMaxWidth()
+        Text(
+            text = "To use another address, log out first.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Spacer(modifier = Modifier.height(8.dp))
-        Button(
-            onClick = {
-                val candidate = newRelayInput.trim()
-                val err = RelayUrlValidator.errorMessage(candidate)
-                if (err != null) {
-                    relayInputError = err
-                    return@Button
-                }
-                if (relayUrls.contains(candidate)) {
-                    relayInputError = "Relay already in list"
-                    return@Button
-                }
-                onSaveRelays(relayUrls + candidate)
-                newRelayInput = ""
-                relayInputError = null
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Add relay")
+        npubs.forEach { npub ->
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(text = "Your Nostr key (npub)", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            Text(text = npub, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+            TextButton(onClick = { clipboard.setText(AnnotatedString(npub)) }) { Text("Copy npub") }
         }
-        Spacer(modifier = Modifier.height(8.dp))
-        OutlinedButton(onClick = onChangeRelay, modifier = Modifier.fillMaxWidth()) {
-            Text("Configure relays (advanced)")
+        if (hasOldFiles) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "The old version of this app left its Nostr key or relay settings on this phone. This version doesn't use them.",
+                style = MaterialTheme.typography.bodySmall
+            )
+            OutlinedButton(onClick = { askRemoveOld = true }, modifier = Modifier.fillMaxWidth()) { Text("Remove old key") }
         }
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()
@@ -378,7 +300,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(8.dp))
         wallets.forEach { w ->
             Text(
-                text = w.name,
+                text = if (w.archivedAt == null) w.name else "${w.name} (archived)",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -478,7 +400,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = onLogout,
+            onClick = { askLogout = true },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.errorContainer,
@@ -489,3 +411,12 @@ fun SettingsScreen(
         }
     }
 }
+
+@Composable
+private fun Ask(title: String, text: String, yes: String, onYes: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(title) },
+    text = { Text(text) },
+    confirmButton = { TextButton(onClick = onYes) { Text(yes, color = MaterialTheme.colorScheme.error) } },
+    dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+)

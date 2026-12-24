@@ -14,7 +14,6 @@ import {
   syncAllPurchaseGroupIds,
 } from "./purchaseAllocations";
 import { buildTaxLotsForUtxo } from "./taxLotMath";
-import { assertFinalizedUtxo } from "./transferMath";
 
 export type RecordSpendInput = {
   disposals: { utxoId: string; satsDisposed: number }[];
@@ -43,7 +42,6 @@ export function buildSpendDisposals(
   return utxos
     .filter((utxo) => selected.has(utxo.id))
     .map((utxo) => {
-      assertFinalizedUtxo(utxo, "spend");
       const raw = satsById[utxo.id] ?? utxo.amount_sats;
       const satsDisposed = typeof raw === "number" ? raw : Number(raw.trim());
       if (
@@ -130,7 +128,6 @@ export function buildRecordSpendResult(
   const enriched: UtxoDisposal[] = input.disposals.map((disposal) => {
     const utxo = currentUtxos.find((row) => row.id === disposal.utxoId);
     if (!utxo) throw new Error(`Unknown UTXO: ${disposal.utxoId}`);
-    assertFinalizedUtxo(utxo, "spend");
     if (
       !Number.isSafeInteger(disposal.satsDisposed) ||
       disposal.satsDisposed <= 0 ||
@@ -308,48 +305,6 @@ export function reconcileSpendProjection(
     nextGroups: projectedGroups,
     nextPurchases,
     nextSpends,
-  };
-}
-
-export function reverseSpendProjection(
-  spend: Spend,
-  currentUtxos: Utxo[],
-  currentGroups: PurchaseGroup[],
-  currentPurchases: Purchase[],
-): {
-  nextUtxos: Utxo[];
-  nextGroups: PurchaseGroup[];
-  nextPurchases: Purchase[];
-} {
-  const sources = spend.source_snapshots;
-  if (!sources?.length) {
-    throw new Error(`Spend ${spend.id} lacks source snapshots`);
-  }
-  const sourceIds = new Set(sources.map((source) => source.utxo.id));
-  const groupIds = new Set(
-    sources
-      .map((source) => source.group_snapshot?.id)
-      .filter((id): id is string => Boolean(id)),
-  );
-  sources.forEach((source) => {
-    if (source.group_snapshot) {
-      groupIds.add(spendGroupId(spend.id, source.utxo.id));
-    }
-  });
-  const nextUtxos = [
-    ...currentUtxos.filter((utxo) => !sourceIds.has(utxo.id)),
-    ...sources.map((source) => structuredClone(source.utxo)),
-  ];
-  const nextGroups = [
-    ...currentGroups.filter((group) => !groupIds.has(group.id)),
-    ...sources.flatMap((source) =>
-      source.group_snapshot ? [structuredClone(source.group_snapshot)] : [],
-    ),
-  ];
-  return {
-    nextUtxos,
-    nextGroups,
-    nextPurchases: syncAllPurchaseGroupIds(currentPurchases, nextGroups),
   };
 }
 

@@ -60,3 +60,11 @@ class CostBasisMathTest {
         btcPriceUsd = priceUsd,
     )
 }
+
+class CoinsMinedTest {
+    @Test fun `the coins mined halve every 210,000 blocks`() {
+        org.junit.Assert.assertEquals(listOf(50.0, 10_500_000.0, 10_500_025.0, 15_750_000.0, 18_375_000.0, 19_687_500.0),
+            listOf(0L, 209_999L, 210_000L, 419_999L, 629_999L, 839_999L).map(::coinsMinedBy))
+        org.junit.Assert.assertEquals(20_999_999.9769, coinsMinedBy(50_000_000L), 1e-6)
+    }
+}

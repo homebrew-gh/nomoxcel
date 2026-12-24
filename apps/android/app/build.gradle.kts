@@ -11,8 +11,8 @@ android {
         applicationId = "io.nomoxcel.utxo"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 4
+        versionName = "1.1.1"
     }
     signingConfigs {
         create("debugStable") {
@@ -30,6 +30,8 @@ android {
         }
         release {
             isMinifyEnabled = false
+            // Real phones only: the emulators' libraries stay in the debug build.
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -45,6 +47,14 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
+    }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        // The tests start a real server and read the shared vectors, so a saved result isn't reused after either changes.
+        unitTests.all {
+            it.inputs.files(rootProject.fileTree("../../server/src"), rootProject.file("../../server/Cargo.lock"), rootProject.fileTree("../../docs/vectors"))
+                .withPathSensitivity(PathSensitivity.RELATIVE)
+        }
     }
     buildFeatures {
         compose = true
@@ -67,5 +77,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")
+    implementation("fr.acinq.secp256k1:secp256k1-kmp:0.15.0")
+    implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-android:0.15.0")
     testImplementation("junit:junit:4.13.2")
+    // The same library as above, for the computer the tests run on.
+    testImplementation("fr.acinq.secp256k1:secp256k1-kmp-jni-jvm:0.15.0")
 }

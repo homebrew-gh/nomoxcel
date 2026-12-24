@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spend } from "./appData";
-import { runTaxFilingExport } from "./taxFilingExport";
+import { runTaxFilingExport, shownTaxYear } from "./taxFilingExport";
 
 type Disposal = NonNullable<Spend["utxo_disposals"]>[number];
 type Lots = NonNullable<Disposal["lots"]>;
@@ -88,5 +88,18 @@ describe("tax filing immutable lots", () => {
     });
     expect(result.summary.totalBasisUsd).toBe(20);
     expect(result.rows).toHaveLength(1);
+  });
+});
+
+describe("the tax year shown", () => {
+  it("follows the sales once they have loaded, until one is picked", () => {
+    expect(shownTaxYear(null, [], "2026")).toBe("2026");
+    expect(shownTaxYear(null, ["2024", "2023"], "2026")).toBe("2024");
+    expect(shownTaxYear(null, ["2026", "2024"], "2026")).toBe("2026");
+    expect(shownTaxYear("2023", ["2024", "2023"], "2026")).toBe("2023");
+  });
+
+  it("is always one the picker offers, even after a year's last sale is deleted", () => {
+    expect(shownTaxYear("2023", ["2024"], "2026")).toBe("2024");
   });
 });

@@ -8,6 +8,7 @@ import {
   purchasesFromSlices,
 } from "./costBasis";
 import { parseDateToMs } from "./chartDates";
+import { buildTaxLotsForUtxo, type TaxLotSlice } from "./taxLotMath";
 
 const MS_PER_DAY = 86_400_000;
 const DAYS_PER_YEAR = 365.25;
@@ -39,18 +40,19 @@ export type SummaryMetrics = {
   cagrSpanDays: number | null;
 };
 
+/** An archived wallet is out of the way unless it still holds something. */
+export function filterableWallets(wallets: Wallet[], utxos: Utxo[]): Wallet[] {
+  return wallets.filter((w) => !w.archived_at || utxos.some((u) => u.wallet_id === w.id));
+}
+
+/** The years something was bought in, the newest first. */
 export function availableSummaryYears(
   purchases: Purchase[],
-  utxos: Utxo[],
 ): string[] {
   const years = new Set<string>();
   for (const purchase of purchases) {
     const year = purchase.purchase_date.slice(0, 4);
     if (year.length === 4) years.add(year);
-  }
-  for (const utxo of utxos) {
-    const year = utxo.received_at?.slice(0, 4);
-    if (year && year.length === 4) years.add(year);
   }
   return [...years].sort((a, b) => b.localeCompare(a));
 }
@@ -79,7 +81,7 @@ export function summaryFilterLabel(
 }
 
 
-function filterUtxosForSummary(
+export function filterUtxosForSummary(
   utxos: Utxo[],
   filters: SummaryFilterState,
 ): Utxo[] {
@@ -93,60 +95,48 @@ function filterUtxosForSummary(
   return result;
 }
 
-/** Sats available to spend: each UTXO output amount minus its on-chain fees. */
+/**
+ * The sats the app shows as yours: every sat held. A coin's amount is already what arrived, so its
+ * fee isn't taken off a second time (SCHEMA Q6).
+ */
 export function spendableSatsFromUtxos(utxos: Utxo[]): number {
-  return utxos.reduce(
-    (sum, utxo) =>
-      sum + Math.max(0, utxo.amount_sats - (utxo.fees_sats ?? 0)),
-    0,
-  );
+  return utxos.reduce((sum, utxo) => sum + utxo.amount_sats, 0);
 }
 
-function earliestPurchaseMs(purchases: Purchase[]): number | null {
-  let earliest: number | null = null;
-  for (const purchase of purchases) {
-    const purchaseMs = parseDateToMs(purchase.purchase_date);
-    if (purchaseMs == null) continue;
-    if (earliest == null || purchaseMs < earliest) earliest = purchaseMs;
-  }
-  return earliest;
+export type CostFlow = { date: string | null | undefined; usd: number };
+
+/** What each lot of these coins cost, and when it was bought. */
+export function costFlows(lots: TaxLotSlice[]): CostFlow[] {
+  return lots.filter((l) => l.basisUsd > 0).map((l) => ({ date: l.acquiredAt?.toISOString(), usd: l.basisUsd }));
 }
 
 /**
- * CAGR from earliest purchase in scope to now:
- * (current value / invested)^(1 / years) − 1.
+ * The yearly return: the one rate at which every purchase, each growing from its own day, makes up
+ * today's value. Under a year it would blow a few weeks up into a year, so then there is none.
  */
 export function computeCagrPct(
   currentValueUsd: number | null,
-  investedUsd: number,
-  purchases: Purchase[],
+  flows: CostFlow[],
   asOfMs = Date.now(),
 ): { cagrPct: number | null; cagrSpanDays: number | null } {
-  if (currentValueUsd == null || investedUsd <= 0 || purchases.length === 0) {
+  const dated = flows.map((f) => ({ usd: f.usd, ms: parseDateToMs(f.date) }));
+  if (currentValueUsd == null || currentValueUsd <= 0 || !dated.length || dated.some((f) => f.ms == null)) {
     return { cagrPct: null, cagrSpanDays: null };
   }
-  const firstMs = earliestPurchaseMs(purchases);
-  if (firstMs == null) return { cagrPct: null, cagrSpanDays: null };
-
-  const spanDays = Math.max(1, (asOfMs - firstMs) / MS_PER_DAY);
-  const years = spanDays / DAYS_PER_YEAR;
-  const growthFactor = currentValueUsd / investedUsd;
-  if (growthFactor <= 0) {
-    return { cagrPct: null, cagrSpanDays: spanDays };
+  const paid = dated.map((f) => ({ usd: f.usd, years: Math.max(0, (asOfMs - f.ms!) / MS_PER_DAY / DAYS_PER_YEAR) }));
+  const longest = Math.max(...paid.map((f) => f.years));
+  const cagrSpanDays = Math.round(longest * DAYS_PER_YEAR);
+  if (cagrSpanDays < 365) return { cagrPct: null, cagrSpanDays };
+  const worth = (growth: number) => paid.reduce((sum, f) => sum + f.usd * growth ** f.years, 0);
+  let [low, high] = [0, 2];
+  if (worth(low) >= currentValueUsd) return { cagrPct: null, cagrSpanDays };
+  while (worth(high) < currentValueUsd) high *= 2;
+  for (let i = 0; i < 100; i++) {
+    const mid = (low + high) / 2;
+    if (worth(mid) < currentValueUsd) low = mid;
+    else high = mid;
   }
-
-  return {
-    cagrPct: (Math.pow(growthFactor, 1 / years) - 1) * 100,
-    cagrSpanDays: spanDays,
-  };
-}
-
-function returnMetricsForPurchases(
-  purchases: Purchase[],
-  investedUsd: number,
-  currentValueUsd: number | null,
-) {
-  return computeCagrPct(currentValueUsd, investedUsd, purchases);
+  return { cagrPct: (high - 1) * 100, cagrSpanDays };
 }
 
 /** Portfolio metrics for Summary (matches Android fund/wallet/year filter semantics). */
@@ -184,10 +174,9 @@ export function computeSummaryMetrics(
       investedUsd > 0 && unrealizedPlUsd != null
         ? (unrealizedPlUsd / investedUsd) * 100
         : null;
-    const { cagrPct, cagrSpanDays } = returnMetricsForPurchases(
-      purchasesFromYear,
-      investedUsd,
+    const { cagrPct, cagrSpanDays } = computeCagrPct(
       currentValueUsd,
+      slicesFromYear.map((slice) => ({ date: slice.purchase.purchase_date, usd: investedUsdFromSlices([slice]) })),
     );
 
     return {
@@ -211,6 +200,7 @@ export function computeSummaryMetrics(
     purchasesByGroup,
   );
   const purchasesFiltered = purchasesFromSlices(scopedSlices);
+  const lots = utxosForMetrics.flatMap((utxo) => buildTaxLotsForUtxo(utxo, purchasesByGroup));
   const networkFeesSats = utxosForMetrics.reduce(
     (sum, utxo) => sum + (utxo.fees_sats ?? 0),
     0,
@@ -230,11 +220,7 @@ export function computeSummaryMetrics(
     investedUsd > 0 && unrealizedPlUsd != null
       ? (unrealizedPlUsd / investedUsd) * 100
       : null;
-  const { cagrPct, cagrSpanDays } = returnMetricsForPurchases(
-    purchasesFiltered,
-    investedUsd,
-    currentValueUsd,
-  );
+  const { cagrPct, cagrSpanDays } = computeCagrPct(currentValueUsd, costFlows(lots));
 
   return {
     mode: "all_time",

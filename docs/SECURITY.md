@@ -1,48 +1,63 @@
 # Security
 
-This document describes the security model, threat assumptions, and practices for **nomoxcel-utxo**. The project handles **private financial metadata** (UTXO outpoints, amounts, labels); nothing here stores or transmits Bitcoin private keys or seeds.
+NoMoXcel handles **private financial metadata**: transaction ids, addresses, amounts, purchases, labels.
+It never holds Bitcoin private keys or seeds, and refuses one that is pasted in.
 
 ## Threat model
 
 ### In scope
 
-- **Relay operator** is untrusted for *content*: they must not be able to read UTXO data (mitigated by NIP-44 encryption).
-- **Network observer**: cannot derive UTXO details from relay traffic (encrypted + NIP-42 so only authenticated client sees their events).
-- **Device compromise**: attacker with full app memory may see decrypted UTXO list and Nostr keypair in memory; we minimize exposure and avoid storing keys in plaintext on disk where possible.
-- **Supply chain**: we use well-audited dependencies (Rust crates, Kotlin libs) and pin versions; reproducible builds are a goal.
+- **Someone on the network** can't read or change anything: HTTPS, and a session cookie that scripts
+  can't read and other sites can't use.
+- **Someone without an account** learns nothing. Accounts are by invitation only.
+- **Another member of the household** sees only what is shared with the household. A private record and a
+  missing one look the same to them (rule B1).
+- **A bad file or answer:** an import that doesn't add up writes nothing (rule N9), and outside requests
+  go only to the hosts they are meant for (rule B14). Address and transaction lookups go
+  to your own Mempool at a local address, only when a person asks or has turned watching on. They follow no redirect, never go to a
+  public host, and aren't logged.
+- **A wallet's setup** (configuration file, descriptor or xpub) can't spend, but it shows the whole wallet.
+  It is sealed like the server's other secrets, needs your password to add, belongs to you alone, and no
+  route, export or log ever gives it back (rule B12). A private key or seed words are refused and not kept.
+- **Supply chain:** few, well-known dependencies, with lockfiles.
 
 ### Out of scope
 
-- **Protection of Bitcoin keys**: key generation, storage, and signing are outside this project. We only manage *metadata* about UTXOs.
-- **Relay availability**: we do not guarantee your relay is up or that events are never dropped.
-- **Post-quantum**: NIP-44 is not post-quantum; we rely on the Nostr ecosystem for future PQ migration if needed.
+- **Someone who controls the server or its backups.** The database isn't encrypted against the machine's
+  owner. Keep the machine and its backups private.
+- **Bitcoin keys and signing**, which are outside this project.
 
-## Design principles
+## Notices
 
-1. **No keys on the wire** – Seeds and private keys are never sent to the relay or any backend. Only Nostr keypair is used for auth and decryption.
-2. **Encrypt everything sensitive** – All UTXO record content is NIP-44 encrypted to your own pubkey before publish.
-3. **Authenticate to the relay** – NIP-42 ensures only your client can read/write your events on your relay.
-4. **Minimal data** – Store only what’s needed: outpoint, amount, labels, optional derivation hints. No addresses or keys.
-5. **Secure key handling** – Nostr secret key: prefer env vars or secure keychain; avoid plaintext in config files. On Android, use Android Keystore for the Nostr key where feasible.
-6. **Reproducible builds** – Lockfile (Cargo.lock, Gradle lockfile) and documented build steps so auditors can reproduce binaries.
+Notices are off until a person sets them up, and never hold an amount, an address, a transaction id or a coin's
+name. As a private Nostr message (NIP-17) the text is sealed for the person's key and sent from the server's own
+key, `secrets/nostr.key`. The relay sees the receiving npub and the time, and a relay outside the server also
+sees its internet address. The app fills in the public relay nos.lol, and nothing is sent to it before the
+person sends the first test. The server refuses relays at local addresses, except the one it was started with
+(`NOMOXCEL_NOSTR_RELAY`). ntfy's server sees the notice's words and the link to your NoMoXcel.
 
-## Practices that impress security reviewers
+## Nostr keys
 
-- **Single, documented data format** – One event kind (30078), one schema (see [DATA_MODEL](DATA_MODEL.md)); no ad-hoc formats.
-- **Standard crypto** – NIP-42 and NIP-44 only; no custom encryption or auth.
-- **Dependency hygiene** – Minimal deps; regular updates; no unnecessary network or logging of sensitive data.
-- **No telemetry** – No analytics, no crash reporting to third parties unless you explicitly add and document it.
-- **Clear security doc** – This file; plus a short `SECURITY.md` in repo root for vulnerability reporting.
-- **Testing** – Unit tests for schema and crypto paths; integration tests against a local relay (see [TESTING](TESTING.md)).
-- **Release integrity** – Signed tags/releases and checksums (documented in release process).
+The server holds no person's Nostr secret key. Signing in with one means signing a one-minute challenge
+in a browser extension or signer app.
 
-## Nostr keypair lifecycle
+Version 0.2.4 and earlier kept a sealed copy of the key on the server. On a Start9 that file stays, unused,
+until its owner runs **Remove Old Key**, after making sure the key is held in a signer.
 
-- **Generation**: User generates or imports one Nostr keypair used for both NIP-42 auth and NIP-44 decrypt.
-- **Linux**: Load from env (e.g. `NOSTR_SECRET_KEY`) or from a file with restricted permissions (e.g. `0600`); never log or print.
-- **Android**: Prefer Android Keystore; if stored in app-private storage, ensure it’s not backed up in plaintext.
-- **Backup**: User is responsible for backing up the Nostr keypair; losing it means losing access to encrypted history (we don’t have a recovery server).
+## The Android app
+
+It talks only to your server, over HTTPS, apart from public network figures from mempool.space and the
+relays of a signer link you choose. Its copy of the records is sealed with a key held in the phone's
+keystore, and it never sees a Nostr secret key. See
+[ANDROID_SECURITY_ANALYSIS.md](ANDROID_SECURITY_ANALYSIS.md).
+
+## Practices
+
+- No telemetry, analytics or crash reporting.
+- No real keys, transaction ids, amounts or addresses in code, tests, fixtures, logs or commits.
+- Logs hold no record contents (`server/tests/logs.rs`).
+- The rules above are tests: [INVARIANTS.md](../INVARIANTS.md) says which test holds which rule.
 
 ## Reporting vulnerabilities
 
-See the root [SECURITY.md](/SECURITY.md) for how to report issues privately.
+See the root [SECURITY.md](../SECURITY.md) for how to report issues privately.

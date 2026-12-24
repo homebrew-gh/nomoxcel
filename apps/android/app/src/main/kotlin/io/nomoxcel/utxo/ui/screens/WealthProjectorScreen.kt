@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import io.nomoxcel.utxo.data.DcaFrequency
 import io.nomoxcel.utxo.data.Fund
 import io.nomoxcel.utxo.data.Purchase
+import io.nomoxcel.utxo.data.PurchaseGroup
+import io.nomoxcel.utxo.data.purchasesByGroupId
 import io.nomoxcel.utxo.data.Spend
 import io.nomoxcel.utxo.data.Utxo
 import io.nomoxcel.utxo.data.WEALTH_PRICE_MODEL_OPTIONS
@@ -62,6 +64,7 @@ fun WealthProjectorScreen(
     funds: List<Fund>,
     utxos: List<Utxo>,
     purchases: List<Purchase>,
+    purchaseGroups: List<PurchaseGroup>,
     spends: List<Spend>,
     spotUsd: Double?,
     onBack: () -> Unit,
@@ -83,14 +86,15 @@ fun WealthProjectorScreen(
         }
     }
 
+    val purchasesByGroup = remember(purchases, purchaseGroups) { purchasesByGroupId(purchases, purchaseGroups) }
     val heldUtxos = remember(utxos, spends) { unspentUtxos(utxos, spends) }
     val fundsWithUtxos = remember(funds, heldUtxos) {
         val ids = heldUtxos.mapNotNull { it.fundId?.trim() }.filter { it.isNotEmpty() }.toSet()
         funds.filter { it.id in ids }
     }
     val scopeLabel = if (fundId != null) fundDisplayName(fundId, funds) else "All unspent UTXOs"
-    val scopePreview = remember(utxos, spends, purchases, fundId, spotUsd) {
-        if (spotUsd == null) null else wealthScopeMetrics(utxos, spends, purchases, fundId, spotUsd)
+    val scopePreview = remember(utxos, spends, purchasesByGroup, fundId, spotUsd) {
+        if (spotUsd == null) null else wealthScopeMetrics(utxos, spends, purchasesByGroup, fundId, spotUsd)
     }
 
     val scrollState = rememberScrollState()
@@ -210,7 +214,7 @@ fun WealthProjectorScreen(
                                 formError = "BTC spot price is unavailable."
                                 return@Button
                             }
-                            val metrics = wealthScopeMetrics(utxos, spends, purchases, fundId, spot)
+                            val metrics = wealthScopeMetrics(utxos, spends, purchasesByGroup, fundId, spot)
                             if (metrics.startingSats <= 0) {
                                 formError = "No unspent sats in the selected scope."
                                 return@Button

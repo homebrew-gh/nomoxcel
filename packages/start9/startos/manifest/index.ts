@@ -1,5 +1,5 @@
 import { setupManifest } from '@start9labs/start-sdk'
-import { long, short } from './i18n'
+import { installAlert, long, short, updateAlert } from './i18n'
 
 export const manifest = setupManifest({
   id: 'nomoxcel-utxo',
@@ -13,30 +13,38 @@ export const manifest = setupManifest({
   volumes: ['main'],
   images: {
     main: {
-      // Default: build from apps/web/Dockerfile during `make x86`.
-      // If docker build fails on your host, run `make image-import` first, then
-      // temporarily switch to dockerTag (local image, no pull):
-      //   source: { dockerTag: 'start9/nomoxcel-utxo/main:0.2.3' },
+      // `make x86-import` swaps this for a local image (scripts/pack-local-image.sh).
       source: {
         dockerBuild: {
-          workdir: '../../apps/web',
+          dockerfile: 'packages/start9/image/Dockerfile',
+          workdir: '../..',
         },
       },
       arch: ['x86_64', 'aarch64'],
     },
   },
   alerts: {
-    install: null,
-    update: null,
-    uninstall: null,
+    install: installAlert,
+    update: updateAlert,
+    uninstall: installAlert,
     restore: null,
     start: null,
     stop: null,
   },
   dependencies: {
+    mempool: {
+      description:
+        'Optional: when installed, NoMoXcel gets the bitcoin price from your own Mempool before asking mempool.space.',
+      optional: true,
+      s9pk: null,
+      metadata: {
+        title: 'Mempool',
+        icon: '../assets/mempool.svg',
+      },
+    },
     'nostr-rs-relay': {
       description:
-        'Recommended local Nostr relay for syncing encrypted UTXO metadata between devices.',
+        'Optional: when installed, NoMoXcel can send its notices through your own relay, as private Nostr messages.',
       optional: true,
       s9pk: null,
       metadata: {

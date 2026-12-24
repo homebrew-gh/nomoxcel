@@ -6,6 +6,7 @@ import { useBtcUnit } from "../../lib/btcUnit";
 import { formatUsd } from "../../lib/format";
 import {
   availableTaxYears,
+  shownTaxYear,
   downloadTextFile,
   form8949Csv,
   runTaxFilingExport,
@@ -13,21 +14,18 @@ import {
   turbotaxCapitalGainsCsv,
   type TaxFilingExportResult,
 } from "../../lib/taxFilingExport";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 export function TaxFilingExportRoute() {
   const { spends, utxos, purchases, purchaseGroups, transfers, loading } =
-    useRelayData();
+    useHouseholdData();
   const { formatAmount } = useBtcUnit();
 
   const years = useMemo(() => availableTaxYears(spends), [spends]);
-  const [taxYear, setTaxYear] = useState<string>(() => {
-    const currentYear = String(new Date().getUTCFullYear());
-    return years.includes(currentYear) ? currentYear : years[0] ?? currentYear;
-  });
+  const [pickedYear, setPickedYear] = useState<string | null>(null);
+  const taxYear = shownTaxYear(pickedYear, years, String(new Date().getUTCFullYear()));
 
   const result = useMemo(() => {
-    if (!taxYear) return null;
     return runTaxFilingExport({
       taxYear,
       spends,
@@ -53,7 +51,7 @@ export function TaxFilingExportRoute() {
         <p>
           This export uses spend records you logged when selling BTC (including per-UTXO
           disposals, sale price, fees, and purchase-linked cost basis). All files are built in
-          your browser from relay-synced data.
+          your browser from the records on your server.
         </p>
         <p>
           Review every row before filing. This is not tax advice and does not replace a CPA for
@@ -67,7 +65,7 @@ export function TaxFilingExportRoute() {
           <select
             className="input"
             value={taxYear}
-            onChange={(event) => setTaxYear(event.target.value)}
+            onChange={(event) => setPickedYear(event.target.value)}
           >
             {years.length === 0 ? (
               <option value={taxYear}>{taxYear} (no spends yet)</option>
@@ -249,8 +247,7 @@ function TaxFilingExportResults({
         </>
       ) : (
         <p className="text-sm text-onSurfaceVariant">
-          No exportable rows for {result.taxYear}. Record spends when you sell BTC (Android or
-          Linux clients support per-UTXO disposal detail).
+          No exportable rows for {result.taxYear}. Record spends when you sell BTC.
         </p>
       )}
     </div>

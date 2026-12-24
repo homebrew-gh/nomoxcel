@@ -15,10 +15,10 @@ import {
 import { formatCalendarDate, formatDate, formatUsd } from "../../lib/format";
 import { useBtcUnit } from "../../lib/btcUnit";
 import type { Spend } from "../../lib/appData";
-import { useRelayData } from "../../lib/useRelayData";
-import { isPendingUtxo } from "../../lib/transferMath";
+import { useHouseholdData } from "../../lib/householdData";
 
 const PAGE_SIZE = 10;
+
 
 export function SpendsTab() {
   const {
@@ -35,7 +35,7 @@ export function SpendsTab() {
     utxos,
     transfers,
     wallets,
-  } = useRelayData();
+  } = useHouseholdData();
   const { formatAmount } = useBtcUnit();
   const [editSpend, setEditSpend] = useState<Spend | null>(null);
   const [deleteSpendId, setDeleteSpendId] = useState<string | null>(null);
@@ -85,20 +85,12 @@ export function SpendsTab() {
               type="button"
               className="btn-primary text-sm"
               onClick={() => setShowRecordSpend(true)}
-              disabled={
-                syncing || !utxos.some((utxo) => !isPendingUtxo(utxo))
-              }
-              title={
-                utxos.length > 0 &&
-                !utxos.some((utxo) => !isPendingUtxo(utxo))
-                  ? "Finalize a pending transfer destination before spending it."
-                  : undefined
-              }
+              disabled={syncing || utxos.length === 0}
             >
               Record spend
             </button>
             <button className="btn-ghost text-sm" onClick={reload} disabled={loading || syncing}>
-              {loading ? "Loading…" : syncing ? "Syncing…" : "Refresh relay"}
+              {loading ? "Loading…" : syncing ? "Syncing…" : "Refresh"}
             </button>
             <Link to="/app/home/insights/tax-filing-export" className="btn-ghost text-sm">
               Tax export →
@@ -113,7 +105,7 @@ export function SpendsTab() {
             detail={
               spendsUpdatedAt
                 ? `Updated ${formatDate(spendsUpdatedAt)}`
-                : "Loaded from io.nomoxcel.utxo.spends"
+                : "None yet"
             }
             tone="primary"
           />
@@ -147,7 +139,7 @@ export function SpendsTab() {
             columns={["Date", "Vendor", "Sats", "Proceeds", "Basis", "Gain / loss", ""]}
           >
             {loading ? (
-              <MutedTableRow colSpan={7}>Loading spends from relay…</MutedTableRow>
+              <MutedTableRow colSpan={7}>Loading spends…</MutedTableRow>
             ) : sortedSpends.length > 0 ? (
               visibleSpends.map((spend) => {
                 const proceeds = spendProceedsUsd(spend);
@@ -213,7 +205,7 @@ export function SpendsTab() {
               <MutedTableRow colSpan={7}>
                 <EmptyState
                   title="No spend records yet"
-                  description="Spends recorded on Android or Linux appear here after sync."
+                  description="Record a sale and it appears here."
                 />
               </MutedTableRow>
             )}
@@ -308,7 +300,9 @@ export function SpendsTab() {
           onClose={() => !deleting && setDeleteSpendId(null)}
         >
           <ConfirmDeletePanel
-            message="Disposed sats will be added back to the matching UTXO rows on your relay. If an output was fully removed, a minimal row is re-created (you may need to re-link wallet or labels)."
+            message={
+              "This undoes the sale: its coins come back exactly as they were, with their purchase lots, wallet and labels."
+            }
             busy={deleting || syncing}
             onCancel={() => setDeleteSpendId(null)}
             onConfirm={async () => {

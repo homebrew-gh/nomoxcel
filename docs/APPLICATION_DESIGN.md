@@ -1,5 +1,7 @@
 # Application design: data, flows, and UI
 
+> **History.** This describes the old relay apps. NoMoXcel now has its own server ([ARCHITECTURE.md](ARCHITECTURE.md)), and only the importer still reads this data, from an export.
+
 This doc describes how the app should look and behave: what data the user enters, how it’s stored, and how screens/flows support purchases, UTXOs, wallets, groups, and summaries.
 
 **Both the Linux and Android apps must implement the same logic** for login, relay setup, and every data feature (purchases, UTXOs, groups, wallets, summary). The Linux app is the reference implementation; Android must mirror its behavior and use the same d-tags, payload shapes, and sync patterns so the two apps stay compatible and data stays in sync across devices.
@@ -172,7 +174,7 @@ Fund/year/wallet filters (where supported) further restrict the set of UTXOs and
 - **Screens**: Login (nsec) → Relay setup (wss:// only) → Main (purchases list + add purchase).
 - **Main**: Add purchase form at top; purchase list below with columns: Exchange, Date, Sats, Price (USD), ≈USD, Reference. Refresh and Log out; Settings menu with Relay settings (list relays, connection status, add relay, wss:// only).
 - **Data**: Auto-loads purchases when Main opens if relay is set; same d-tag and payload as CLI (`io.nomoxcel.utxo.purchases`, `PurchaseListPayload`). BTC price in top-right (external API, local display only).
-- **Local storage**: Credentials file (nsec + primary relay); relays file (one wss:// URL per line). See [PLATFORM_PARITY.md](PLATFORM_PARITY.md) for details so Android can implement equivalent behavior for cross-platform sync.
+- **Local storage**: Credentials file (nsec + primary relay); relays file (one wss:// URL per line).
 
 ### 4.2 Android app
 
@@ -187,7 +189,7 @@ Fund/year/wallet filters (where supported) further restrict the set of UTXOs and
 
 **Relay and auth**: Use the same login and relay-onboarding flow as in § 0 (nsec, then relay URL with connect check, store both). **Accept only wss://** for relay URLs (reject ws://). On relay, use NIP-42 auth before subscribing or publishing; if the relay requires auth, use a **long-lived subscription** (do not rely on a single short-lived fetch) so that after the relay sends AUTH and resubscribes, the app still receives events—same approach as the Linux app for `list` / `purchase list`.
 
-**Cross-platform sync testing**: For purchases (and later UTXOs, groups, wallets) to stay in sync between Linux and Android, both apps must use the same d-tags, payload shapes, and replaceable-event read/write pattern. See [PLATFORM_PARITY.md](PLATFORM_PARITY.md) for a Linux GUI reference and an Android parity checklist so you can implement equivalent functionality and test sync.
+**Cross-platform sync testing**: For purchases (and later UTXOs, groups, wallets) to stay in sync between Linux and Android, both apps must use the same d-tags, payload shapes, and replaceable-event read/write pattern.
 
 ---
 

@@ -1,0 +1,14 @@
+# For the build whose context is this folder (packages/start9/image/Dockerfile).
+**/node_modules
+**/target
+**/dist
+**/.pack
+**/.env*
+.git
+.crate
+apps/android
+apps/linux
+apps/web/server
+*.s9pk
+*.tar
+*.zip

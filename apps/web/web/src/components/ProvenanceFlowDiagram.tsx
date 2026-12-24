@@ -315,7 +315,11 @@ function DetailPanel({
     return (
       <div className="rounded-card border border-outline bg-surface p-4 space-y-3 text-sm">
         <div className="font-semibold text-onSurface">UTXO</div>
-        <Row label="Id" value={node.utxoId} mono />
+        <Row
+          label="Transaction id"
+          value={node.subtitle}
+          mono
+        />
         <Row label="Wallet" value={node.walletName ?? "Unassigned"} />
         <Row
           label="Amount"
@@ -389,7 +393,7 @@ function DetailPanel({
           value={transfer.sources
             .map(
               (source) =>
-                `${source.utxo_id} (${transferWalletDisplayName(
+                `${coinName(source)} (${transferWalletDisplayName(
                   source.wallet_id,
                   source.wallet_name,
                   wallets,
@@ -397,7 +401,7 @@ function DetailPanel({
             )
             .join(", ")}
         />
-        <Row label="Destination" value={transfer.destination.utxo_id} mono />
+        <Row label="Destination" value={coinName(transfer.destination)} mono />
         <Row
           label="Destination wallet"
           value={transferWalletDisplayName(
@@ -469,4 +473,9 @@ function Row({
       </span>
     </div>
   );
+}
+
+/** A coin by its transaction and output: its id says nothing to a person. */
+function coinName(coin: { utxo_id: string; txid: string; vout: number }): string {
+  return coin.txid === "pending" ? "No transaction id" : `${coin.txid}#${coin.vout}`;
 }

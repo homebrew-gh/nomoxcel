@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { Spend } from "../lib/appData";
-import { normalizePurchaseDateInput } from "../lib/relayMutations";
+import { normalizePurchaseDateInput } from "../lib/purchaseMath";
 import { useBtcUnit } from "../lib/btcUnit";
 
 export type EditSpendInput = {

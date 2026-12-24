@@ -21,7 +21,7 @@ import { useBtcUnit } from "../../lib/btcUnit";
 import { useBtcPrice } from "../../lib/btcPrice";
 import { unspentUtxos } from "../../lib/taxImpactCalculator";
 import { wealthScopeMetrics } from "../../lib/wealthProjector";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 const TERM_OPTIONS = [
   { months: 12, label: "1 yr" },
@@ -46,7 +46,7 @@ function parsePctInput(raw: string): number | null {
 }
 
 export function BtcLoanCalculatorRoute() {
-  const { funds, utxos, purchases, spends, loading } = useRelayData();
+  const { funds, utxos, purchases, purchaseGroups, spends, loading } = useHouseholdData();
   const { usd: spotUsd } = useBtcPrice();
   const { formatAmount } = useBtcUnit();
 
@@ -83,10 +83,11 @@ export function BtcLoanCalculatorRoute() {
       utxos,
       spends,
       purchases,
+      purchaseGroups,
       fundId,
       spotUsd,
     });
-  }, [fundId, purchases, spends, spotUsd, utxos]);
+  }, [fundId, purchases, purchaseGroups, spends, spotUsd, utxos]);
 
   const applyPreset = (preset: LoanLtvPreset) => {
     setLtvPreset(preset);

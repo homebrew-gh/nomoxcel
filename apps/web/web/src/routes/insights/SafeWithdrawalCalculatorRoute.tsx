@@ -20,7 +20,7 @@ import {
 } from "../../lib/taxProfile";
 import { unspentUtxos, unspentUtxosInFund } from "../../lib/taxImpactCalculator";
 import { usStateName } from "../../lib/usStates";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 const HORIZON_OPTIONS = [10, 20, 30] as const;
 
@@ -44,7 +44,7 @@ function parsePctInput(raw: string): number | null {
 
 export function SafeWithdrawalCalculatorRoute() {
   const { funds, utxos, purchases, purchaseGroups, spends, taxProfile, loading } =
-    useRelayData();
+    useHouseholdData();
   const { usd: spotUsd } = useBtcPrice();
   const { formatAmount } = useBtcUnit();
 

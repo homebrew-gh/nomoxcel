@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.nomoxcel.utxo.data.Purchase
+import io.nomoxcel.utxo.data.server.decimal
 import io.nomoxcel.utxo.ui.parseDateToInstant
 import java.time.format.DateTimeFormatter
 import java.util.UUID
@@ -68,7 +69,7 @@ fun AddPurchaseSheet(
             exchangeTrim.isBlank() -> error = "Enter exchange name"
             purchaseDate.isBlank() -> error = "Enter purchase date"
             normalizedDate == null -> error = "Invalid date format (use YYYY-MM-DD)"
-            sats == null || sats < 0 -> error = "Enter a valid amount in sats"
+            sats == null || sats <= 0 -> error = "Enter a valid amount in sats"
             price == null || price < 0 -> error = "Enter a valid USD price per BTC"
             else -> {
                 val purchase = Purchase(
@@ -180,7 +181,7 @@ fun AddPurchaseSheet(
             onClick = { submit() },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Save to relay")
+            Text("Save")
         }
     }
 }
@@ -195,7 +196,7 @@ fun EditPurchaseSheet(
     var exchange by rememberSaveable(purchase.id) { mutableStateOf(purchase.exchange) }
     var purchaseDate by rememberSaveable(purchase.id) { mutableStateOf(normalizeDateInput(purchase.purchaseDate.take(10)) ?: purchase.purchaseDate.take(10)) }
     var btcAmountSats by rememberSaveable(purchase.id) { mutableStateOf(purchase.btcAmountSats.toString()) }
-    var btcPriceUsd by rememberSaveable(purchase.id) { mutableStateOf(purchase.btcPriceUsd.toString()) }
+    var btcPriceUsd by rememberSaveable(purchase.id) { mutableStateOf(decimal(purchase.btcPriceUsd)) }
     var referenceNumber by rememberSaveable(purchase.id) { mutableStateOf(purchase.referenceNumber ?: "") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -216,7 +217,7 @@ fun EditPurchaseSheet(
             exchangeTrim.isBlank() -> error = "Enter exchange name"
             purchaseDate.isBlank() -> error = "Enter purchase date"
             normalizedDate == null -> error = "Invalid date format (use YYYY-MM-DD)"
-            sats == null || sats < 0 -> error = "Enter a valid amount in sats"
+            sats == null || sats <= 0 -> error = "Enter a valid amount in sats"
             price == null || price < 0 -> error = "Enter a valid USD price per BTC"
             else -> {
                 onSubmit(
@@ -335,5 +336,5 @@ fun EditPurchaseSheet(
  */
 private fun normalizeDateInput(raw: String): String? {
     val inst = parseDateToInstant(raw) ?: return null
-    return java.time.LocalDate.ofInstant(inst, java.time.ZoneOffset.UTC).toString()
+    return inst.atOffset(java.time.ZoneOffset.UTC).toLocalDate().toString()
 }

@@ -16,18 +16,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ShowChart
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -36,39 +36,33 @@ import io.nomoxcel.utxo.data.BtcUsdHistoryPoint
 import io.nomoxcel.utxo.data.Fund
 import io.nomoxcel.utxo.data.Purchase
 import io.nomoxcel.utxo.data.PurchaseGroup
+import io.nomoxcel.utxo.data.SalesMetrics
 import io.nomoxcel.utxo.data.Spend
+import io.nomoxcel.utxo.data.SummaryFilter
+import io.nomoxcel.utxo.data.SummaryMetrics
 import io.nomoxcel.utxo.data.Utxo
 import io.nomoxcel.utxo.data.Wallet
-import io.nomoxcel.utxo.data.spendMetricSlices
-import io.nomoxcel.utxo.data.spendableSatsFromUtxos
+import io.nomoxcel.utxo.data.computeSales
+import io.nomoxcel.utxo.data.computeSummary
+import io.nomoxcel.utxo.data.filterableWallets
+import io.nomoxcel.utxo.data.summarySelectionLabel
 import io.nomoxcel.utxo.data.utxosHeldForCurrentSummary
 import io.nomoxcel.utxo.ui.GlowCard
 import io.nomoxcel.utxo.ui.SatsText
-import io.nomoxcel.utxo.ui.theme.LocalMonoTypography
-import io.nomoxcel.utxo.data.filterUtxosForSummary
-import io.nomoxcel.utxo.data.investedUsdFromSummarySlices
-import io.nomoxcel.utxo.data.investedUsdFromUtxos
-import io.nomoxcel.utxo.data.noUtxoScopeFilter
-import io.nomoxcel.utxo.data.proportionalSummaryPurchaseSlices
-import io.nomoxcel.utxo.data.purchasesFromSummarySlices
-import io.nomoxcel.utxo.data.summarySelectionLabel
+import io.nomoxcel.utxo.ui.byGroupId
 import io.nomoxcel.utxo.ui.formatHoldPeriod
 import io.nomoxcel.utxo.ui.formatSignedPercent
-import io.nomoxcel.utxo.ui.returnMetricsForPurchases
-import io.nomoxcel.utxo.ui.byGroupId
-import kotlin.math.roundToLong
+import io.nomoxcel.utxo.ui.theme.LocalMonoTypography
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
-import java.text.NumberFormat
 import java.util.Locale
 
-/** Scope for summary: Current = unspent UTXOs only; All Time = all purchases ever. */
+/** Current is what is held now; All Time adds what was sold. */
 private enum class SummaryScope { Current, AllTime }
 
 /**
- * Summary metrics per APPLICATION_DESIGN.md §3.
- * Total BTC (sats) = spendable balance (UTXO amount minus on-chain fees).
- * Network fees remain visible separately for tax. Year filter uses purchase totals for tax.
+ * What is held, what it cost and what was sold, for the funds, wallets and year picked. The figures come
+ * from SummaryMath, which the web app's arithmetic is held to as well.
  */
 @Composable
 fun SummaryScreen(
@@ -97,25 +91,12 @@ fun SummaryScreen(
         years.sortedDescending()
     }
 
-    val chartStackSats = remember(
-        selectedScope,
-        selectedFundIds,
-        selectedWalletIds,
-        selectedYear,
-        purchases,
-        utxos,
-        spends
-    ) {
-        summaryChartStackSats(
-            selectedScope = selectedScope,
-            selectedYear = selectedYear,
-            selectedFundIds = selectedFundIds,
-            selectedWalletIds = selectedWalletIds,
-            purchases = purchases,
-            utxos = utxos,
-            spends = spends
-        )
-    }
+    val purchasesByGroupId = remember(purchases, purchaseGroups) { purchases.byGroupId(purchaseGroups) }
+    val filter = SummaryFilter(selectedFundIds, selectedWalletIds, selectedYear)
+    val heldUtxos = remember(utxos, spends) { utxosHeldForCurrentSummary(utxos, spends) }
+    val metrics = remember(filter, heldUtxos, purchasesByGroupId, btcPriceUsd) { computeSummary(heldUtxos, purchasesByGroupId, filter, btcPriceUsd) }
+    val sales = remember(filter, spends) { computeSales(spends, filter) }
+    val chartStackSats = metrics.totalSats
 
     val chartFilterLabel = remember(
         selectedScope,
@@ -247,7 +228,7 @@ fun SummaryScreen(
                     onClick = { selectedWalletIds = emptySet() },
                     label = { Text("All") }
                 )
-                wallets.forEach { w ->
+                filterableWallets(wallets, heldUtxos).forEach { w ->
                     FilterChip(
                         selected = w.id in selectedWalletIds,
                         onClick = {
@@ -291,214 +272,24 @@ fun SummaryScreen(
         }
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Precompute groupId → purchases once per `purchases` change. The spend P/L loop below
-        // calls `spendMetricSlices` per spend and used to rebuild this filter inside the
-        // `utxoCostBasisUsdTotal` helper for every spend disposal.
-        val purchasesByGroupId = remember(purchases, purchaseGroups) { purchases.byGroupId(purchaseGroups) }
-
         key(selectedScope, selectedFundIds, selectedWalletIds, selectedYear) {
-            val utxosForMetrics = filterUtxosForSummary(utxos, selectedFundIds, selectedWalletIds)
-            val utxoById = utxosForMetrics.associateBy { it.id }
-            val scopeFilterActive = !noUtxoScopeFilter(selectedFundIds, selectedWalletIds)
-            val pricePerSat = btcPriceUsd?.let { it / 100_000_000.0 } ?: 0.0
-
-            if (selectedYear != null) {
-                val year = selectedYear!!
-                val spendsInYear = spends.filter { s ->
-                    s.spendDate?.startsWith(year) == true &&
-                        (!scopeFilterActive || s.utxoIds.any { it in utxoById })
-                }
-                if (spendsInYear.isNotEmpty()) {
-                    var satsSpentInYear = 0L
-                    var costBasisSpends = 0.0
-                    var proceedsSpends = 0.0
-                    for (s in spendsInYear) {
-                        val slices = spendMetricSlices(s, utxoById, purchasesByGroupId)
-                        if (slices.isEmpty()) continue
-                        val totalSatsSpend = s.totalSats
-                        val netProceeds = s.totalSats * (s.sellPriceUsd / 100_000_000.0) - (s.saleFeesUsd ?: 0.0)
-                        for (sl in slices) {
-                            satsSpentInYear += sl.satsDisposed
-                            costBasisSpends += sl.costBasisUsd
-                            val share = if (totalSatsSpend > 0) sl.satsDisposed.toDouble() / totalSatsSpend else 0.0
-                            proceedsSpends += netProceeds * share
-                        }
-                    }
-                    val plSpends = proceedsSpends - costBasisSpends
-                    val returnPctSpends = if (costBasisSpends > 0) (plSpends / costBasisSpends) * 100.0 else null
-                    Text(
-                        text = "Spends in $year",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(vertical = 8.dp)
-                    )
-                    MetricCardSats(label = "Sats spent", value = satsSpentInYear)
-                    MetricCard(label = "Cost basis of spends (USD)", value = formatUsd(costBasisSpends))
-                    MetricCard(
-                        label = "P/L of spends (USD)",
-                        value = formatUsd(plSpends),
-                        valueColor = if (plSpends < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32)
-                    )
-                    MetricCard(
-                        label = "Return % of spends",
-                        value = returnPctSpends?.let { formatPercent(it) } ?: "—",
-                        valueColor = returnPctSpends?.let { if (it < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32) }
-                    )
+            val year = selectedYear
+            if (year != null) {
+                if (sales.sats > 0) {
+                    SectionTitle("Spends in $year")
+                    SalesCards(sales)
                     Spacer(modifier = Modifier.height(16.dp))
                 }
-                // Year filter: purchase dollars from UTXO allocations in this year.
-                val slicesFromYear = proportionalSummaryPurchaseSlices(utxosForMetrics, purchasesByGroupId)
-                    .filter { it.purchase.purchaseDate.startsWith(year) }
-                val purchasesFromYear = purchasesFromSummarySlices(slicesFromYear)
-                val totalSatsBoughtYear = slicesFromYear.sumOf { it.receivedSats.roundToLong() }
-                val totalUsdYear = investedUsdFromSummarySlices(slicesFromYear)
-                val unspentCostBasisAvgPerBtc =
-                    if (totalSatsBoughtYear > 0) totalUsdYear * 100_000_000.0 / totalSatsBoughtYear else 0.0
-                val unspentCurrentValue = btcPriceUsd?.let { totalSatsBoughtYear * (it / 100_000_000.0) }
-                val unspentPl = unspentCurrentValue?.let { it - totalUsdYear }
-                val unspentReturnPct = when {
-                    totalUsdYear <= 0 -> null
-                    unspentPl != null -> (unspentPl / totalUsdYear) * 100.0
-                    else -> null
-                }
-                val returnMetrics = returnMetricsForPurchases(
-                    purchasesFromYear,
-                    totalUsdYear,
-                    unspentCurrentValue,
-                )
-                Text(
-                    text = "Purchases in $year",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(vertical = 8.dp)
-                )
-                MetricCardSats(label = "Sats purchased", value = totalSatsBoughtYear)
-                MetricCard(
-                    label = "Current value (USD)",
-                    value = unspentCurrentValue?.let { formatUsd(it) } ?: "—"
-                )
-                MetricCard(label = "Invested (USD)", value = formatUsd(totalUsdYear))
-                MetricCard(label = "Avg buy price ($/BTC)", value = formatUsd(unspentCostBasisAvgPerBtc))
-                MetricCard(
-                    label = "Unrealized P/L",
-                    labelDetail = unspentReturnPct?.let { "${formatSignedPercent(it)} total return" },
-                    value = unspentPl?.let { formatUsd(it) } ?: "—",
-                    detail = if (unspentReturnPct == null) "Mark-to-market vs purchase lots" else null,
-                    valueColor = unspentPl?.let { if (it < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32) }
-                )
-                MetricCard(
-                    label = "CAGR",
-                    value = formatSignedPercent(returnMetrics.cagrPct),
-                    detail = returnMetrics.cagrSpanDays?.let {
-                        "Since first purchase · ${formatHoldPeriod(it)}"
-                    } ?: if (btcPriceUsd != null) "Purchase lots in active filter" else "BTC price unavailable",
-                    valueColor = returnMetrics.cagrPct?.let {
-                        if (it < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32)
-                    }
-                )
-            } else if (selectedScope == SummaryScope.Current) {
-                val unspentUtxos = utxosHeldForCurrentSummary(utxosForMetrics, spends)
-                val networkFeesSats = unspentUtxos.sumOf { it.feesSats ?: 0L }
-                val spendableSats = spendableSatsFromUtxos(unspentUtxos)
-                val scopedSlices = proportionalSummaryPurchaseSlices(unspentUtxos, purchasesByGroupId)
-                val purchasesInScope = purchasesFromSummarySlices(scopedSlices)
-                val investedUsd = investedUsdFromUtxos(unspentUtxos, purchasesByGroupId)
-                val grossSatsHeld = unspentUtxos.sumOf { it.amountSats }
-                val costBasisAvgPerBtc =
-                    if (grossSatsHeld > 0) investedUsd * 100_000_000.0 / grossSatsHeld else 0.0
-                val currentValueUsd = if (btcPriceUsd != null) spendableSats * pricePerSat else null
-                val unrealizedPlUsd = currentValueUsd?.let { it - investedUsd }
-                val returnPct = when {
-                    investedUsd <= 0 -> null
-                    unrealizedPlUsd != null -> (unrealizedPlUsd / investedUsd) * 100.0
-                    else -> null
-                }
-                val returnMetrics = returnMetricsForPurchases(
-                    purchasesInScope,
-                    investedUsd,
-                    currentValueUsd,
-                )
-
-                MetricCardSats(label = "Spendable sats", value = spendableSats)
-                MetricCard(
-                    label = "Current value (USD)",
-                    value = currentValueUsd?.let { formatUsd(it) } ?: "—"
-                )
-                MetricCard(label = "Invested (USD)", value = formatUsd(investedUsd))
-                MetricCard(label = "Avg buy price ($/BTC)", value = formatUsd(costBasisAvgPerBtc))
-                MetricCard(
-                    label = "Unrealized P/L",
-                    labelDetail = returnPct?.let { "${formatSignedPercent(it)} total return" },
-                    value = unrealizedPlUsd?.let { formatUsd(it) } ?: "—",
-                    detail = if (returnPct == null) "Mark-to-market vs purchase lots" else null,
-                    valueColor = unrealizedPlUsd?.let { if (it < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32) }
-                )
-                MetricCard(
-                    label = "CAGR",
-                    value = formatSignedPercent(returnMetrics.cagrPct),
-                    detail = returnMetrics.cagrSpanDays?.let {
-                        "Since first purchase · ${formatHoldPeriod(it)}"
-                    } ?: if (btcPriceUsd != null) "Purchase lots in active filter" else "BTC price unavailable",
-                    valueColor = returnMetrics.cagrPct?.let {
-                        if (it < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32)
-                    }
-                )
-                MetricCardSats(label = "Network fees (sats)", value = networkFeesSats)
+                SectionTitle("Purchases in $year")
+                HoldingCards("Sats still held", metrics, btcPriceUsd != null)
             } else {
-                val scopedSlices = proportionalSummaryPurchaseSlices(utxosForMetrics, purchasesByGroupId)
-                val purchasesFiltered = purchasesFromSummarySlices(scopedSlices)
-                val spendableSatsAllTime = spendableSatsFromUtxos(utxosForMetrics)
-                val investedUsdAllTime = investedUsdFromUtxos(utxosForMetrics, purchasesByGroupId)
-                val grossSatsHeldAllTime = utxosForMetrics.sumOf { it.amountSats }
-                val costBasisAvgPerBtcAllTime =
-                    if (grossSatsHeldAllTime > 0) investedUsdAllTime * 100_000_000.0 / grossSatsHeldAllTime else 0.0
-                val satsSpent = if (scopeFilterActive) {
-                    spends.filter { s -> s.utxoIds.any { it in utxoById } }.sumOf { it.totalSats }
-                } else {
-                    spends.sumOf { it.totalSats }
+                HoldingCards("Spendable sats", metrics, btcPriceUsd != null)
+                MetricCardSats(label = "Network fees (sats)", value = metrics.networkFeesSats)
+                if (selectedScope == SummaryScope.AllTime && sales.sats > 0) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    SectionTitle("All spends")
+                    SalesCards(sales)
                 }
-                val networkFeesSatsAllTime = utxosForMetrics.sumOf { it.feesSats ?: 0L }
-                val currentValueUsd = if (btcPriceUsd != null) spendableSatsAllTime * pricePerSat else null
-                val unrealizedPlUsd = currentValueUsd?.let { it - investedUsdAllTime }
-                val returnPct = when {
-                    investedUsdAllTime <= 0 -> null
-                    unrealizedPlUsd != null -> (unrealizedPlUsd / investedUsdAllTime) * 100.0
-                    else -> null
-                }
-                val returnMetrics = returnMetricsForPurchases(
-                    purchasesFiltered,
-                    investedUsdAllTime,
-                    currentValueUsd,
-                )
-
-                MetricCardSats(label = "Spendable sats", value = spendableSatsAllTime)
-                MetricCard(
-                    label = "Current value (USD)",
-                    value = currentValueUsd?.let { formatUsd(it) } ?: "—"
-                )
-                MetricCard(label = "Invested (USD)", value = formatUsd(investedUsdAllTime))
-                MetricCard(label = "Avg buy price ($/BTC)", value = formatUsd(costBasisAvgPerBtcAllTime))
-                MetricCard(
-                    label = "Unrealized P/L",
-                    labelDetail = returnPct?.let { "${formatSignedPercent(it)} total return" },
-                    value = unrealizedPlUsd?.let { formatUsd(it) } ?: "—",
-                    detail = if (returnPct == null) "Mark-to-market vs purchase lots" else null,
-                    valueColor = unrealizedPlUsd?.let { if (it < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32) }
-                )
-                MetricCard(
-                    label = "CAGR",
-                    value = formatSignedPercent(returnMetrics.cagrPct),
-                    detail = returnMetrics.cagrSpanDays?.let {
-                        "Since first purchase · ${formatHoldPeriod(it)}"
-                    } ?: if (btcPriceUsd != null) "Purchase lots in active filter" else "BTC price unavailable",
-                    valueColor = returnMetrics.cagrPct?.let {
-                        if (it < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32)
-                    }
-                )
-                MetricCardSats(label = "Sats spent", value = satsSpent)
-                MetricCardSats(label = "Network fees (sats)", value = networkFeesSatsAllTime)
             }
         }
     }
@@ -532,42 +323,6 @@ fun SummaryScreen(
     }
 }
 
-/**
- * Sats used for the value chart: spendable sats for Current/All Time; purchase sats when a year is selected.
- */
-private fun summaryChartStackSats(
-    selectedScope: SummaryScope,
-    selectedYear: String?,
-    selectedFundIds: Set<String>,
-    selectedWalletIds: Set<String>,
-    purchases: List<Purchase>,
-    utxos: List<Utxo>,
-    spends: List<Spend>,
-): Long {
-    val utxosForMetrics = filterUtxosForSummary(utxos, selectedFundIds, selectedWalletIds)
-    val scopeFilterActive = !noUtxoScopeFilter(selectedFundIds, selectedWalletIds)
-
-    if (selectedYear != null) {
-        val year = selectedYear
-        val groupIdsInScope = utxosForMetrics.mapNotNull { it.groupId }.toSet()
-        val purchasesFromYear = if (!scopeFilterActive) {
-            purchases.filter { it.purchaseDate.startsWith(year) }
-        } else {
-            purchases.filter {
-                it.groupId != null && it.groupId in groupIdsInScope && it.purchaseDate.startsWith(year)
-            }
-        }
-        return purchasesFromYear.sumOf { it.btcAmountSats }
-    }
-
-    return when (selectedScope) {
-        SummaryScope.Current -> {
-            spendableSatsFromUtxos(utxosHeldForCurrentSummary(utxosForMetrics, spends))
-        }
-        SummaryScope.AllTime -> spendableSatsFromUtxos(utxosForMetrics)
-    }
-}
-
 private fun summaryChartFilterLabel(
     selectedScope: SummaryScope,
     selectedYear: String?,
@@ -590,6 +345,52 @@ private fun summaryChartFilterLabel(
 
 private fun toggleSummaryFilterSelection(current: Set<String>, id: String): Set<String> =
     if (id in current) current - id else current + id
+
+@Composable
+private fun SectionTitle(text: String) = Text(
+    text = text,
+    style = MaterialTheme.typography.titleMedium,
+    fontWeight = FontWeight.SemiBold,
+    color = MaterialTheme.colorScheme.primary,
+    modifier = Modifier.padding(vertical = 8.dp)
+)
+
+@Composable
+private fun gainColor(value: Double): Color = if (value < 0) MaterialTheme.colorScheme.error else Color(0xFF2E7D32)
+
+@Composable
+private fun SalesCards(sales: SalesMetrics) {
+    MetricCardSats(label = "Sats spent", value = sales.sats)
+    MetricCard(label = "Cost basis of spends (USD)", value = formatUsd(sales.basisUsd))
+    MetricCard(label = "P/L of spends (USD)", value = formatUsd(sales.profitUsd), valueColor = gainColor(sales.profitUsd))
+    MetricCard(label = "Return % of spends", value = sales.returnPct?.let { formatPercent(it) } ?: "—", valueColor = sales.returnPct?.let { gainColor(it) })
+}
+
+@Composable
+private fun HoldingCards(satsLabel: String, m: SummaryMetrics, hasPrice: Boolean) {
+    MetricCardSats(label = satsLabel, value = m.totalSats)
+    MetricCard(label = "Current value (USD)", value = m.currentValueUsd?.let { formatUsd(it) } ?: "—")
+    MetricCard(label = "Invested (USD)", value = formatUsd(m.investedUsd))
+    MetricCard(label = "Avg buy price ($/BTC)", value = m.avgUsdPerBtc?.let { formatUsd(it) } ?: "—")
+    MetricCard(
+        label = "Unrealized P/L",
+        labelDetail = m.returnPct?.let { "${formatSignedPercent(it)} total return" },
+        value = m.unrealizedPlUsd?.let { formatUsd(it) } ?: "—",
+        detail = if (m.returnPct == null) "Mark-to-market vs purchase lots" else null,
+        valueColor = m.unrealizedPlUsd?.let { gainColor(it) }
+    )
+    MetricCard(
+        label = "Yearly return",
+        value = formatSignedPercent(m.cagrPct),
+        detail = when {
+            m.cagrPct != null -> "Each purchase from its own day · first ${formatHoldPeriod(m.cagrSpanDays ?: 0.0)} ago"
+            !hasPrice -> "BTC price unavailable"
+            (m.cagrSpanDays ?: 365.0) < 365.0 -> "Shown a year after the first purchase"
+            else -> "Needs purchases with dates"
+        },
+        valueColor = m.cagrPct?.let { gainColor(it) }
+    )
+}
 
 @Composable
 private fun MetricCard(
@@ -676,10 +477,7 @@ private fun MetricCardSats(
     }
 }
 
-private val integerFormat = NumberFormat.getIntegerInstance(Locale.US)
 private val usdFormat = DecimalFormat("#,##0.00", DecimalFormatSymbols.getInstance(Locale.US))
-
-private fun formatInteger(value: Long): String = integerFormat.format(value)
 
 private fun formatUsd(value: Double): String {
     val formatted = usdFormat.format(kotlin.math.abs(value))

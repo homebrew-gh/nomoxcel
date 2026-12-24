@@ -1,45 +1,36 @@
 package io.nomoxcel.utxo.ui
 
-import io.nomoxcel.utxo.data.Purchase
-import kotlin.math.pow
+import java.time.Instant
 import java.util.Locale
+import kotlin.math.pow
+import kotlin.math.round
 
 private const val MS_PER_DAY = 86_400_000.0
 private const val DAYS_PER_YEAR = 365.25
 
-data class SummaryReturnMetrics(
-    val cagrPct: Double?,
-    val cagrSpanDays: Double?,
-)
+/** What a lot cost, and when it was bought. */
+data class CostFlow(val at: Instant?, val usd: Double)
 
-fun computeCagrPct(
-    currentValueUsd: Double?,
-    investedUsd: Double,
-    purchases: List<Purchase>,
-    asOfMs: Long = System.currentTimeMillis(),
-): Pair<Double?, Double?> {
-    if (currentValueUsd == null || investedUsd <= 0 || purchases.isEmpty()) return null to null
-    var earliest: Long? = null
-    for (purchase in purchases) {
-        val purchaseMs = parseDateToInstant(purchase.purchaseDate)?.toEpochMilli() ?: continue
-        if (earliest == null || purchaseMs < earliest) earliest = purchaseMs
+/**
+ * The yearly return: the one rate at which every purchase, each growing from its own day, makes up
+ * today's value. Under a year it would blow a few weeks up into a year, so then there is none.
+ * Returns it with the days since the first purchase, as the web app does.
+ */
+fun computeCagrPct(currentValueUsd: Double?, flows: List<CostFlow>, asOfMs: Long = System.currentTimeMillis()): Pair<Double?, Double?> {
+    if (currentValueUsd == null || currentValueUsd <= 0 || flows.isEmpty() || flows.any { it.at == null }) return null to null
+    val paid = flows.map { it.usd to maxOf(0.0, (asOfMs - it.at!!.toEpochMilli()) / MS_PER_DAY / DAYS_PER_YEAR) }
+    val spanDays = round(paid.maxOf { it.second } * DAYS_PER_YEAR)
+    if (spanDays < 365) return null to spanDays
+    fun worth(growth: Double) = paid.sumOf { (usd, years) -> usd * growth.pow(years) }
+    var low = 0.0
+    var high = 2.0
+    if (worth(low) >= currentValueUsd) return null to spanDays
+    while (worth(high) < currentValueUsd) high *= 2
+    repeat(100) {
+        val mid = (low + high) / 2
+        if (worth(mid) < currentValueUsd) low = mid else high = mid
     }
-    val firstMs = earliest ?: return null to null
-    val spanDays = maxOf(1.0, (asOfMs - firstMs) / MS_PER_DAY)
-    val years = spanDays / DAYS_PER_YEAR
-    val growthFactor = currentValueUsd / investedUsd
-    if (growthFactor <= 0) return null to spanDays
-    val cagrPct = (growthFactor.pow(1.0 / years) - 1.0) * 100.0
-    return cagrPct to spanDays
-}
-
-fun returnMetricsForPurchases(
-    purchases: List<Purchase>,
-    investedUsd: Double,
-    currentValueUsd: Double?,
-): SummaryReturnMetrics {
-    val (cagrPct, cagrSpanDays) = computeCagrPct(currentValueUsd, investedUsd, purchases)
-    return SummaryReturnMetrics(cagrPct, cagrSpanDays)
+    return (high - 1) * 100 to spanDays
 }
 
 fun formatSignedPercent(value: Double?): String {

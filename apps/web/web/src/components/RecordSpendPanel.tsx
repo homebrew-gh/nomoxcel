@@ -1,8 +1,9 @@
 import { useMemo, useState, type FormEvent } from "react";
 import type { Purchase, PurchaseGroup, Utxo } from "../lib/appData";
 import { useBtcUnit } from "../lib/btcUnit";
-import { formatUsd } from "../lib/format";
-import { normalizePurchaseDateInput, type RecordSpendInput } from "../lib/relayMutations";
+import { formatUsd, formatUtxoPrimaryLabel } from "../lib/format";
+import { normalizePurchaseDateInput } from "../lib/purchaseMath";
+import type { RecordSpendInput } from "../lib/spendMath";
 import {
   buildSpendDisposals,
   previewSpendDisposals,
@@ -14,6 +15,7 @@ export function RecordSpendPanel({
   purchases,
   purchaseGroups,
   busy,
+  initial,
   onClose,
   onSubmit,
 }: {
@@ -21,16 +23,18 @@ export function RecordSpendPanel({
   purchases: Purchase[];
   purchaseGroups: PurchaseGroup[];
   busy: boolean;
+  /** Coins and a date to start from, for a sale already seen on the chain. */
+  initial?: { utxoIds: string[]; date: string | null };
   onClose: () => void;
   onSubmit: (input: RecordSpendInput) => Promise<void>;
 }) {
   const { formatAmount } = useBtcUnit();
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [selected, setSelected] = useState<Set<string>>(new Set(initial?.utxoIds));
   const [satsById, setSatsById] = useState<Record<string, string>>({});
   const [sellPrice, setSellPrice] = useState("");
   const [vendor, setVendor] = useState("");
   const [fees, setFees] = useState("");
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(initial?.date ?? "");
   const [reference, setReference] = useState("");
   const [memo, setMemo] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -70,6 +74,8 @@ export function RecordSpendPanel({
     ],
   );
 
+  const unproven = utxos.filter((utxo) => selected.has(utxo.id) && isPendingUtxo(utxo)).length;
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
@@ -108,16 +114,11 @@ export function RecordSpendPanel({
       </p>
       <div className="max-h-56 space-y-2 overflow-y-auto">
         {utxos.map((utxo) => {
-          const pending = isPendingUtxo(utxo);
+          const name = formatUtxoPrimaryLabel(utxo);
           return (
           <label
             key={utxo.id}
             className="flex items-center justify-between gap-3 rounded-card border border-outline bg-bg px-3 py-2 text-sm"
-            title={
-              pending
-                ? "Finalize the original transfer destination before spending this UTXO."
-                : undefined
-            }
           >
             <span className="flex min-w-0 items-center gap-3">
               <input
@@ -134,16 +135,21 @@ export function RecordSpendPanel({
                   } else next.delete(utxo.id);
                   setSelected(next);
                 }}
-                disabled={busy || pending}
+                disabled={busy}
               />
-              <span className="truncate font-mono text-onSurface">{utxo.id}</span>
+              <span className="truncate font-mono text-onSurface">
+                {name}
+                {isPendingUtxo(utxo) ? (
+                  <span className="block text-xs text-warnDot">No transaction id</span>
+                ) : null}
+              </span>
             </span>
             {selected.has(utxo.id) ? (
               <input
                 className="input w-36 font-mono"
                 type="number"
                 inputMode="numeric"
-                aria-label={`Sats disposed for ${utxo.id}`}
+                aria-label={`Sats disposed for ${name}`}
                 value={satsById[utxo.id] ?? String(utxo.amount_sats)}
                 onChange={(event) =>
                   setSatsById((current) => ({
@@ -159,13 +165,19 @@ export function RecordSpendPanel({
               />
             ) : (
               <span className="shrink-0 text-onSurfaceVariant">
-                {pending ? "Finalize first" : formatAmount(utxo.amount_sats)}
+                {formatAmount(utxo.amount_sats)}
               </span>
             )}
           </label>
           );
         })}
       </div>
+      {unproven > 0 ? (
+        <p className="rounded-card border border-warnDot/40 bg-warnDot/10 px-3 py-2 text-sm text-warnDot" role="status">
+          {unproven === 1 ? "One coin here has" : `${unproven} coins here have`} no transaction id. You can sell
+          now and add it later on the UTXO tab, but until then the proof for your tax records is incomplete.
+        </p>
+      ) : null}
       <div className="grid gap-2 rounded-card border border-outline bg-bg p-3 text-sm sm:grid-cols-3">
         <span>Total: {formatAmount(preview.totalSats)}</span>
         <span>Net proceeds: {formatUsd(preview.proceedsUsd)}</span>
@@ -185,7 +197,7 @@ export function RecordSpendPanel({
           Cancel
         </button>
         <button type="submit" className="btn-primary" disabled={busy}>
-          {busy ? "Publishing…" : "Record spend"}
+          {busy ? "Saving…" : "Record spend"}
         </button>
       </div>
     </form>

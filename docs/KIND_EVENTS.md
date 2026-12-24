@@ -1,5 +1,7 @@
 # Nostr kind events
 
+> **History.** This describes the old relay apps. NoMoXcel now has its own server ([ARCHITECTURE.md](ARCHITECTURE.md)), and only the importer still reads this data, from an export.
+
 This document describes the **Nostr event kinds** and **data fields** used by nomoxcel-utxo. All app data is stored as replaceable events on the user’s relay; content is **NIP-44 encrypted** to the user’s own pubkey.
 
 For full JSON examples and schema versions, see [DATA_MODEL.md](DATA_MODEL.md).

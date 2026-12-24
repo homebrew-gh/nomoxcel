@@ -1,0 +1,4 @@
+[toolchain]
+# Pinned to the shared crate's version, so a new release can't bring new lints; bump on purpose.
+channel = "1.93.1"
+components = ["clippy", "rustfmt"]

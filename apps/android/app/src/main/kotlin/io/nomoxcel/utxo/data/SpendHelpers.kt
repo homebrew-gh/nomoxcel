@@ -2,7 +2,7 @@ package io.nomoxcel.utxo.data
 
 /**
  * Legacy spend: lists UTXO ids but no per-output disposal rows. Treated as full disposal of those rows
- * at save time (UTXO list was not updated). Used to avoid double-counting until data is repaired.
+ * at save time. Used to avoid double-counting.
  */
 fun isLegacyFullSpendOfUtxo(utxoId: String, spends: List<Spend>): Boolean =
     spends.any { spend -> utxoId in spend.utxoIds && spend.utxoDisposals.isNullOrEmpty() }
@@ -13,86 +13,57 @@ fun canSelectUtxoForSpend(utxo: Utxo, spends: List<Spend>): Boolean =
 
 /** Holdings for "current" summary: positive balance, excluding legacy double-count rows. */
 fun utxosHeldForCurrentSummary(utxos: List<Utxo>, spends: List<Spend>): List<Utxo> =
-    utxos.filter { u -> u.amountSats > 0L && !isLegacyFullSpendOfUtxo(u.id, spends) }
+    utxos.filter { canSelectUtxoForSpend(it, spends) }
 
-/** Sats available to spend: each UTXO output amount minus its on-chain fees. */
-fun spendableSatsFromUtxos(utxos: List<Utxo>): Long =
-    utxos.sumOf { u -> (u.amountSats - (u.feesSats ?: 0L)).coerceAtLeast(0L) }
+/**
+ * The sats the app shows as yours: every sat held. A coin's amount is already what arrived, so its fee
+ * isn't taken off a second time (SCHEMA Q6).
+ */
+fun spendableSatsFromUtxos(utxos: List<Utxo>): Long = utxos.sumOf { it.amountSats }
 
-/** Per-UTXO sats removed for chart replay (scoped UTXOs). */
-fun spendChartSatsEventsPerUtxo(spend: Spend, utxoById: Map<String, Utxo>): List<Pair<String, Long>> {
-    if (spend.utxoIds.isEmpty()) return emptyList()
-    val inScope = spend.utxoIds.filter { it in utxoById }
-    if (inScope.isEmpty()) return emptyList()
-    if (!spend.utxoDisposals.isNullOrEmpty()) {
-        return spend.utxoDisposals.mapNotNull { d ->
-            if (d.utxoId in utxoById) d.utxoId to d.satsDisposed else null
-        }
-    }
-    val weights = inScope.map { id -> utxoById[id]!!.amountSats.coerceAtLeast(1L) }
-    val sumW = weights.sum().toDouble()
-    if (sumW <= 0) return emptyList()
-    val out = ArrayList<Pair<String, Long>>(inScope.size)
-    var allocated = 0L
-    for (i in inScope.indices) {
-        val id = inScope[i]
-        val share = if (i == inScope.lastIndex) {
-            (spend.totalSats - allocated).coerceAtLeast(0L)
-        } else {
-            kotlin.math.floor(spend.totalSats.toDouble() * weights[i] / sumW).toLong().also { allocated += it }
-        }
-        out.add(id to share)
-    }
-    return out
+/** One coin's part of a sale. [lots] are the lots sold, or a fair share of the ones it had. */
+data class SpendPart(val utxo: Utxo, val sats: Long, val basisUsd: Double, val lots: List<SpendLot>) {
+    fun isIn(filter: SummaryFilter): Boolean =
+        (filter.fundIds.isEmpty() || utxo.fundId in filter.fundIds) && (filter.walletIds.isEmpty() || utxo.walletId in filter.walletIds)
 }
 
-/** Total sats subtracted on this spend date for scoped chart replay. */
-fun spendChartSatsDelta(spend: Spend, utxoById: Map<String, Utxo>): Long =
-    spendChartSatsEventsPerUtxo(spend, utxoById).sumOf { it.second }
-
-data class SpendMetricSlice(val utxoId: String, val satsDisposed: Long, val costBasisUsd: Double)
-
-fun spendMetricSlices(
-    spend: Spend,
-    utxoById: Map<String, Utxo>,
-    purchases: List<Purchase>,
-    groups: List<PurchaseGroup> = emptyList(),
-): List<SpendMetricSlice> =
-    spendMetricSlices(spend, utxoById, purchasesByGroupId(purchases, groups))
-
-fun spendMetricSlices(
-    spend: Spend,
-    utxoById: Map<String, Utxo>,
-    purchasesByGroupId: Map<String, List<GroupPurchaseSlice>>,
-): List<SpendMetricSlice> {
-    if (spend.utxoDisposals.isNullOrEmpty()) {
-        val inScope = spend.utxoIds.filter { it in utxoById }
-        if (inScope.isEmpty()) return emptyList()
-        val weights = inScope.map { id -> utxoById[id]!!.amountSats.coerceAtLeast(1L) }
-        val sumW = weights.sum().toDouble()
-        if (sumW <= 0) return emptyList()
-        var allocated = 0L
-        val slices = ArrayList<SpendMetricSlice>(inScope.size)
-        for (i in inScope.indices) {
-            val id = inScope[i]
-            val u = utxoById[id]!!
-            val sats = if (i == inScope.lastIndex) (spend.totalSats - allocated).coerceAtLeast(0L)
-            else kotlin.math.floor(spend.totalSats.toDouble() * weights[i] / sumW).toLong().also { allocated += it }
-            val basis = if (u.amountSats > 0) {
-                utxoCostBasisUsdTotal(u, purchasesByGroupId) * (sats.toDouble() / u.amountSats.toDouble())
-            } else 0.0
-            slices.add(SpendMetricSlice(id, sats, basis))
+/** A sale by the coins it came from, as they were when it was recorded: they may be gone by now. */
+fun spendParts(spend: Spend): List<SpendPart> {
+    val was = spend.sources.associateBy { it.utxo.id }
+    spend.utxoDisposals?.let { disposals ->
+        return disposals.mapNotNull { d ->
+            val coin = was[d.utxoId] ?: return@mapNotNull null
+            val lots = d.lots.ifEmpty { shareOfLots(coin, d.satsDisposed) }
+            SpendPart(coin.utxo, d.satsDisposed, d.costBasisUsd ?: lots.sumOf { it.basisUsd }, lots)
         }
-        return slices
     }
-    return spend.utxoDisposals.mapNotNull { d ->
-        if (d.utxoId !in utxoById) return@mapNotNull null
-        val basis = d.costBasisUsd
-            ?: utxoById[d.utxoId]!!.let { u ->
-                if (u.amountSats > 0) {
-                    utxoCostBasisUsdTotal(u, purchasesByGroupId) * (d.satsDisposed.toDouble() / u.amountSats.toDouble())
-                } else 0.0
-            }
-        SpendMetricSlice(d.utxoId, d.satsDisposed, basis)
+    // An old sale that only named its coins: its sats are shared out by their sizes.
+    val weights = spend.sources.sumOf { it.utxo.amountSats.coerceAtLeast(1L) }
+    var left = spend.totalSats
+    return spend.sources.mapIndexed { i, coin ->
+        val sats = if (i == spend.sources.lastIndex) left
+        else spend.totalSats.toBigInteger().multiply(coin.utxo.amountSats.coerceAtLeast(1L).toBigInteger()).divide(weights.toBigInteger()).toLong().also { left -= it }
+        val lots = shareOfLots(coin, sats)
+        SpendPart(coin.utxo, sats, lots.sumOf { it.basisUsd }, lots)
     }
+}
+
+private fun shareOfLots(coin: CoinAsItWas, sats: Long): List<SpendLot> {
+    val had = coin.lots.sumOf { it.sats }
+    if (had <= 0L) return emptyList()
+    val share = sats.toDouble() / had
+    return coin.lots.map { it.copy(sats = Math.round(it.sats * share), basisUsd = it.basisUsd * share) }
+}
+
+/** The moves that brought a coin where it is, latest first. */
+fun movesBehind(utxoId: String, transfers: List<Transfer>): List<Transfer> {
+    val madeBy = HashMap<String, Transfer>()
+    for (t in transfers) listOfNotNull(t.destination, t.change).forEach { madeBy[it.utxo.id] = t }
+    val out = LinkedHashSet<Transfer>()
+    val look = ArrayDeque(listOf(utxoId))
+    while (look.isNotEmpty()) {
+        val t = madeBy[look.removeFirst()] ?: continue
+        if (out.add(t)) t.sources.forEach { look.add(it.utxo.id) }
+    }
+    return out.sortedByDescending { it.date }
 }

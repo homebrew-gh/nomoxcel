@@ -20,7 +20,7 @@ import {
 } from "../../lib/taxProfile";
 import { unspentUtxos } from "../../lib/taxImpactCalculator";
 import { usStateName } from "../../lib/usStates";
-import { useRelayData } from "../../lib/useRelayData";
+import { useHouseholdData } from "../../lib/householdData";
 
 function todayIsoDate(): string {
   return new Date().toISOString().slice(0, 10);
@@ -28,7 +28,7 @@ function todayIsoDate(): string {
 
 export function LtcgLadderRoute() {
   const { funds, utxos, purchases, purchaseGroups, spends, taxProfile, loading } =
-    useRelayData();
+    useHouseholdData();
   const { usd: spotUsd } = useBtcPrice();
   const { formatAmount } = useBtcUnit();
 

@@ -70,6 +70,15 @@ function parseUtxoOutpointFromId(utxoId: string): { txid: string; vout: number }
   return { txid, vout: Number.isFinite(vout) ? vout : 0 };
 }
 
+/**
+ * The transaction and output a sold coin was, for the proof that goes with a tax return. The
+ * server knows coins by an id of its own, so it comes from the sale's own record.
+ */
+function outpointName(spend: Spend, utxoId: string): string {
+  const coin = spend.source_snapshots?.find((source) => source.utxo.id === utxoId)?.utxo;
+  return coin && coin.txid !== "pending" ? `${coin.txid}#${coin.vout}` : utxoId;
+}
+
 /** Reconstruct UTXO size/metadata at time of sale (before disposal). */
 export function utxoAtTimeOfSale(
   utxoId: string,
@@ -189,7 +198,7 @@ function rowsForSpend(
         vendor: spend.exchange_vendor,
         referenceNumber: spend.reference_number ?? null,
         spendId: spend.id,
-        utxoId: disposal.utxo_id,
+        utxoId: outpointName(spend, disposal.utxo_id),
         satsDisposed: disposal.sats_disposed,
         isFallbackEstimate: true,
         missingAcquisitionDate: !utxo.received_at && !utxo.group_id,
@@ -223,7 +232,7 @@ function rowsForSpend(
         vendor: spend.exchange_vendor,
         referenceNumber: spend.reference_number ?? null,
         spendId: spend.id,
-        utxoId: slice.utxoId,
+        utxoId: outpointName(spend, slice.utxoId),
         satsDisposed: slice.satsDisposed,
         isFallbackEstimate: slice.isFallbackEstimate,
         missingAcquisitionDate: slice.acquiredAt == null,
@@ -267,7 +276,7 @@ function rowsFromSnapshots(
       vendor: spend.exchange_vendor,
       referenceNumber: spend.reference_number ?? null,
       spendId: spend.id,
-      utxoId,
+      utxoId: outpointName(spend, utxoId),
       satsDisposed: lot.sats_disposed,
       isFallbackEstimate: lot.is_fallback,
       missingAcquisitionDate: acquired == null,
@@ -349,6 +358,12 @@ export function availableTaxYears(spends: Spend[]): string[] {
   return [...years].sort((a, b) => b.localeCompare(a));
 }
 
+/** The year to show: the one picked while it has sales, else this year if it has some, else the latest that does. */
+export function shownTaxYear(picked: string | null, years: string[], thisYear: string): string {
+  if (picked && years.includes(picked)) return picked;
+  return years.includes(thisYear) ? thisYear : years[0] ?? thisYear;
+}
+
 export function runTaxFilingExport(input: {
   taxYear: string;
   spends: Spend[];
@@ -393,7 +408,7 @@ export function runTaxFilingExport(input: {
 
   if (legacySpendCount > 0) {
     warnings.push(
-      `${legacySpendCount} spend record(s) in ${taxYear} lack per-UTXO disposal detail and are excluded. Re-record or edit those spends on Android/Linux for a complete export.`,
+      `${legacySpendCount} spend record(s) in ${taxYear} lack per-UTXO disposal detail and are excluded. Remove and re-record those spends for a complete export.`,
     );
   }
 
