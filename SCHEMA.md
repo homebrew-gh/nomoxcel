@@ -28,7 +28,8 @@ coins are safe. It never spends or receives.
 1. **The database is the record** (B §2, first column). `nomoxcel.db` is the true copy. The nightly
    copy, the off-box copy and the restore drill are part of the app.
 2. **One home per fact** (PLAN). NoMoXcel owns Bitcoin buys, coins, cost basis, sales and moves
-   between wallets. FiatLife shows the totals through a card and never keeps its own copy.
+   between wallets. FiatLife reads the totals (§3.5) and
+   never changes them; it keeps only the last one, with its time.
 3. **No Bitcoin keys, and no `nsec`.** The server holds metadata only: no seed or private
    key has a field here, and one is refused if pasted. The one kind of key material it may hold is a
    wallet's public configuration, encrypted, for a wallet a person chooses to watch (§6.3). It never signs or broadcasts a Bitcoin transaction. It holds
@@ -532,6 +533,22 @@ the app.
 `/api/auth/*` for the sealed key, `/api/settings/relay`, the NIP-44 and event routes, and
 `/api/export` go with the old server. The crate's own `export` (B §13) takes over.
 
+### 3.5 Wallet totals for FiatLife
+
+`GET /api/v1/wallet-totals` answers another app of the suite, asked with a person's own key:
+
+```json
+{ "wallets": [{ "ref": "nomoxcel:wallet:<id>", "name": "…", "visibility": "household", "archived": false, "held_sats": 0, "shared_sats": 0, "url": "…" }] }
+```
+
+- **The key** is a `peer_app` token with the scope `peer`, made in Settings and pasted into FiatLife. It
+  opens this route and no other, and no other kind of token or session opens this one.
+- `held_sats` is the wallet's figure in `by_wallet` (§3.3): the held coins the key's person can see. It is
+  a number to add up, which a card's text isn't. Empty and archived wallets are listed too, so a wallet
+  linked in FiatLife reads as empty and not as missing.
+- `shared_sats` leaves out coins only that person can see, for a FiatLife wallet the whole household sees.
+- It carries no address, transaction, coin or cost.
+
 ## 4. Cards
 
 PLAN's interop contract (v0) and BACKEND §6 set the format; the crate builds it. `url` is
@@ -552,12 +569,11 @@ a coin. The tax profile's card says only "Tax profile", to its owner.
 A sold or moved coin shows Status instead of Cost basis.
 Cards never carry a txid, address, derivation hint, reference number or memo.
 
-**FiatLife's net worth** shows a card per wallet (Q7), because wallets can have different purposes.
-FiatLife's schema already plans the link from its `btc_wallet` to `nomoxcel:wallet:<id>`, where a wallet
-can also be marked as retirement. While a FiatLife wallet is linked, its sats come from the card and the
-number typed into FiatLife isn't used, so nothing counts twice. One thing is missing from the contract:
-a figure another app can add up rather than only print (N4). Coins with no wallet are on
-no wallet card; `/portfolio` shows them under "none" so they get noticed.
+**FiatLife's net worth** shows a figure per wallet (Q7), because the wallets have different purposes, and
+a wallet there can also be marked as retirement. While a FiatLife wallet is linked, its sats come from
+`/wallet-totals` (§3.5) and the number typed into FiatLife isn't used, so nothing counts twice. FiatLife
+keeps the last total with the time it was read, for when NoMoXcel is stopped. Coins with no wallet are in
+no wallet's total; `/portfolio` shows them under "none" so they get noticed.
 
 ## 5. MCP
 

@@ -23,7 +23,7 @@ use crate::exact::Exact;
 use crate::lots::Coin;
 use crate::ops::{only, Done, Op, MOST};
 use crate::summary::{totals, totals_for_year, Totals};
-use crate::types::{invalid, visible_record, visible_rows, year, Operating, Owner};
+use crate::types::{invalid, sats_of, visible_record, visible_rows, year, Operating, Owner};
 
 type Q = Query<HashMap<String, String>>;
 
@@ -47,6 +47,7 @@ pub fn register(t: &mut RouteTable) {
         t.add(Method::POST, &format!("/households/{{slug}}/{plural}/{{id}}/restore"), write, move |s, c, p| restore_route(s, c, p, name));
     }
     t.add(Method::GET, "/households/{slug}/portfolio", Access::Token(Scope::Read), portfolio_route);
+    t.add(Method::GET, "/wallet-totals", Access::Token(Scope::Peer), wallet_totals_route);
     t.add(Method::POST, "/households/{slug}/share", Access::Session, share_route);
 }
 
@@ -314,6 +315,50 @@ async fn portfolio_route(AxState(s): AxState<State>, Extension(ctx): Extension<C
         })
         .await?;
     Ok(Json(v).into_response())
+}
+
+/// For another app of the suite, asked with a person's own key: the sats held in each wallet they can
+/// see, in every household the key was given (SCHEMA §3.5).
+async fn wallet_totals_route(AxState(s): AxState<State>, Extension(ctx): Extension<Ctx>) -> ApiResult<Response> {
+    let caller = ctx.caller()?.clone();
+    let st = s.clone();
+    let wallets = s
+        .db
+        .read(move |tx| -> ApiResult<Vec<Value>> {
+            let homes: Vec<String> = tx
+                .prepare("SELECT h.slug FROM households h JOIN household_members m ON m.household_id = h.id WHERE m.user_id = ?1 ORDER BY h.slug")?
+                .query_map([&caller.user_id], |r| r.get(0))?
+                .collect::<Result<_, _>>()?;
+            let mut out = vec![];
+            for slug in homes {
+                // A household the key wasn't given for reads as none.
+                let Ok(h) = household_tx(tx, &caller, &slug) else { continue };
+                let mut held: HashMap<String, (u64, u64)> = HashMap::new();
+                for c in visible_rows(tx, &st, &caller, &h.id, "utxo", "r.status = 'held'", vec![], "r.id")? {
+                    if let Some(w) = c.str("wallet_id") {
+                        let (all, shared) = held.entry(w.to_string()).or_default();
+                        let sats = sats_of(&c.fields, "amount_sats");
+                        *all += sats;
+                        *shared += if c.visibility == "household" { sats } else { 0 };
+                    }
+                }
+                for w in visible_rows(tx, &st, &caller, &h.id, "wallet", "1 = 1", vec![], "lower(r.name), r.id")? {
+                    let (all, shared) = held.get(&w.id).copied().unwrap_or_default();
+                    out.push(json!({
+                        "ref": format!("{}:wallet:{}", st.app.name, w.id),
+                        "name": w.str("name"),
+                        "visibility": w.visibility,
+                        "archived": w.fields.get("is_archived").and_then(Value::as_bool).unwrap_or(false),
+                        "held_sats": all,
+                        "shared_sats": shared,
+                        "url": format!("{}/app/home", st.cfg.public_url),
+                    }));
+                }
+            }
+            Ok(out)
+        })
+        .await?;
+    Ok(Json(json!({"wallets": wallets})).into_response())
 }
 
 /// The order in which types can be shared: what a record names comes before it.

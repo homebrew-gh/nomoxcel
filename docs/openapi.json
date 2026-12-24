@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "nomoxcel API",
-    "version": "1.7.1"
+    "version": "1.8.0"
   },
   "paths": {
     "/api/v1/admin/credentials": {
@@ -3154,6 +3154,13 @@
             }
           }
         ]
+      }
+    },
+    "/api/v1/wallet-totals": {
+      "get": {
+        "operationId": "get_wallet_totals",
+        "summary": "The sats held in each wallet the key's person can see, for another app's key only",
+        "x-access": "token:peer"
       }
     },
     "/mcp": {

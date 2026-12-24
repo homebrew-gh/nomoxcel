@@ -118,6 +118,7 @@ fn describe(m: &str, path: &str) -> String {
         ("GET", "/households/{slug}/import/runs", "The caller's own imports, newest first"),
         ("GET", "/households/{slug}/import/runs/{id}", "One of the caller's own imports, with its report"),
         ("GET", "/households/{slug}/portfolio", "Held sats, coins, cost and coins without a txid: in total, by wallet, fund and person (?wallet_id, ?fund_id or none, ?year, ?owner)"),
+        ("GET", "/wallet-totals", "The sats held in each wallet the key's person can see, for another app's key only"),
     ];
     if path == "/mcp" {
         return "MCP over HTTP (JSON-RPC), for MCP tokens only".into();

@@ -43,6 +43,8 @@ const OWN: &[(&str, Access)] = &[
     ("POST /api/v1/households/{slug}/transfers/{id}/undo", Access::Token(Scope::Write)),
     ("POST /api/v1/households/{slug}/purchases/batch", Access::Token(Scope::Write)),
     ("GET /api/v1/households/{slug}/portfolio", Access::Token(Scope::Read)),
+    // Only a key made for another app reads this, and that key reads nothing else.
+    ("GET /api/v1/wallet-totals", Access::Token(Scope::Peer)),
     ("GET /api/v1/btc/price", Access::Token(Scope::Read)),
     ("GET /api/v1/btc/history", Access::Token(Scope::Read)),
     // Lookups name an address or a transaction, so only a person asks for one.

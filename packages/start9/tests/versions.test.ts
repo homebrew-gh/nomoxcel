@@ -6,9 +6,9 @@ import { test } from 'node:test'
 const { manifest } = createRequire(import.meta.url)('../javascript/index.js')
 
 test('0.2.4 and every version since can be updated to this version, and installed again after it', () => {
-  assert.equal(manifest.version, '1.7.1:0')
-  assert.equal(manifest.canMigrateFrom, '<=1.7.1:0')
-  assert.equal(manifest.canMigrateTo, '>=0.2.4:0 && <=1.7.1:0')
+  assert.equal(manifest.version, '1.8.0:0')
+  assert.equal(manifest.canMigrateFrom, '<=1.8.0:0')
+  assert.equal(manifest.canMigrateTo, '>=0.2.4:0 && <=1.8.0:0')
 })
 
 test('Mempool and the Nostr relay are both optional', () => {
