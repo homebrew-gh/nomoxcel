@@ -1,6 +1,6 @@
 [package]
 name = "nomoxcel"
-version = "1.7.1"
+version = "1.8.0"
 edition = "2021"
 description = "NoMoXcel's server: bitcoin purchases, UTXOs and cost basis on homebrew-server (SCHEMA.md)."
 license = "MIT"

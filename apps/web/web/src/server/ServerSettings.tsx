@@ -6,6 +6,7 @@ import * as session from "../lib/server/session";
 import type { Invitation } from "../lib/server/session";
 import { useHouseholdData } from "../lib/householdData";
 import { fundReferenceReasons, walletReferenceReasons } from "../lib/walletFund";
+import { FiatLifeSection } from "./FiatLifeSection";
 import { ActionForm, Field } from "./forms";
 import { ImportSection } from "./ImportSection";
 import { NostrKeysSection } from "./NostrKeysSection";
@@ -56,6 +57,7 @@ export default function ServerSettings() {
       <HouseholdSection />
       <NostrKeysSection />
       <NoticesSection />
+      <FiatLifeSection />
       {household.role === "owner" ? <ImportSection /> : null}
       <section className="card p-6">
         <h2 className="text-lg font-semibold text-onSurface">Your data</h2>
