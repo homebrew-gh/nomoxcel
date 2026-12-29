@@ -18,15 +18,19 @@ StartOS versions agree and that the tag is new, runs the tests, and builds:
 Only when all of it succeeds does it publish `v<version>` with these files and `SHA256SUMS`. **Dry run**
 does everything but publish.
 
-It needs two repository secrets. Set them from a computer that has the keys, in the repository's folder:
+It needs five repository secrets. Set them from a computer that has the keys, with the keystore's own path in place of `release.jks`:
 
 ```bash
-base64 -w0 apps/android/app/debug.keystore | gh secret set NOMOXCEL_ANDROID_KEYSTORE_BASE64 -R homebrew-gh/nomoxcel
+base64 -w0 release.jks | gh secret set NOMOXCEL_RELEASE_KEYSTORE_BASE64 -R homebrew-gh/nomoxcel
+gh secret set NOMOXCEL_RELEASE_STORE_PASSWORD -R homebrew-gh/nomoxcel   # asks for the value
+gh secret set NOMOXCEL_RELEASE_KEY_ALIAS -R homebrew-gh/nomoxcel
+gh secret set NOMOXCEL_RELEASE_KEY_PASSWORD -R homebrew-gh/nomoxcel
 gh secret set NOMOXCEL_STARTOS_DEV_KEY -R homebrew-gh/nomoxcel < ~/.startos/developer.key.pem
 ```
 
 They must be the keys the installed app and package were signed with. Keep a copy of both somewhere safe:
-an app signed with another key can't update the installed one.
+an app signed with another key can't update the installed one. Builds made without these secrets are signed
+with a debug key, so a phone that has one must uninstall it before installing a release.
 
 `Cargo.lock` and `package-lock.json` are committed, and the Rust version is pinned in
 `server/rust-toolchain.toml`.

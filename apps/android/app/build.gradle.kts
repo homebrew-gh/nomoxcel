@@ -21,6 +21,15 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // Published releases: .github/workflows/release.yml sets these from the repository's secrets.
+        System.getenv("NOMOXCEL_RELEASE_STORE_FILE")?.let { path ->
+            create("published") {
+                storeFile = file(path)
+                storePassword = System.getenv("NOMOXCEL_RELEASE_STORE_PASSWORD")
+                keyAlias = System.getenv("NOMOXCEL_RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("NOMOXCEL_RELEASE_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         getByName("debug") {
@@ -36,9 +45,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (file("debug.keystore").exists()) {
-                signingConfig = signingConfigs.getByName("debugStable")
-            }
+            signingConfig = signingConfigs.findByName("published")
+                ?: signingConfigs.getByName("debugStable").takeIf { file("debug.keystore").exists() }
         }
     }
     compileOptions {
