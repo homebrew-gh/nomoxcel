@@ -1,0 +1,308 @@
+# Build a NoMoXcel release and publish it on GitHub: the StartOS package for x86_64 and aarch64
+# (arm boxes such as a Raspberry Pi), and the signed Android APK.
+#
+# Run it from the Actions tab: Release > Run workflow, on main. The version is the server's, from
+# server/Cargo.toml, and the tag is v<version>. The Android app keeps its own version number.
+# See docs/RELEASE.md.
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   NOMOXCEL_RELEASE_KEYSTORE_BASE64  the Android release keystore (.jks), base64-encoded. Android
+#                                     refuses an update signed with another key than the installed app
+#   NOMOXCEL_RELEASE_STORE_PASSWORD   keystore password
+#   NOMOXCEL_RELEASE_KEY_ALIAS        key alias
+#   NOMOXCEL_RELEASE_KEY_PASSWORD     key password
+#   NOMOXCEL_STARTOS_DEV_KEY          the StartOS developer key (~/.startos/developer.key.pem) the
+#                                     installed package was signed with
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: "Release notes (leave blank to use the StartOS package's own)"
+        required: false
+        default: ""
+      prerelease:
+        description: "Mark as a pre-release"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Build and test everything, but publish nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # The release keystore's certificate, the same as Cypher Log's. Public: every APK carries it.
+  ANDROID_CERT_SHA256: 7707634b80fa81bd13689c1d7ed611e9f5ba5ee64d28f50ac505a43bca1dfbaa
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      android: ${{ steps.v.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the branch and versions
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          server="$(sed -n 's/^version = "\(.*\)"/\1/p' server/Cargo.toml | head -1)"
+          current="$(sed -n 's/^ *current: v_\([0-9_]*\),.*/\1/p' packages/start9/startos/versions/index.ts | tr _ .)"
+          startos="$(sed -n "s/^ *version: '\([0-9.]*\):[0-9]*'.*/\1/p" "packages/start9/startos/versions/v$current.ts")"
+          android="$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' apps/android/app/build.gradle.kts)"
+          echo "server=$server startos=$startos android=$android"
+          if [[ -z "$server" || -z "$android" || "$server" != "$startos" ]]; then
+            echo "::error::Versions are missing or differ (server '$server', StartOS '$startos', Android '$android')."
+            exit 1
+          fi
+          if [[ "$DRY_RUN" != "true" ]]; then
+            if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+              echo "::error::Releases are made from main. Tick the dry run box to try another branch."
+              exit 1
+            fi
+            if [[ -n "$(git ls-remote --tags origin "refs/tags/v$server")" ]]; then
+              echo "::error::Tag v$server already exists. Raise the version first."
+              exit 1
+            fi
+          fi
+          echo "version=$server" >> "$GITHUB_OUTPUT"
+          echo "android=$android" >> "$GITHUB_OUTPUT"
+
+      - name: Check signing secrets
+        env:
+          NOMOXCEL_RELEASE_KEYSTORE_BASE64: ${{ secrets.NOMOXCEL_RELEASE_KEYSTORE_BASE64 }}
+          NOMOXCEL_RELEASE_STORE_PASSWORD: ${{ secrets.NOMOXCEL_RELEASE_STORE_PASSWORD }}
+          NOMOXCEL_RELEASE_KEY_ALIAS: ${{ secrets.NOMOXCEL_RELEASE_KEY_ALIAS }}
+          NOMOXCEL_RELEASE_KEY_PASSWORD: ${{ secrets.NOMOXCEL_RELEASE_KEY_PASSWORD }}
+          DEV_KEY: ${{ secrets.NOMOXCEL_STARTOS_DEV_KEY }}
+        run: |
+          for name in NOMOXCEL_RELEASE_{KEYSTORE_BASE64,STORE_PASSWORD,KEY_ALIAS,KEY_PASSWORD}; do
+            [[ -n "${!name}" ]] || { echo "::error::Missing secret $name."; bad=1; }
+          done
+          grep -q "BEGIN" <<< "$DEV_KEY" || { echo "::error::Missing or malformed secret NOMOXCEL_STARTOS_DEV_KEY. Use the whole PEM file, with its BEGIN and END lines."; bad=1; }
+          [[ -z "${bad:-}" ]]
+
+  test:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # First: the web and Android tests run against the server this builds.
+      - name: Server
+        working-directory: server
+        run: |
+          cargo build --locked
+          cargo test --locked
+
+      - name: Web app
+        working-directory: apps/web/web
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: StartOS package
+        working-directory: packages/start9
+        run: |
+          npm ci
+          npm run check
+          npm test
+
+      - name: Android app
+        working-directory: apps/android
+        run: ./gradlew test --no-daemon
+
+  android:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Restore keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.NOMOXCEL_RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "NOMOXCEL_RELEASE_STORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        working-directory: apps/android
+        env:
+          NOMOXCEL_RELEASE_STORE_PASSWORD: ${{ secrets.NOMOXCEL_RELEASE_STORE_PASSWORD }}
+          NOMOXCEL_RELEASE_KEY_ALIAS: ${{ secrets.NOMOXCEL_RELEASE_KEY_ALIAS }}
+          NOMOXCEL_RELEASE_KEY_PASSWORD: ${{ secrets.NOMOXCEL_RELEASE_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Check the signature
+        run: |
+          apk=apps/android/app/build/outputs/apk/release/app-release.apk
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
+          cert="$("$apksigner" verify --print-certs "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"
+          if [[ "$cert" != "$ANDROID_CERT_SHA256" ]]; then
+            echo "::error::The APK is signed with '$cert', not the release key named at the top of this workflow. Phones would refuse the next update."
+            exit 1
+          fi
+          mkdir -p out
+          cp "$apk" out/nomoxcel.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: out/
+          if-no-files-found: error
+          retention-days: 3
+
+  startos:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+            pack: x86-pack
+            start_cli_sha256: 212686c28056b48810b383d7aa2cfc733db7332d406f4376a0bfd6ca94c6d88f
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            pack: arm-pack
+            start_cli_sha256: eb09a55aeb8241a6ed0a7659ed8bd5f86f950fb3b5315bc2798a05d8edd07d29
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install build tools
+        # start-cli stays at the last version for start-sdk 1.x; 1.0 and later pack for SDK 2.
+        # Its checksum is pinned because it is given the signing key.
+        env:
+          START_CLI_VERSION: v0.4.0-beta.9
+          START_CLI_SHA256: ${{ matrix.start_cli_sha256 }}
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq squashfs-tools squashfs-tools-ng jq > /dev/null
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/start-cli" \
+            "https://github.com/Start9Labs/start-technologies/releases/download/$START_CLI_VERSION/start-cli_${{ matrix.arch }}-linux"
+          echo "$START_CLI_SHA256  $RUNNER_TEMP/start-cli" | sha256sum --check
+          sudo install -m 755 "$RUNNER_TEMP/start-cli" /usr/local/bin/start-cli
+
+      - name: Build the image
+        working-directory: packages/start9
+        run: |
+          npm ci
+          make image-import
+
+      - name: Run the image on made-up data
+        working-directory: packages/start9
+        run: make test-image
+
+      - name: Pack and sign
+        working-directory: packages/start9
+        env:
+          DEV_KEY: ${{ secrets.NOMOXCEL_STARTOS_DEV_KEY }}
+        run: |
+          umask 077
+          mkdir -p ~/.startos
+          printf '%s\n' "$DEV_KEY" > ~/.startos/developer.key.pem
+          umask 022
+          make ${{ matrix.pack }}
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f ~/.startos/developer.key.pem
+
+      - name: Check the package
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          mkdir -p out notes
+          cp "packages/start9/nomoxcel-utxo_${{ matrix.arch }}.s9pk" out/
+          start-cli s9pk inspect "out/nomoxcel-utxo_${{ matrix.arch }}.s9pk" manifest > "$RUNNER_TEMP/manifest.json"
+          jq -r '"\(.id) \(.version) \(.gitHash)"' "$RUNNER_TEMP/manifest.json"
+          packed="$(jq -r .version "$RUNNER_TEMP/manifest.json")"
+          [[ "${packed%%:*}" == "$VERSION" ]] || { echo "::error::The package says $packed, not $VERSION."; exit 1; }
+          jq -r '.releaseNotes | if type == "object" then .en_US else . end' "$RUNNER_TEMP/manifest.json" > notes/release-notes.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: startos-${{ matrix.arch }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 3
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.arch == 'x86_64'
+        with:
+          name: notes
+          path: notes/
+          retention-days: 3
+
+  publish:
+    needs: [check, test, android, startos]
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          pattern: "{android,startos-*}"
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: notes
+          path: notes
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.check.outputs.version }}
+          ANDROID_VERSION: ${{ needs.check.outputs.android }}
+          NOTES: ${{ inputs.notes }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          cd assets
+          sha256sum * > SHA256SUMS
+          {
+            if [[ -n "$NOTES" ]]; then printf '%s\n' "$NOTES"; else cat ../notes/release-notes.txt; fi
+            echo
+            echo "**StartOS:** sideload \`nomoxcel-utxo_x86_64.s9pk\` (most boxes) or \`nomoxcel-utxo_aarch64.s9pk\` (arm boxes such as a Raspberry Pi)."
+            echo
+            echo "**Android $ANDROID_VERSION:** install \`nomoxcel.apk\`. Signing certificate SHA-256: \`$ANDROID_CERT_SHA256\`"
+            echo
+            echo "Checksums are in \`SHA256SUMS\`."
+          } > "$RUNNER_TEMP/notes.md"
+          args=(release create "v$VERSION" ./* --target "$GITHUB_SHA" --title "NoMoXcel $VERSION" --notes-file "$RUNNER_TEMP/notes.md")
+          [[ "$PRERELEASE" == "true" ]] && args+=(--prerelease)
+          gh "${args[@]}"
