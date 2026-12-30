@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { AddFirstPurchase } from "../../components/AddFirstPurchase";
 import { AddPurchasePanel } from "../../components/AddPurchasePanel";
 import { ImportPurchasesPanel } from "../../components/ImportPurchasesPanel";
 import { ConfirmDeletePanel } from "../../components/ConfirmDeletePanel";
@@ -27,6 +28,7 @@ export function PurchasesTab() {
     purchaseGroups,
     purchasesUpdatedAt,
     loading,
+    loadedAt,
     syncing,
     reload,
     addPurchase,
@@ -91,6 +93,7 @@ export function PurchasesTab() {
     [purchases, purchaseGroups],
   );
   const unassignedCount = unassignedEntries.length;
+  const none = loadedAt !== null && purchases.length === 0;
 
   return (
     <>
@@ -100,9 +103,11 @@ export function PurchasesTab() {
         description="Track acquisition lots from exchanges or self-custody records, then assign them to UTXOs on the UTXO tab."
         actions={
           <div className="flex gap-2">
-            <button className="btn-ghost text-sm" onClick={reload} disabled={loading || syncing}>
-              {loading ? "Loading…" : syncing ? "Syncing…" : "Refresh"}
-            </button>
+            {none ? null : (
+              <button className="btn-ghost text-sm" onClick={reload} disabled={loading || syncing}>
+                {loading ? "Loading…" : syncing ? "Syncing…" : "Refresh"}
+              </button>
+            )}
             <button
               className="btn-ghost text-sm"
               onClick={() => setShowImport(true)}
@@ -110,17 +115,19 @@ export function PurchasesTab() {
             >
               Import CSV
             </button>
-            <button
-              className="btn-primary text-sm"
-              onClick={() => setShowAdd(true)}
-              disabled={syncing}
-            >
-              Add purchase
-            </button>
+            {none ? null : (
+              <button
+                className="btn-primary text-sm"
+                onClick={() => setShowAdd(true)}
+                disabled={syncing}
+              >
+                Add purchase
+              </button>
+            )}
           </div>
         }
       >
-
+        {none ? <EmptyState title="No purchases yet" description="Add what you bought and what you paid." action={<AddFirstPurchase />} /> : <>
         <div className="grid gap-3 sm:grid-cols-3">
           <MetricCard
             label="Tracked purchases"
@@ -274,19 +281,11 @@ export function PurchasesTab() {
             ) : (
               <MutedTableRow colSpan={6}>
                 <EmptyState
-                  title={query ? "No purchases match your filter" : "No purchases yet"}
-                  description={
-                    query
-                      ? "Clear the filter to see every loaded purchase lot."
-                      : "Add a purchase lot to track cost basis, then assign it on the UTXO tab."
-                  }
+                  title="No purchases match your filter"
+                  description="Every purchase is still here."
                   action={
-                    <button
-                      className="btn-primary text-sm"
-                      onClick={() => setShowAdd(true)}
-                      disabled={syncing}
-                    >
-                      Add first purchase
+                    <button type="button" className="btn-ghost text-sm" onClick={() => setQuery("")}>
+                      Clear filters
                     </button>
                   }
                 />
@@ -326,6 +325,7 @@ export function PurchasesTab() {
             </div>
           ) : null}
         </section>
+        </>}
       </DataPage>
 
       {showImport ? (

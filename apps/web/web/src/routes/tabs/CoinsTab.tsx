@@ -4,6 +4,7 @@ import { markWords } from "../../lib/server/watch";
 import { coinsToShow, satsWithoutPurchase } from "../../lib/home";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { AddFirstPurchase } from "../../components/AddFirstPurchase";
 import { AssignPurchasesPanel } from "../../components/AssignPurchasesPanel";
 import { ConfirmDeletePanel } from "../../components/ConfirmDeletePanel";
 import { CopyableText } from "../../components/CopyableText";
@@ -56,6 +57,7 @@ export function CoinsTab() {
     transfers,
     spends,
     loading,
+    loadedAt,
     syncing,
     reload,
     assignPurchasesToUtxo,
@@ -191,6 +193,10 @@ export function CoinsTab() {
     sortedUtxos.length > 0 &&
     sortedUtxos.every((utxo) => transferSelection.has(utxo.id));
 
+  // Before the first coin there is one thing to do: add a purchase, then assign it.
+  const first = loadedAt === null || utxos.length > 0 ? null : purchases.length === 0 ? "buy" : unassignedPurchases.length > 0 ? "assign" : null;
+  const filtering = Boolean(query || walletFilter !== "all" || only);
+
   return (
     <>
       {assigning || deleting || transferring ? (
@@ -222,7 +228,11 @@ export function CoinsTab() {
       >
         <WatchNews />
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {first === "buy" ? (
+          <EmptyState title="No coins yet" description="They are made from your purchases, so add one first." action={<AddFirstPurchase />} />
+        ) : null}
+
+        {first ? null : <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <MetricCard
             label="Tracked UTXOs"
             value={String(utxos.length)}
@@ -258,14 +268,15 @@ export function CoinsTab() {
             }
             tone={unassignedPurchases.length > 0 ? "warn" : "default"}
           />
-        </div>
+        </div>}
 
-        <section className="card p-5 space-y-4">
+        {first === "buy" ? null : <section className="card p-5 space-y-4">
           <div>
-            <h2 className="text-lg font-semibold text-onSurface">Unassigned purchases</h2>
+            <h2 className="text-lg font-semibold text-onSurface">{first ? "No coins yet" : "Unassigned purchases"}</h2>
             <p className="mt-1 text-sm text-onSurfaceVariant">
-              Select purchase lots, specify how many sats from each go into this UTXO, then assign.
-              Partial assignments stay in this list until fully allocated.
+              {first
+                ? "Choose the purchases that make up a coin in your wallet."
+                : "Select purchase lots, specify how many sats from each go into this UTXO, then assign. Partial assignments stay in this list until fully allocated."}
             </p>
           </div>
           {unassignedPurchases.length === 0 ? (
@@ -318,9 +329,9 @@ export function CoinsTab() {
               </button>
             </>
           )}
-        </section>
+        </section>}
 
-        <section className="card p-5 space-y-4">
+        {first ? null : <section className="card p-5 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold text-onSurface">Coin List</h2>
@@ -626,22 +637,31 @@ export function CoinsTab() {
               })
             ) : (
               <MutedTableRow colSpan={7}>
-                <EmptyState
-                  title={
-                    query || walletFilter !== "all" || only
-                      ? "No UTXOs match your filters"
-                      : "No UTXOs yet"
-                  }
-                  description={
-                    query || walletFilter !== "all"
-                      ? "Clear filters to see every loaded UTXO."
-                      : "Assign unassigned purchases above to create your first pending UTXO."
-                  }
-                />
+                {filtering ? (
+                  <EmptyState
+                    title="No coins match your filters"
+                    description="Every coin is still here."
+                    action={
+                      <button
+                        type="button"
+                        className="btn-ghost text-sm"
+                        onClick={() => {
+                          setQuery("");
+                          setWalletFilter("all");
+                          setParams({}, { replace: true });
+                        }}
+                      >
+                        Clear filters
+                      </button>
+                    }
+                  />
+                ) : (
+                  <EmptyState title="You hold no coins now" description="Those you had were sold or moved on." />
+                )}
               </MutedTableRow>
             )}
           </DataTable>
-        </section>
+        </section>}
 
       </DataPage>
 

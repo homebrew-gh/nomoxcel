@@ -1,5 +1,5 @@
 import { setupManifest } from '@start9labs/start-sdk'
-import { installAlert, long, short, updateAlert } from './i18n'
+import { installAlert, long, short, uninstallAlert, updateAlert } from './i18n'
 
 export const manifest = setupManifest({
   id: 'nomoxcel-utxo',
@@ -26,7 +26,7 @@ export const manifest = setupManifest({
   alerts: {
     install: installAlert,
     update: updateAlert,
-    uninstall: installAlert,
+    uninstall: uninstallAlert,
     restore: null,
     start: null,
     stop: null,

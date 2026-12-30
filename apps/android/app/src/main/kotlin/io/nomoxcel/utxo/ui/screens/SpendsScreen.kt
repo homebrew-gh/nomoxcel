@@ -65,6 +65,7 @@ private fun List<Spend>.sortedBySpendDate(order: SpendDateSortOrder): List<Spend
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun SpendsScreen(
+    loaded: Boolean,
     spends: List<Spend>,
     utxos: List<Utxo>,
     isRefreshing: Boolean,
@@ -150,7 +151,7 @@ fun SpendsScreen(
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
-                OutlinedButton(onClick = { showFilters = !showFilters }) {
+                if (spends.isNotEmpty()) OutlinedButton(onClick = { showFilters = !showFilters }) {
                     Text(if (showFilters) "Hide filters" else "Filter")
                 }
             }
@@ -258,13 +259,12 @@ fun SpendsScreen(
                             .padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Spacer(modifier = Modifier.height(64.dp))
-                        Text(
-                            text = if (spends.isEmpty()) "No spends yet.\nTap + to add one."
-                            else "No spends match the selected filters.",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        when {
+                            spends.isNotEmpty() -> EmptyScreen("No spends match your filters", "", "Clear filters", ::resetFilters)
+                            !loaded -> NotHereYet()
+                            spendableUtxos.isEmpty() -> EmptyScreen("No spends yet", "Once you have a coin, record it here when you sell or spend bitcoin.")
+                            else -> EmptyScreen("No spends yet", "Record one when you sell or spend bitcoin.", "Record spend") { showAddSheet = true }
+                        }
                     }
                 } else {
                     val sortedSpends = filteredSpends.sortedBySpendDate(spendDateSortOrder)
@@ -286,7 +286,7 @@ fun SpendsScreen(
             }
         }
 
-        FloatingActionButton(
+        if (spends.isNotEmpty()) FloatingActionButton(
             onClick = { showAddSheet = true },
             modifier = Modifier
                 .align(Alignment.BottomEnd)

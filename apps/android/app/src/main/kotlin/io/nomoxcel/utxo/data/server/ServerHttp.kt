@@ -86,8 +86,11 @@ class ServerHttp(val address: HttpUrl, private val token: () -> String?, client:
             val url = (if ("://" in text) text else "https://$text").toHttpUrlOrNull() ?: return null
             if (!url.isHttps && !allowHttp) return null
             // Someone may paste the address of a page inside the app.
-            return url.newBuilder().encodedPath("/").query(null).fragment(null).username("").password("").build()
+            return bare(url)
         }
+
+        /** The host and port alone. */
+        fun bare(url: HttpUrl): HttpUrl = url.newBuilder().encodedPath("/").query(null).fragment(null).username("").password("").build()
 
         fun reasonFor(e: Throwable): Unreachable.Reason {
             val causes = generateSequence(e) { it.cause }.take(10).toList()

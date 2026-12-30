@@ -6,6 +6,7 @@ const dict = {
   'The NoMoXcel web UI is ready': 2,
   'The NoMoXcel web UI is not ready': 3,
   'NoMoXcel web interface': 4,
+  'Create your account before starting NoMoXcel.': 5,
 } as const
 
 export type I18nKey = keyof typeof dict

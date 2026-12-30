@@ -18,9 +18,11 @@ the app moved from relays to NoMoXcel's own server; the analysis of the relay ap
 - **What the relay app left** (its secret key, relay addresses and unsent changes) stays sealed and unread
   until the owner picks **Remove old key** in Settings. It may be the last copy of a key, so nothing removes
   it unasked, and the app says so first.
-- Logging out removes the copy, the unsent changes (after a warning) and the token. A setting removes the
+- Logging out removes the copy, the unsent changes (after a warning) and the token. Signing in as someone
+  else asks before it drops another person's unsent changes. A setting removes the
   copy after a chosen time away from the app.
-- Backups are off (`allowBackup="false"`), and the only permission is `INTERNET`.
+- Backups are off (`allowBackup="false"`), and the only permissions are `INTERNET` and `CAMERA`. The camera is
+  asked for when someone taps **Scan the code**, and only used on that screen.
 
 ## What leaves the phone
 
@@ -32,12 +34,20 @@ the app moved from relays to NoMoXcel's own server; the analysis of the relay ap
 
 There is no telemetry and no crash reporting.
 
+## Scanning the server's address
+
+- The picture is read on the phone by ZXing, which reports nothing. No picture is kept.
+- A code is untrusted: only one `https://` address is accepted, everything after its host and port is dropped,
+  and the person sees it before anything is sent. The first request is the health check, without a token.
+- A new address never gets the old sign-in. The person signs in again, and what is on the phone waits for them.
+- WireGuard's code holds a private key. It is recognized, turned away and not kept, shown or logged.
+
 ## Trusting the server
 
 - Cleartext is off for the whole app (`network_security_config.xml`), and an address must be `https://`.
 - A Start9 signs its own certificates, so the app accepts certificate authorities that **the owner
   installed** on the phone, as well as the system's. No screen or setting skips the check. When the
-  certificate isn't trusted, the address screen says so and gives the steps.
+  certificate isn't trusted, the app says so and gives the steps.
 - The cost: anyone who can install a certificate authority on the phone could read the app's traffic. That
   takes the unlocked phone, and Android shows a warning for it.
 

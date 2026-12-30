@@ -74,8 +74,16 @@ fun SummaryScreen(
     purchaseGroups: List<PurchaseGroup>,
     btcPriceUsd: Double?,
     fetchBtcHistory: suspend (minStartTimeMillis: Long) -> List<BtcUsdHistoryPoint>?,
+    loaded: Boolean,
+    onAddPurchase: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (purchases.isEmpty() && utxos.isEmpty() && spends.isEmpty()) {
+        Column(modifier.verticalScroll(rememberScrollState())) {
+            if (loaded) EmptyScreen("Nothing here yet", "Add what you bought and what you paid, and this page shows what it's worth.", "Add a purchase", onAddPurchase) else NotHereYet()
+        }
+        return
+    }
     var selectedScope by remember { mutableStateOf(SummaryScope.Current) }
     var selectedFundIds by remember { mutableStateOf(setOf<String>()) }
     var selectedWalletIds by remember { mutableStateOf(setOf<String>()) }

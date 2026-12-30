@@ -107,8 +107,42 @@ class ServerSessionTest {
         app.fund("Trip"); app.syncer.run()
         assertFalse(app.session.account.value.signedIn); assertEquals(1, app.store.ledger.value.edits.size)
         app.signedIn(); assertEquals(0, app.store.ledger.value.edits.size)
-        app.session.expired(); app.store.create("fund", json("name" to "Not alex's")); app.signedIn("alex")
-        assertEquals(listOf("Trip"), app.funds)
+        app.session.expired(); app.store.create("fund", json("name" to "Not alex's"))
+        // Someone else is asked before those are dropped, and isn't signed in until they answer.
+        fun ask() = assertThrows(OtherPersonsChanges::class.java) { runBlocking { app.session.signInWithPassword("alex", TEST_PASSWORD) } }
+        val asked = ask()
+        assertEquals(1, asked.count); assertFalse(app.session.account.value.signedIn)
+        app.session.decline(asked)
+        assertEquals(401, assertThrows(ApiError::class.java) { runBlocking { app.session.signInAnyway(asked) } }.status)
+        assertEquals(setOf("Trip", "Not alex's"), app.funds.toSet())
+        app.session.signInAnyway(ask()); assertTrue(app.syncer.run())
+        assertEquals("alex", app.session.account.value.username); assertEquals(listOf("Trip"), app.funds)
+    }
+
+    @Test fun `another address asks for the password again and loses nothing`() = runBlocking<Unit> {
+        val app = App().signedIn(); app.fund("Trip")
+        val token = app.session.account.value.token
+        app.session.useAddress(server.url)
+        assertEquals("the same address changes nothing", token, app.session.account.value.token)
+        // The same server by another name, as .local and StartTunnel are.
+        val other = server.url.replace("127.0.0.1", "localhost")
+        assertThrows(Unreachable::class.java) { runBlocking { app.session.useAddress("http://127.0.0.1:1") } }
+        assertTrue("still signed in while the new one doesn't answer", app.session.account.value.signedIn)
+        app.session.useAddress(other)
+        app.session.account.value.let { assertEquals(other, it.address); assertNull(it.token); assertEquals("", it.trying) }
+        assertFalse(app.saved.text!!.contains(token!!))
+        assertEquals(1, app.store.ledger.value.edits.size); assertEquals(listOf("Trip"), app.funds)
+    }
+
+    @Test fun `an address that didn't answer yet is remembered, and nothing is signed in there`() = runBlocking<Unit> {
+        val app = App()
+        assertThrows(Unreachable::class.java) { runBlocking { app.session.useAddress("http://127.0.0.1:1/app") } }
+        val again = App(app.saved)
+        assertEquals("", again.session.account.value.address); assertEquals("http://127.0.0.1:1", again.session.account.value.trying)
+        assertTrue(problem { again.session.useAddress("[Interface]\nPrivateKey = not-a-real-key") }.contains("WireGuard"))
+        assertFalse(app.saved.text!!.contains("Interface"))
+        again.session.useAddress(server.url)
+        assertEquals("", again.session.account.value.trying)
     }
 
     @Test fun `the copy on disk is sealed, can be removed, and starts over when its key is lost`() = runBlocking<Unit> {

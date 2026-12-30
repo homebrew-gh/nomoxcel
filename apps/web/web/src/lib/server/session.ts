@@ -77,6 +77,9 @@ export async function signInWithPassword(username: string, password: string): Pr
   );
 }
 
+/** The server's own rule. */
+export const MIN_PASSWORD = 8;
+
 export type NostrKey = { pubkey: string; npub: string | null; label: string; added_utc: string; last_used_utc: string | null };
 export const nostrKeys = async () => (await send<{ keys: NostrKey[] }>("/me/nostr-keys")).keys;
 
@@ -87,6 +90,10 @@ const withPassword = <T>(work: Promise<T>, taken: string) =>
     const says: Record<number, string> = { 403: "That password is not right.", 409: taken, 429: "Too many tries. Wait a minute, then try again." };
     throw new ApiError(e.status, says[e.status] ?? e.message);
   });
+
+/** Everything else this account signed in or made a key for stops: other browsers, phones, FiatLife. */
+export const changePassword = (current: string, next: string) =>
+  withPassword(send<void>("/me/profile", { method: "PATCH", json: { password: next, current_password: current } }), "This account can't change its password.");
 
 /** Let another key sign in to this account: that key signs, and the password agrees. */
 export async function addNostrKey(signer: Signer, label: string, password: string): Promise<void> {

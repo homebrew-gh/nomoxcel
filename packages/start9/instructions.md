@@ -4,7 +4,31 @@ What you paid for your bitcoin: purchases, the coins they became, moves between 
 figures for a tax return, kept on your own StartOS server. NoMoXcel never asks for keys or seed words,
 and can't spend.
 
-## Trust this server's certificate first
+## Get started
+
+[scrappletown.com/get-started](https://scrappletown.com/get-started/) has the same steps with more detail.
+
+1. Trust this server's certificate on your computer (below).
+2. Run **Create First Account** and choose a username. StartOS makes the password. Save both in your
+   password manager, in an entry named NoMoXcel: the password is shown only once. NoMoXcel doesn't start
+   before this is done. Leave the npub empty unless you already use Nostr.
+3. Start NoMoXcel, open the **Web UI** at an address that begins with `https://`, and sign in.
+4. Add your first purchase.
+5. Make a backup: in StartOS, open **System**, then **Backups**, and choose **Create**.
+6. Connect your phone (below).
+
+## Connect your phone
+
+1. Install the NoMoXcel Android app and trust the certificate on the phone.
+2. In StartOS, open NoMoXcel and choose **Interfaces**.
+3. Find the `https://` address marked **Private** under your StartTunnel gateway. If you don't use
+   StartTunnel, find the `.local` one, which works only at home.
+4. Click **QR** next to it and scan the code in the app. You can also type the address.
+5. Sign in with the username and password you saved.
+
+This is a different code from WireGuard's, which StartTunnel shows and the WireGuard app scans.
+
+## Trust this server's certificate
 
 StartOS signs its own `https://` addresses. Each phone and computer has to trust this server's root
 certificate once, or NoMoXcel won't open cleanly at home or over StartTunnel. Steps for every device
@@ -21,13 +45,6 @@ are in [Start9's guide](https://docs.start9.com/start-os/trust-ca.html). In shor
    certificates until `security.enterprise_roots.enabled` is **true** in `about:config`.
 
 If another StartOS service already opens at its `https://` address on that device, this is done.
-
-## New here
-
-1. Before starting the service, run **Create First Account**. It shows your password once, so save it.
-   Add your **npub** if you also want to sign in with a Nostr key, or add keys later under
-   **Settings → Nostr keys**.
-2. Start the service, open the **Web UI** and sign in.
 
 ## Coming from NoMoXcel 0.2
 

@@ -48,7 +48,7 @@ export const createAdmin = sdk.Action.withInput(
   async () => ({
     name: 'Create First Account',
     description:
-      'Make the first admin account (and its household), so you can sign in without a shell. Works once: after any account exists, invite people from the app instead.',
+      'Choose a username, and StartOS makes the password. Works once: after that, invite people from the app.',
     warning: null,
     allowedStatuses: 'only-stopped',
     group: 'Access',
@@ -72,7 +72,7 @@ export const createAdmin = sdk.Action.withInput(
     npub: Value.text({
       name: 'Your npub (optional)',
       description:
-        'To bring in an export from NoMoXcel 0.2, enter the public key it was made with: the import checks it. It also lets you sign in with that Nostr key. You get a password either way.',
+        'Leave this empty unless you already use Nostr or have an export from NoMoXcel 0.2. The import checks that the export was made with this key. You get a password either way.',
       required: false,
       default: null,
       placeholder: 'npub1…',
@@ -105,13 +105,30 @@ export const createAdmin = sdk.Action.withInput(
     return {
       version: '1',
       title: 'Account created',
-      message: `Save this password now: it is shown only once. Start NoMoXcel, open the Web UI and sign in as "${input.username}" with it${input.npub ? ', or with your Nostr key' : ''}.`,
+      message:
+        'Save both in your password manager now, in an entry named NoMoXcel. The password is shown only once. Then start NoMoXcel, open the Web UI and sign in.',
       result: {
-        type: 'single',
-        value: password,
-        masked: true,
-        copyable: true,
-        qr: false,
+        type: 'group',
+        value: [
+          {
+            type: 'single',
+            name: 'Username',
+            description: null,
+            value: input.username,
+            masked: false,
+            copyable: true,
+            qr: false,
+          },
+          {
+            type: 'single',
+            name: 'Password',
+            description: null,
+            value: password,
+            masked: true,
+            copyable: true,
+            qr: false,
+          },
+        ],
       },
     }
   },

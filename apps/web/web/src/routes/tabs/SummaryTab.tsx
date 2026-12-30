@@ -6,7 +6,8 @@ import { useWatch } from "../../server/WatchContext";
 import { CompareCard, formatPercent, GoalsCard, HeldTermsCard, MiniMetric, NeedsAttention } from "../../components/HomeCards";
 import { attention, heldTerms } from "../../lib/home";
 import { computeSavingsGoalProgress } from "../../lib/savingsGoals";
-import { DataPage } from "../../components/DataPage";
+import { AddFirstPurchase } from "../../components/AddFirstPurchase";
+import { DataPage, EmptyState } from "../../components/DataPage";
 import { StatusBanner } from "../../components/StatusBanner";
 import { SummaryFilterBar } from "../../components/SummaryFilterBar";
 import { SummaryValueChart } from "../../components/SummaryValueChart";
@@ -14,6 +15,9 @@ import { formatUsd } from "../../lib/format";
 import { useBtcUnit } from "../../lib/btcUnit";
 import { useBtcPrice } from "../../lib/btcPrice";
 import { canBuildSummaryChart, type SummaryChartContext } from "../../lib/summaryChart";
+import { isShown, nothingRecorded } from "../../lib/gettingStarted";
+import { GettingStartedCard } from "../../server/GettingStartedCard";
+import { useGettingStarted } from "../../server/useGettingStarted";
 import { useHouseholdData } from "../../lib/householdData";
 import {
   availableSummaryYears,
@@ -34,7 +38,9 @@ export function SummaryTab() {
     purchaseGroups,
     spends,
     savingsGoals,
+    transfers,
     loading,
+    loadedAt,
     error,
     reload,
   } = useHouseholdData();
@@ -83,6 +89,23 @@ export function SummaryTab() {
     [savingsGoals, utxos, spends, btcUsd, funds, wallets],
   );
   const gain = metrics.unrealizedPlUsd;
+  const records = { purchases, utxos, spends, transfers };
+  const started = useGettingStarted();
+  const guide = isShown(started.state, records) ? (
+    <GettingStartedCard state={started.state} purchased={purchases.length > 0} save={started.save} error={started.error} />
+  ) : null;
+
+  if (loadedAt && nothingRecorded(records)) {
+    return (
+      <DataPage eyebrow="Portfolio" title="Summary" description="What you hold, what it cost and how it has done.">
+        {error ? <StatusBanner tone="error" message={error} /> : null}
+        {guide ??
+          (started.ready ? (
+            <EmptyState title="Nothing here yet" description="Add what you bought and what you paid, and this page shows what it's worth." action={<AddFirstPurchase />} />
+          ) : null)}
+      </DataPage>
+    );
+  }
 
   return (
     <DataPage
@@ -108,6 +131,7 @@ export function SummaryTab() {
       }
     >
       {error ? <StatusBanner tone="error" message={error} /> : null}
+      {guide}
       <NeedsAttention items={todo} />
 
       <HeldSatsNote feesSats={metrics.networkFeesSats} />
