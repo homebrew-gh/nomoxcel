@@ -78,6 +78,7 @@ fun SettingsScreen(
     onAddWallet: (name: String) -> Unit,
     funds: List<Fund>,
     onAddFund: (name: String) -> Unit,
+    onChangeAddress: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -265,10 +266,11 @@ fun SettingsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(
-            text = "To use another address, log out first.",
+            text = "After changing the address you sign in again. Everything on this phone stays, also what still has to be sent.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        OutlinedButton(onClick = onChangeAddress, modifier = Modifier.fillMaxWidth()) { Text("Change address") }
         npubs.forEach { npub ->
             Spacer(modifier = Modifier.height(12.dp))
             Text(text = "Your Nostr key (npub)", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)

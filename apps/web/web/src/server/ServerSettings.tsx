@@ -10,6 +10,9 @@ import { FiatLifeSection } from "./FiatLifeSection";
 import { ActionForm, Field } from "./forms";
 import { ImportSection } from "./ImportSection";
 import { NostrKeysSection } from "./NostrKeysSection";
+import { PasswordSection } from "./PasswordSection";
+import { useGettingStarted } from "./useGettingStarted";
+import { FRESH, isShown } from "../lib/gettingStarted";
 import { NoticesSection } from "./NoticesSection";
 import { useServerData } from "./ServerData";
 import { useHousehold, useSession } from "./SessionContext";
@@ -18,6 +21,8 @@ export default function ServerSettings() {
   const { household } = useHousehold();
   const { wallets, funds, utxos, transfers, spends, savingsGoals } = useHouseholdData();
   const { addNamed, renameNamed, deleteNamed, archiveWallet } = useServerData();
+  // A new password ends FiatLife's key, so that list is read again.
+  const [passwords, setPasswords] = useState(0);
   return (
     <div className="space-y-4 p-4 sm:p-6">
       <DisplaySection />
@@ -55,9 +60,10 @@ export default function ServerSettings() {
         onDelete={(id) => deleteNamed("funds", id)}
       />
       <HouseholdSection />
+      <PasswordSection onChanged={() => setPasswords((n) => n + 1)} />
       <NostrKeysSection />
       <NoticesSection />
-      <FiatLifeSection />
+      <FiatLifeSection key={passwords} />
       {household.role === "owner" ? <ImportSection /> : null}
       <section className="card p-6">
         <h2 className="text-lg font-semibold text-onSurface">Your data</h2>
@@ -65,7 +71,32 @@ export default function ServerSettings() {
           Your records are kept in a database on this server and nowhere else. NoMoXcel never asks for, or holds, the keys to your bitcoin.
         </p>
       </section>
+      <GettingStartedAgain />
     </div>
+  );
+}
+
+/** Brings the Getting started card back to Home. */
+function GettingStartedAgain() {
+  const records = useHouseholdData();
+  const { state, ready, save, error } = useGettingStarted();
+  const shown = isShown(state, records);
+  if (!ready) return null;
+  return (
+    <section className="card space-y-3 p-6">
+      <h2 className="text-lg font-semibold text-onSurface">Getting started</h2>
+      <p className="text-sm text-onSurfaceVariant">{shown ? "The steps for your phone and a backup are on Home." : "See the steps for your phone and a backup on Home again."}</p>
+      {error ? (
+        <p className="text-sm text-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {shown ? null : (
+        <button type="button" className="btn-ghost w-full" onClick={() => void save(FRESH)}>
+          Show Getting started
+        </button>
+      )}
+    </section>
   );
 }
 

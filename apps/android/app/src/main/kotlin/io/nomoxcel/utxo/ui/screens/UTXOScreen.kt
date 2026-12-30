@@ -97,6 +97,8 @@ fun UTXOScreen(
     purchaseGroups: List<PurchaseGroup>,
     btcPriceUsd: Double?,
     isRefreshing: Boolean,
+    loaded: Boolean,
+    onAddPurchase: () -> Unit,
     onRefresh: () -> Unit,
     transfers: List<Transfer>,
     /** Runs on the server. Answers with what went wrong, or null when it was done. */
@@ -163,7 +165,7 @@ fun UTXOScreen(
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary
             )
-            OutlinedButton(onClick = { showFilters = !showFilters }) {
+            if (utxos.isNotEmpty()) OutlinedButton(onClick = { showFilters = !showFilters }) {
                 Text(if (showFilters) "Hide filters" else "Filter")
             }
         }
@@ -179,13 +181,23 @@ fun UTXOScreen(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
         ) {
+            // Before the first coin there is one thing to do: add a purchase, then assign it.
+            if (utxos.isEmpty() && purchases.isEmpty()) {
+                item(key = "utxo-none") {
+                    if (loaded) EmptyScreen("No coins yet", "They are made from your purchases, so add one first.", "Add a purchase", onAddPurchase) else NotHereYet()
+                }
+                return@LazyColumn
+            }
             item(key = "utxo-unassigned-section") {
                 Column {
                     Text(
-                        text = "Unassigned purchases",
+                        text = if (utxos.isEmpty() && unassigned.isNotEmpty()) "No coins yet" else "Unassigned purchases",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
+                    if (utxos.isEmpty() && unassigned.isNotEmpty()) {
+                        Text("Choose the purchases that make up a coin in your wallet.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
                     if (unassigned.isEmpty()) {
                         Text(

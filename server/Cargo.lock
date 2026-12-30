@@ -1251,7 +1251,7 @@ dependencies = [
 
 [[package]]
 name = "nomoxcel"
-version = "1.8.0"
+version = "1.9.0"
 dependencies = [
  "axum",
  "bitcoin",

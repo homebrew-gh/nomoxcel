@@ -73,17 +73,21 @@ class MainActivity : ComponentActivity() {
                     SideEffect { inMainAppState.value = inside }
                     // The first price after signing in shouldn't wait for the next minute.
                     LaunchedEffect(inside) { if (inside) parts.prices.refresh() }
+                    val signIn = remember { SignIn(parts.session, parts.syncer, parts.scope) }
+                    val signingIn by signIn.state.collectAsState()
                     when {
-                        !inside -> SignInScreen(remember { SignIn(parts.session, parts.syncer, parts.scope) }, waiting = ledger.edits.size)
+                        !inside -> SignInScreen(signIn, waiting = ledger.edits.size)
                         // The state is read first, so that this screen follows it even when the PIN is set later.
                         needsPinUnlockState.value && prefs.isPinLockEnabled() -> PinLockScreen(
                             onUnlocked = { needsPinUnlockState.value = false },
                             onVerifyPin = { pin -> prefs.verifyPin(pin) }
                         )
+                        signingIn.changing -> SignInScreen(signIn, waiting = ledger.edits.size)
                         opened -> MainAppScaffold(
                             parts = parts,
                             themeMode = themeMode,
                             onThemeModeChange = { setThemeMode(context, it); themeMode = it },
+                            onChangeAddress = signIn::changeAddress,
                         )
                     }
                 }

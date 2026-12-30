@@ -3,9 +3,9 @@
 The phone app for your NoMoXcel server. It shows the same purchases, coins, sales and figures as the web app,
 and keeps a sealed copy to read away from your server.
 
-- **Signing in:** the server's address (any **Web UI** address StartOS lists), then Amber, a signer link
-  (`bunker://`) or a username and password. The phone must trust your Start9's certificate; the address
-  screen gives the steps if it doesn't.
+- **Signing in:** scan the QR code StartOS shows for one of NoMoXcel's addresses, or type the address, then
+  a username and password, Amber or a signer link (`bunker://`). The phone must trust your Start9's
+  certificate; the app gives the steps if it doesn't.
 - **Offline:** everything can be read. Adding or editing a purchase, coin or wallet waits and is sent later.
   If the same thing was changed elsewhere, the app shows both versions and asks. Assigning purchases and
   recording or undoing a sale need the server.

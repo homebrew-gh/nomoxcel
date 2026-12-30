@@ -57,6 +57,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -125,6 +126,7 @@ fun MainAppScaffold(
     parts: Parts,
     themeMode: String,
     onThemeModeChange: (String) -> Unit,
+    onChangeAddress: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val prefs = parts.prefs
@@ -133,8 +135,14 @@ fun MainAppScaffold(
     val snackbarHostState = remember { SnackbarHostState() }
 
     val ledger by parts.store.ledger.collectAsState()
-    val data by remember { parts.store.ledger.map { it.toScreens() }.distinctUntilChanged().flowOn(Dispatchers.Default) }.collectAsState(AppData())
+    val read by remember { parts.store.ledger.map { it.toScreens() }.distinctUntilChanged().flowOn(Dispatchers.Default) }.collectAsState(null)
+    val data = read ?: AppData()
+    /** Whether an empty list means there is nothing, and not that it hasn't arrived. */
+    val loaded = read != null && ledger.cursor != null
+    /** Set by a button on another tab. The Purchases screen opens its form and clears it. */
+    var addPurchase by remember { mutableStateOf(false) }
     val stuck = remember(ledger) { ledger.stuckChanges() }
+    fun goAddPurchase() { addPurchase = true; scope.launch { pagerState.animateScrollToPage(1) } }
     val waiting = remember(ledger) { ledger.edits.count { it.value.stuck == null } }
     val sync by parts.syncer.state.collectAsState()
     val account by parts.session.account.collectAsState()
@@ -459,9 +467,14 @@ fun MainAppScaffold(
                     purchaseGroups = purchaseGroups,
                     btcPriceUsd = btcPriceUsd,
                     fetchBtcHistory = fetchBtcHistory,
+                    loaded = loaded,
+                    onAddPurchase = ::goAddPurchase,
                     modifier = Modifier.fillMaxSize()
                 )
                 1 -> BuySpendContent(
+                    loaded = loaded,
+                    addPurchase = addPurchase,
+                    onAddPurchaseOpened = { addPurchase = false },
                     purchases = purchases,
                     spends = spends,
                     utxos = utxos,
@@ -478,6 +491,8 @@ fun MainAppScaffold(
                     modifier = Modifier.fillMaxSize()
                 )
                 2 -> UTXOScreen(
+                    loaded = loaded,
+                    onAddPurchase = ::goAddPurchase,
                     purchases = purchases,
                     utxos = utxos,
                     wallets = wallets,
@@ -540,6 +555,7 @@ fun MainAppScaffold(
                 onAddWallet = { name -> change("Wallet added") { addWallet(name) } },
                 funds = funds,
                 onAddFund = { name -> change("Fund added") { addFund(name) } },
+                onChangeAddress = { showSettings = false; onChangeAddress() },
                 onLogout = {
                     showSettings = false
                     prefs.clearBackgroundedAtMillis()
@@ -583,6 +599,9 @@ private fun NoticeBar(text: String, onClick: () -> Unit) = Text(
 
 @Composable
 private fun BuySpendContent(
+    loaded: Boolean,
+    addPurchase: Boolean,
+    onAddPurchaseOpened: () -> Unit,
     purchases: List<Purchase>,
     spends: List<Spend>,
     utxos: List<Utxo>,
@@ -599,6 +618,7 @@ private fun BuySpendContent(
     modifier: Modifier = Modifier
 ) {
     var showPurchases by remember { mutableStateOf(true) }
+    LaunchedEffect(addPurchase) { if (addPurchase) showPurchases = true }
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -629,6 +649,9 @@ private fun BuySpendContent(
         }
         if (showPurchases) {
             PurchasesScreen(
+                loaded = loaded,
+                openAdd = addPurchase,
+                onAddOpened = onAddPurchaseOpened,
                 purchases = purchases,
                 wallets = wallets,
                 utxos = utxos,
@@ -641,6 +664,7 @@ private fun BuySpendContent(
             )
         } else {
             SpendsScreen(
+                loaded = loaded,
                 spends = spends,
                 utxos = utxos,
                 isRefreshing = isRefreshing,

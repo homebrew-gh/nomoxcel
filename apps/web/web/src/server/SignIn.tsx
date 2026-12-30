@@ -1,13 +1,12 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthCard } from "../components/AuthCard";
 import { SecretInput } from "../components/SecretInput";
 import * as session from "../lib/server/session";
+import { MIN_PASSWORD } from "../lib/server/session";
 import { extension, withBunker, type Signer } from "../lib/server/signers";
 import { ActionForm, Field } from "./forms";
 import { useSession } from "./SessionContext";
-
-const MIN_PASSWORD = 8;
 
 export function SignIn() {
   const { refresh } = useSession();
@@ -26,48 +25,10 @@ export function SignIn() {
   };
 
   return (
-    <AuthCard title="Sign in" subtitle="With your Nostr key, or a username and password.">
+    <AuthCard title="Sign in" subtitle="With the username and password you saved.">
       <div className="space-y-6">
         <ActionForm
-          label="Sign in with browser extension"
-          busyLabel="Waiting for the extension…"
-          run={async () => {
-            const signer = extension();
-            if (!signer) throw new Error("This browser has no Nostr extension. Use a signer link or a password.");
-            await nostr(signer);
-          }}
-        />
-
-        <ActionForm
-          label="Sign in with signer app"
-          busyLabel="Waiting for the signer…"
-          disabled={!link.trim()}
-          run={() => withBunker(link, setApprove, nostr).finally(() => setApprove(null))}
-        >
-          <Field id="signer-link" label="Signer link" hint="From Amber or another remote signer. It starts with bunker://">
-            <input
-              id="signer-link"
-              className="input font-mono text-sm"
-              value={link}
-              onChange={(e) => setLink(e.target.value)}
-              placeholder="bunker://"
-              autoComplete="off"
-              spellCheck={false}
-            />
-          </Field>
-          {approve && /^https:/.test(approve) ? (
-            <p className="card-quiet p-3 text-sm">
-              The signer wants you to approve this first:{" "}
-              <a href={approve} target="_blank" rel="noreferrer" className="text-primary underline">
-                open its page
-              </a>
-              .
-            </p>
-          ) : null}
-        </ActionForm>
-
-        <ActionForm
-          label="Sign in with password"
+          label="Sign in"
           busyLabel="Signing in…"
           disabled={!username.trim() || !password}
           run={async () => {
@@ -89,8 +50,67 @@ export function SignIn() {
             <SecretInput id="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </Field>
         </ActionForm>
+
+        <div className="divide-y divide-outline border-y border-outline">
+          <Closed title="Use a Nostr key instead">
+            <ActionForm
+              label="Sign in with browser extension"
+              busyLabel="Waiting for the extension…"
+              run={async () => {
+                const signer = extension();
+                if (!signer) throw new Error("This browser has no Nostr extension. Use a signer link or a password.");
+                await nostr(signer);
+              }}
+            />
+            <ActionForm
+              label="Sign in with signer app"
+              busyLabel="Waiting for the signer…"
+              disabled={!link.trim()}
+              run={() => withBunker(link, setApprove, nostr).finally(() => setApprove(null))}
+            >
+              <Field id="signer-link" label="Signer link" hint="From Amber or another remote signer. It starts with bunker://">
+                <input
+                  id="signer-link"
+                  className="input font-mono text-sm"
+                  value={link}
+                  onChange={(e) => setLink(e.target.value)}
+                  placeholder="bunker://"
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+              </Field>
+              {approve && /^https:/.test(approve) ? (
+                <p className="card-quiet p-3 text-sm">
+                  The signer wants you to approve this first:{" "}
+                  <a href={approve} target="_blank" rel="noreferrer" className="text-primary underline">
+                    open its page
+                  </a>
+                  .
+                </p>
+              ) : null}
+            </ActionForm>
+          </Closed>
+          <Closed title="Can't sign in?">
+            <p className="text-sm text-onSurface">On your server, stop NoMoXcel, run Reset an Account, start it again and open the link it gives you.</p>
+          </Closed>
+        </div>
       </div>
     </AuthCard>
+  );
+}
+
+/** Something few people need, behind its title until it is opened. */
+function Closed({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group">
+      <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-sm text-onSurfaceVariant hover:text-onSurface [&::-webkit-details-marker]:hidden">
+        {title}
+        <span aria-hidden className="transition-transform group-open:rotate-90">
+          ›
+        </span>
+      </summary>
+      <div className="space-y-5 pb-4 pt-1">{children}</div>
+    </details>
   );
 }
 

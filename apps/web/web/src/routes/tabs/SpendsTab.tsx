@@ -25,6 +25,7 @@ export function SpendsTab() {
     spends,
     spendsUpdatedAt,
     loading,
+    loadedAt,
     syncing,
     reload,
     updateSpend,
@@ -73,13 +74,15 @@ export function SpendsTab() {
     return { proceedsUsd, basisUsd, gainUsd, withBasis };
   }, [spends]);
 
+  const none = loadedAt !== null && spends.length === 0;
+
   return (
     <>
       <DataPage
         eyebrow="Buy / Spend"
         title="Spends"
         description="Sales and disposals with proceeds, cost basis, and gain/loss. Use Tax Filing Export for Form 8949 output."
-        actions={
+        actions={none ? undefined : (
           <div className="flex gap-2">
             <button
               type="button"
@@ -96,8 +99,23 @@ export function SpendsTab() {
               Tax export →
             </Link>
           </div>
-        }
+        )}
       >
+        {none ? (
+          utxos.length > 0 ? (
+            <EmptyState
+              title="No spends yet"
+              description="Record one when you sell or spend bitcoin."
+              action={
+                <button type="button" className="btn-primary text-sm" onClick={() => setShowRecordSpend(true)} disabled={syncing}>
+                  Record spend
+                </button>
+              }
+            />
+          ) : (
+            <EmptyState title="No spends yet" description="Once you have a coin, record it here when you sell or spend bitcoin." />
+          )
+        ) : <>
         <div className="grid gap-3 sm:grid-cols-3">
           <MetricCard
             label="Spend records"
@@ -203,10 +221,7 @@ export function SpendsTab() {
               })
             ) : (
               <MutedTableRow colSpan={7}>
-                <EmptyState
-                  title="No spend records yet"
-                  description="Record a sale and it appears here."
-                />
+                No spends.
               </MutedTableRow>
             )}
           </DataTable>
@@ -243,6 +258,7 @@ export function SpendsTab() {
             </div>
           ) : null}
         </section>
+        </>}
       </DataPage>
 
       {provenanceUtxoId ? (

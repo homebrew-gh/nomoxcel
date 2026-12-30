@@ -24,3 +24,11 @@ export const firstAccountArgs = (a: {
   '--password-stdin',
   ...(a.npub ? ['--npub', a.npub] : []),
 ]
+
+/**
+ * Only a new install asks for the first account. After an update or a restore the server can have
+ * accounts already, and the action refuses then.
+ */
+export const asksForFirstAccount = (
+  kind: 'install' | 'update' | 'restore' | null,
+): boolean => kind === 'install'

@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -67,6 +68,10 @@ private fun normalizeDisplayDate(raw: String): String {
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun PurchasesScreen(
+    loaded: Boolean,
+    /** Another tab asked for the form. */
+    openAdd: Boolean,
+    onAddOpened: () -> Unit,
     purchases: List<Purchase>,
     wallets: List<Wallet>,
     utxos: List<Utxo>,
@@ -79,6 +84,7 @@ fun PurchasesScreen(
     modifier: Modifier = Modifier
 ) {
     var showAddSheet by remember { mutableStateOf(false) }
+    LaunchedEffect(openAdd) { if (openAdd) { showAddSheet = true; onAddOpened() } }
     var showEditPurchase by remember { mutableStateOf<Purchase?>(null) }
     var deleteConfirmId by remember { mutableStateOf<String?>(null) }
     var purchaseDateSortOrder by remember { mutableStateOf(PurchaseDateSortOrder.NewestFirst) }
@@ -141,7 +147,7 @@ fun PurchasesScreen(
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
-                OutlinedButton(onClick = { showFilters = !showFilters }) {
+                if (purchases.isNotEmpty()) OutlinedButton(onClick = { showFilters = !showFilters }) {
                     Text(if (showFilters) "Hide filters" else "Filter")
                 }
             }
@@ -249,13 +255,11 @@ fun PurchasesScreen(
                             .padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Spacer(modifier = Modifier.height(64.dp))
-                        Text(
-                            text = if (purchases.isEmpty()) "No purchases yet.\nTap + to add one."
-                            else "No purchases match the selected filters.",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        when {
+                            purchases.isNotEmpty() -> EmptyScreen("No purchases match your filters", "", "Clear filters", ::resetFilters)
+                            loaded -> EmptyScreen("No purchases yet", "Add what you bought and what you paid.", "Add a purchase") { showAddSheet = true }
+                            else -> NotHereYet()
+                        }
                     }
                 } else {
                     val sortedPurchases = filteredPurchases.sortedByPurchaseDate(purchaseDateSortOrder)
@@ -269,7 +273,7 @@ fun PurchasesScreen(
                                 walletName = walletNameForPurchase(p),
                                 onEdit = { showEditPurchase = p },
                                 onDelete = { deleteConfirmId = p.id },
-                                modifier = Modifier.animateItemPlacement()
+                                modifier = Modifier.animateItem()
                             )
                         }
                     }
@@ -277,7 +281,7 @@ fun PurchasesScreen(
             }
         }
 
-        FloatingActionButton(
+        if (purchases.isNotEmpty() || !loaded) FloatingActionButton(
             onClick = { showAddSheet = true },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
